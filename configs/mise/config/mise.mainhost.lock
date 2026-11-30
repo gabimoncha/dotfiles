@@ -2,38 +2,6 @@
 
 lockfile_version = 4
 
-[[tools."github:CoastalFuturist/bodhi"]]
-version = "0.1.0"
-backend = "github:CoastalFuturist/bodhi"
-specifiers = ["latest"]
-
-[tools."github:CoastalFuturist/bodhi"."platforms.linux-x64"]
-checksum = "sha256:892a0b582d3d42506852fcff66641aa15b076abfd851e214a8bba79b91d3eb43"
-checksum_source = "mise-versions"
-url = "https://github.com/CoastalFuturist/bodhi/releases/download/v0.1.0/bodhi-linux-amd64"
-url_api = "https://api.github.com/repos/CoastalFuturist/bodhi/releases/assets/316230831"
-
-[tools."github:CoastalFuturist/bodhi"."platforms.macos-arm64"]
-checksum = "sha256:dda9b59c533582f587cf8d2884b5966b3ce26631ff1aeddf5c45add9db8547fd"
-url = "https://github.com/CoastalFuturist/bodhi/releases/download/v0.1.0/bodhi-mac-arm64"
-url_api = "https://api.github.com/repos/CoastalFuturist/bodhi/releases/assets/316230789"
-
-[[tools."github:CoastalFuturist/ytcli"]]
-version = "0.2.0"
-backend = "github:CoastalFuturist/ytcli"
-specifiers = ["latest"]
-
-[tools."github:CoastalFuturist/ytcli"."platforms.linux-x64"]
-checksum = "sha256:d6895d12333154e2cf9ef3b252c3d5f370e6c297a54892e7993728b0da929c12"
-checksum_source = "mise-versions"
-url = "https://github.com/CoastalFuturist/ytcli/releases/download/v0.2.0/ytcli_0.2.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/CoastalFuturist/ytcli/releases/assets/358379504"
-
-[tools."github:CoastalFuturist/ytcli"."platforms.macos-arm64"]
-checksum = "sha256:c0b0c05ef66906e769943f6f8c43fd98bd4aea326eb019dcb94208b3fbf468b0"
-url = "https://github.com/CoastalFuturist/ytcli/releases/download/v0.2.0/ytcli_0.2.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/CoastalFuturist/ytcli/releases/assets/358379505"
-
 [[tools.ollama]]
 version = "0.40.8"
 backend = "aqua:ollama/ollama"

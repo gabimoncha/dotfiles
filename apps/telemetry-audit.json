@@ -3,8 +3,8 @@
   "scope": "Tracked mise/Brewfile/app inventories, explicit setup tools, and managed shell/tmux plugins. Excludes project dependencies, other plugins, the Neovim plugins of configs/nvim/, and unrelated manually installed tools. Excludes tools from the GitHub owners gabimoncha, flowcopilot, and TudorAndrei, which belong to the owner's team. Excludes T3 Code, the t3-cli and t3-code@nightly entries, because the owner allows its product usage data.",
   "verification": "Official documentation and upstream source reviews; fake-command tests only. No live installations, account changes, personal settings edits, or network-capture tests.",
   "coverage": {
-    "total": 174,
-    "reviewed": 174,
+    "total": 172,
+    "reviewed": 172,
     "pending": 0
   },
   "limitations": [
@@ -1205,39 +1205,6 @@
           "https://raw.githubusercontent.com/coollabsio/coolify-cli/v4.x/ARCHITECTURE.md"
         ],
         "notes": "The official CLI workflow sends authenticated requests to the selected Coolify Cloud or self-hosted REST API; these are requested service operations. The upstream v4.x architecture document lists opt-in telemetry under future enhancements, which is not proof of current behavior. The documented coolify update command and release-download traffic are separate. No live command or configuration change was made.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "github_coastalfuturist_bodhi",
-      "tool": "github:CoastalFuturist/bodhi",
-      "source": "mise",
-      "kind": "cli",
-      "research": {
-        "tool": "github:CoastalFuturist/bodhi",
-        "status": "uncertain",
-        "mechanism": "No documented opt-out found; the exact assigned upstream repository and README were inaccessible during the bounded audit.",
-        "sources": [
-          "https://github.com/CoastalFuturist/bodhi",
-          "https://raw.githubusercontent.com/CoastalFuturist/bodhi/main/README.md"
-        ],
-        "notes": "Official repository/source opens failed and searches did not identify documentation for this exact tool. Similarly named Bodhi projects do not establish this CLI's telemetry behavior. No control inferred, no live execution, and no network validation. Requires accessible upstream documentation or source to resolve usage/crash reporting versus service or update traffic.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "github_coastalfuturist_ytcli",
-      "tool": "github:CoastalFuturist/ytcli",
-      "source": "mise",
-      "kind": "cli",
-      "research": {
-        "tool": "github:CoastalFuturist/ytcli",
-        "status": "none_found",
-        "mechanism": "No documented opt-out found in the official README and CLI flags reviewed.",
-        "sources": ["https://github.com/CoastalFuturist/ytcli"],
-        "notes": "ytcli is a wrapper around yt-dlp and ffmpeg. Its documented flags select media mode, clipping, output, metadata, optional Apple Music import, and version output. Media downloads and optional Music import serve requested functions. Underlying tools, Apple Music, and package/release downloads have separate behavior; yt-dlp has its own audit. The GitHub README was readable although the raw main-branch URL failed. No live execution or network validation.",
         "checked_date": "2026-10-03"
       },
       "setup_actions": {}
