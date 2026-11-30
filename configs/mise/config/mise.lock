@@ -2,43 +2,43 @@
 
 lockfile_version = 4
 
-[conda-packages.macos-arm64."bzip2-1.0.8-h4e30115_10"]
+[conda-packages.macos-arm64."bzip2-1.0.8-h4e30115_10@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda"
 checksum = "sha256:8ec22f0ba25cbfc2e64d70cf29459eccd7ffdf6436f6a6ff15bbfef799f7d4f6"
 
-[conda-packages.macos-arm64."ca-certificates-2026.10.19-hbd8a1cb_0"]
-url = "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.19-hbd8a1cb_0.conda"
-checksum = "sha256:9404ee878c6bd5b260655ab651366db43fac6be8d465fcc0acd0f7a50be91acb"
+[conda-packages.macos-arm64."ca-certificates-2026.11.20-hbd8a1cb_0@18d15a582b33db35de5b9b2165de46b2"]
+url = "https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda"
+checksum = "sha256:8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1"
 
-[conda-packages.macos-arm64."libiconv-1.18-he4c29f2_3"]
+[conda-packages.macos-arm64."libiconv-1.18-he4c29f2_3@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libiconv-1.18-he4c29f2_3.conda"
 checksum = "sha256:689a14968267f2f97c07112fca5636e7d756036b9aee969911267c20bd3eea1f"
 
-[conda-packages.macos-arm64."libidn2-2.3.8-ha90df94_1"]
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/libidn2-2.3.8-ha90df94_1.conda"
-checksum = "sha256:6d9d2db2c8a645f63073553e9497ea266507c940de42800f2f0faddbf00149cd"
+[conda-packages.macos-arm64."libidn2-2.3.8-h9858dd2_3@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/libidn2-2.3.8-h9858dd2_3.conda"
+checksum = "sha256:003aa0102301e2f9e30d6eb31e64d6eeb71f602a83629f32bad584bb501a1bef"
 
-[conda-packages.macos-arm64."libintl-0.25.1-hae62183_2"]
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/libintl-0.25.1-hae62183_2.conda"
-checksum = "sha256:b43c6645e668f86d04d5c06d6dc17efe921bbd9244be4b77946d56fb950a3fcc"
+[conda-packages.macos-arm64."libintl-1.0-hae62183_1@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/libintl-1.0-hae62183_1.conda"
+checksum = "sha256:50cd23514846dd057c5d3d4f38e29a7948909e51b3b53b99fe4b8a541971edb0"
 
-[conda-packages.macos-arm64."libunistring-0.9.10-h3422bc3_0"]
+[conda-packages.macos-arm64."libunistring-0.9.10-h3422bc3_0@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libunistring-0.9.10-h3422bc3_0.tar.bz2"
 checksum = "sha256:a1afe12ab199f82f339eae83405d293d197f2485d45346a709703bc7e8299949"
 
-[conda-packages.macos-arm64."libzlib-1.3.2-h8088a28_3"]
+[conda-packages.macos-arm64."libzlib-1.3.2-h8088a28_3@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-h8088a28_3.conda"
 checksum = "sha256:a18fa5d5bac452401459f966cf0d872224e8080c4ff93c77e168d43ab42ef9d7"
 
-[conda-packages.macos-arm64."openssl-3.6.5-h55eecbc_0"]
+[conda-packages.macos-arm64."openssl-3.6.5-h55eecbc_0@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda"
 checksum = "sha256:44fbc526456571a9fb8fa18157f6f269d4d4bd40eef20183a93b9c9296f94497"
 
-[conda-packages.macos-arm64."pcre2-10.47-he63d830_1"]
+[conda-packages.macos-arm64."pcre2-10.47-he63d830_1@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda"
 checksum = "sha256:f8c415329b542e1fca1ff2917b80e687c18302dfa0353530668b90cb225b494f"
 
-[conda-packages.macos-arm64."zlib-1.3.2-h8088a28_3"]
+[conda-packages.macos-arm64."zlib-1.3.2-h8088a28_3@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/zlib-1.3.2-h8088a28_3.conda"
 checksum = "sha256:ab46d85e4fcffff1b1c5cac517afa40b7ae784cf76fc9da1f55f6a6934291eb6"
 
@@ -102,16 +102,16 @@ channel = "conda-forge"
 checksum = "sha256:ede2c595d4a2ccbf2b693cdf94162d485967a1f72b1d65067a5b1a5a7f930162"
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/wget-1.25.0-h7ba78b2_1.conda"
 conda_deps = [
-    "libunistring-0.9.10-h3422bc3_0",
-    "pcre2-10.47-he63d830_1",
-    "libidn2-2.3.8-ha90df94_1",
-    "libzlib-1.3.2-h8088a28_3",
-    "zlib-1.3.2-h8088a28_3",
-    "openssl-3.6.5-h55eecbc_0",
-    "libintl-0.25.1-hae62183_2",
-    "ca-certificates-2026.10.19-hbd8a1cb_0",
-    "bzip2-1.0.8-h4e30115_10",
-    "libiconv-1.18-he4c29f2_3",
+    "libunistring-0.9.10-h3422bc3_0@c1b73878875fcef502c3d18f6926f84c",
+    "pcre2-10.47-he63d830_1@c1b73878875fcef502c3d18f6926f84c",
+    "libidn2-2.3.8-h9858dd2_3@c1b73878875fcef502c3d18f6926f84c",
+    "libzlib-1.3.2-h8088a28_3@c1b73878875fcef502c3d18f6926f84c",
+    "zlib-1.3.2-h8088a28_3@c1b73878875fcef502c3d18f6926f84c",
+    "openssl-3.6.5-h55eecbc_0@c1b73878875fcef502c3d18f6926f84c",
+    "libintl-1.0-hae62183_1@c1b73878875fcef502c3d18f6926f84c",
+    "ca-certificates-2026.11.20-hbd8a1cb_0@18d15a582b33db35de5b9b2165de46b2",
+    "bzip2-1.0.8-h4e30115_10@c1b73878875fcef502c3d18f6926f84c",
+    "libiconv-1.18-he4c29f2_3@c1b73878875fcef502c3d18f6926f84c",
 ]
 
 [[tools.eza]]
@@ -310,7 +310,7 @@ backend = "npm:agent-browser"
 specifiers = ["latest"]
 
 [[tools."npm:agent-device"]]
-version = "0.21.44"
+version = "0.21.45"
 backend = "npm:agent-device"
 specifiers = ["latest"]
 
@@ -320,12 +320,12 @@ backend = "npm:eas-cli"
 specifiers = ["latest"]
 
 [[tools."npm:oxfmt"]]
-version = "0.80.0"
+version = "0.81.0"
 backend = "npm:oxfmt"
 specifiers = ["latest"]
 
 [[tools."npm:oxlint"]]
-version = "1.95.0"
+version = "1.96.0"
 backend = "npm:oxlint"
 specifiers = ["latest"]
 
