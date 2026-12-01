@@ -39,6 +39,12 @@ FXPreferredViewStyle = "Nlsv"
 ShowPathbar = true
 ShowStatusBar = true
 
+# Finder writes no .DS_Store files on network shares, such as the NAS, or on
+# USB drives.
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
 [bootstrap.settings.macos.defaults."com.apple.screencapture"]
 "disable-shadow" = true
 
