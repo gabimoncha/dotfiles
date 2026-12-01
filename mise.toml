@@ -25,6 +25,7 @@ min_version = { soft = "2026.11.14" }
 "~/.bash_profile" = { source = "configs/bash/bash_profile", mode = "symlink" }
 
 "~/.gitconfig" = { source = "configs/git/gitconfig", mode = "symlink" }
+"~/.config/git/ignore" = { source = "configs/git/ignore", mode = "symlink" }
 "~/bin/gh" = { source = "configs/gh/gh", mode = "symlink" }
 "~/bin/dotfiles-gh-real" = { source = "configs/gh/dotfiles-gh-real", mode = "symlink" }
 

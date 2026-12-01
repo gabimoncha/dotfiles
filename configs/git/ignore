@@ -1,0 +1,5 @@
+# Git reads this file as the global ignore list: ~/.config/git/ignore is the
+# default core.excludesFile.
+.DS_Store
+# Claude Code's settings for one machine.
+**/.claude/settings.local.json
