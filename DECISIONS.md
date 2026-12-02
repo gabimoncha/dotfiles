@@ -607,7 +607,7 @@ complete list per role would repeat most entries, and the copies would drift.
 
 The private fleet repo holds what makes one machine different, and all agent
 rules: fan curves, the T3 settings autosave job (only one Mac may save the
-shared settings), the AeroSpace, Karabiner, and process log files of the
+shared settings), the AeroSpace and process log files of the
 development Macs, the `nasbox` Codex sandbox setting, and the NAS Compose
 files. `mise.mainhost.toml` clones fleet with `[bootstrap.repos]`, and
 `mise run fleet:apply` there applies the machine's folder. Runtime tools and
@@ -648,7 +648,7 @@ edits and three locks for each upgrade.
 The layer is not named `dev`, because mise loads `mise.<env>.toml` in every
 project folder, and projects often have a `mise.dev.toml`. Linux also loads
 `mise.devhost.toml`, and a `[dotfiles]` entry has no OS filter. So the
-AeroSpace and Karabiner links are in the fleet extra `dev-mac`, which only
+AeroSpace link is in the fleet extra `dev-mac`, which only
 the development Macs pick. The layer's `[bootstrap.settings.macos]` tables are safe on
 Linux, because only `macos/defaults.sh` applies them, and only on a Mac.
 `bin/save-settings` saves the merges of `mise.toml` and `mise.devhost.toml`.

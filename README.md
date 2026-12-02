@@ -61,7 +61,7 @@ name. The Brewfiles and app manifests apply only on a Mac:
 The every-host layer holds a terminal, a browser, Cursor, and a short list of
 command-line tools. The devhost layer holds the development tools, the skills,
 the T3, OpenCode, and pi settings, and the dev Mac apps such as AeroSpace,
-Karabiner, OrbStack, and Vorssaint. The name is `devhost` and not `dev`,
+OrbStack, and Vorssaint. The name is `devhost` and not `dev`,
 because mise also loads `mise.<env>.toml` in every project folder.
 
 A main Mac adds its personal, media, and dictation apps, Synology Drive, the
@@ -71,7 +71,7 @@ the shared and devhost lists only. The
 server, proxy key, and remote access.
 
 fleet holds what makes one machine different: the agent rules, the AeroSpace
-and Karabiner files, fan curves, and login jobs that only one machine runs.
+file, fan curves, and login jobs that only one machine runs.
 On a main Mac, setup clones it into `~/code/personal/fleet`. Its README covers
 `mise run fleet:apply`.
 

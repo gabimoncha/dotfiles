@@ -3,8 +3,8 @@
   "scope": "Tracked mise/Brewfile/app inventories, explicit setup tools, and managed shell/tmux plugins. Excludes project dependencies, other plugins, the Neovim plugins of configs/nvim/, and unrelated manually installed tools. Excludes tools from the GitHub owners gabimoncha, flowcopilot, and TudorAndrei, which belong to the owner's team. Excludes T3 Code, the t3-cli and t3-code@nightly entries, because the owner allows its product usage data.",
   "verification": "Official documentation and upstream source reviews; fake-command tests only. No live installations, account changes, personal settings edits, or network-capture tests.",
   "coverage": {
-    "total": 172,
-    "reviewed": 172,
+    "total": 171,
+    "reviewed": 171,
     "pending": 0
   },
   "limitations": [
@@ -2188,25 +2188,6 @@
           "https://docs.iina.io/pages/dev-guide"
         ],
         "notes": "The official IINA 1.5.0 site and release announcement make the no-tracking claim; this bounded documentation audit did not verify an installed binary or all dependencies. Optional online playback, subtitles, third-party plugins, downloads/update checks, user-submitted GitHub issues, and macOS system crash sharing are separate. Plugin documentation describes local logs in Window > Log Viewer and network permissions, which are not a general app telemetry opt-out. No live settings or app were accessed.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "karabiner_elements",
-      "tool": "karabiner-elements",
-      "source": "cask",
-      "kind": "app",
-      "research": {
-        "tool": "Karabiner-Elements",
-        "status": "none_found",
-        "mechanism": "No documented opt-out found for analytics, usage, crash, or error reporting. The official privacy documentation says keystrokes, configuration, usage statistics, and other personal data are not collected, apart from update-service request information. No telemetry configuration key was established. Preserve ~/.config/karabiner/karabiner.json (or its configured XDG_CONFIG_HOME location), including profiles, devices, complex modifications, and machine-specific settings.",
-        "sources": [
-          "https://karabiner-elements.pqrs.org/docs/privacy/",
-          "https://karabiner-elements.pqrs.org/docs/manual/misc/configuration-file-path/",
-          "https://karabiner-elements.pqrs.org/docs/manual/operation/log/"
-        ],
-        "notes": "Automatic/manual update requests to appcast.pqrs.org include version and standard IP/access-time logs; the Update tab controls automatic updates, which is separate from telemetry. The documented karabiner_machine_identifier is a random local configuration identifier and is never collected by Karabiner-Elements. Input and Accessibility permissions support local keyboard/window operations. Local logs, manually submitted bug reports, configured shell commands, and macOS diagnostic sharing are separate. Bounded official documentation review does not independently verify all runtime behavior. No live settings or app were accessed.",
         "checked_date": "2026-10-03"
       },
       "setup_actions": {}
