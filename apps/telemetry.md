@@ -1,6 +1,6 @@
 # Telemetry controls
 
-Reviewed on 2026-10-03, with varlock added on 2026-11-25. The audit covers 172 of 172 entries.
+Reviewed on 2026-10-03, with varlock added on 2026-11-25. The audit covers 171 of 171 entries.
 
 Tools from the owner's team are out of scope: the GitHub owners `gabimoncha`, `flowcopilot`, and `TudorAndrei`. Do not add audit entries for them.
 

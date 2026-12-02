@@ -24,7 +24,6 @@ mas "Transporter", id: 1450874784
 cask "nikitabobko/tap/aerospace"
 cask "blackhole-2ch"
 cask "expo-orbit"
-cask "karabiner-elements"
 cask "neardrop"
 cask "ngrok"
 cask "orbstack"
