@@ -7,6 +7,7 @@ branch on 2026-11-15. Some skill folders also keep their own license files.
 | Skills                                                                                             | Source                    | License    | File                                                            |
 | -------------------------------------------------------------------------------------------------- | ------------------------- | ---------- | --------------------------------------------------------------- |
 | `agent-surf`, `clarity`, `design-engineering`, `expo`, `react-native`                              | `flowcopilot/skills`      | Apache-2.0 | `flowcopilot-skills.txt`, `flowcopilot-skills-NOTICE.txt`       |
+| `cf-cli`                                                                                           | `cloudflare/skills`       | Apache-2.0 | `cloudflare-skills.txt`, copied on 2026-12-02                   |
 | `commit`                                                                                           | `legendapp/legend-skills` | MIT        | `legendapp-legend-skills.txt`                                   |
 | `domain-modeling`, `grill-with-docs`, `grilling`, `setup-matt-pocock-skills`, `writing-for-agents` | `mattpocock/skills`       | MIT        | `mattpocock-skills.txt`                                         |
 | `explore-subagents`, `github-writing`, `mise-review`, `pr`, `project-setup`                        | `gabimoncha/skills`       | MIT        | `gabimoncha-skills.txt`                                         |

@@ -250,6 +250,16 @@
       "skillFolderHash": "935871cada8e50420f6fb7dcbce26f08ae59e469",
       "installedAt": "2026-11-25T10:19:09.019Z",
       "updatedAt": "2026-11-25T10:19:09.019Z"
+    },
+    "cf-cli": {
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "skillFolderHash": "8fc54810c8299bd9926eb86b7ba08f95ad7f1202",
+      "installedAt": "2026-12-01T20:43:38.106Z",
+      "updatedAt": "2026-12-01T20:43:38.106Z"
     }
   },
   "dismissed": {
