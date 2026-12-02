@@ -58,7 +58,8 @@ name. The Brewfiles and app manifests apply only on a Mac:
 | devhost    | `mise.devhost.toml`, `apps/devhost.Brewfile`, `apps/manifest.devhost.tsv`, `configs/mise/config/config.devhost.toml`    |
 | Role       | `mise.<role>.toml`, `apps/<role>.Brewfile`, `apps/manifest.<role>.tsv`, `configs/mise/config/config.<role>.toml`        |
 
-The every-host layer holds a terminal, a browser, Cursor, and a short list of
+The every-host layer holds a terminal, a browser, Grok Build (the Cursor
+editor, renamed), and a short list of
 command-line tools. The devhost layer holds the development tools, the skills,
 the T3, OpenCode, and pi settings, and the dev Mac apps such as AeroSpace,
 OrbStack, and Vorssaint. The name is `devhost` and not `dev`,

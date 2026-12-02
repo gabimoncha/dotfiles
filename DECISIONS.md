@@ -60,7 +60,8 @@ small cases in that script:
 - Pi owns `~/.pi/agent`. mise still owns Node and npm, so setup installs Pi
   after the Node inventory.
 - OpenCode v2 owns `~/.opencode/bin`.
-- Cursor Agent owns `~/.local/share/cursor-agent`. The Cursor GUI is a cask.
+- Cursor Agent owns `~/.local/share/cursor-agent`. The Cursor editor, now
+  Grok Build, is the `grok-build-app` cask.
 - mise lives at `~/.local/bin/mise`. Its pinned installer is checksum-verified.
   Setup replaces a mise older than the pin, because the repo's mise files need
   that release. The global config sets `self_update.auto`, so mise updates

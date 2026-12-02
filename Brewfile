@@ -33,10 +33,10 @@ brew "zlib"
 # Mac App Store
 mas "The Unarchiver", id: 425424353
 
-cask "cursor"
 cask "font-hack-nerd-font"
 cask "ghostty"
 cask "google-chrome"
+cask "grok-build-app"
 cask "raycast"
 cask "tailscale-app"
 cask "xykong/tap/flux-markdown"

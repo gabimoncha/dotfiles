@@ -112,13 +112,13 @@ cask_app_bundle_name() {
     beeper) printf 'Beeper Desktop' ;;
     blackhole-2ch) printf 'BlackHole 2ch' ;;
     claude) printf 'Claude' ;;
-    cursor) printf 'Cursor' ;;
     discord) printf 'Discord' ;;
     expo-orbit) printf 'Orbit' ;;
     figma) printf 'Figma' ;;
     font-hack-nerd-font) printf '' ;;
     ghostty) printf 'Ghostty' ;;
     google-chrome) printf 'Google Chrome' ;;
+    grok-build-app) printf 'Grok Build' ;;
     helium-browser) printf 'Helium' ;;
     iina) printf 'IINA' ;;
     mole-app) printf 'Mole' ;;
@@ -262,8 +262,8 @@ cursor_cli() {
     return 0
   fi
 
-  if [[ -x "${DOTFILES_APPLICATIONS_DIR:-/Applications}/Cursor.app/Contents/Resources/app/bin/cursor" ]]; then
-    printf '%s/Cursor.app/Contents/Resources/app/bin/cursor\n' "${DOTFILES_APPLICATIONS_DIR:-/Applications}"
+  if [[ -x "${DOTFILES_APPLICATIONS_DIR:-/Applications}/Grok Build.app/Contents/Resources/app/bin/cursor" ]]; then
+    printf '%s/Grok Build.app/Contents/Resources/app/bin/cursor\n' "${DOTFILES_APPLICATIONS_DIR:-/Applications}"
     return 0
   fi
 
@@ -280,7 +280,7 @@ install_cursor_extensions() {
   cursor_cmd="$(cursor_cli || true)"
   if [[ -z "$cursor_cmd" ]]; then
     warn "Skipped Cursor extensions; Cursor editor CLI is not available yet"
-    runtime_record_deferred "Cursor extensions" "Cursor editor CLI is not available yet" "Open Cursor once or rerun ./bin/setup after the cask install completes."
+    runtime_record_deferred "Cursor extensions" "Cursor editor CLI is not available yet" "Open Grok Build once or rerun ./bin/setup after the cask install completes."
     return 20
   fi
 
@@ -354,6 +354,21 @@ repair_legacy_zathura_receipts() {
     homebrew-zathura/zathura/zathura-cb \
     homebrew-zathura/zathura/zathura-pdf-mupdf ||
     warn "Could not update zathura plugin receipts; Homebrew may keep warning about the old zegervdv/zathura tap"
+}
+
+# Homebrew renamed the cursor cask to grok-build-app. On a Mac with the old
+# cask, brew update moves the cask to the new name but leaves the cursor link
+# pointing into the deleted Cursor.app. brew upgrade skips the cask because it
+# updates itself, and brew reinstall stops at the existing Grok Build.app. An
+# install with --adopt takes over the app and relinks the commands.
+repair_grok_build_cursor_link() {
+  local link
+  link="$(brew --prefix)/bin/cursor"
+  [[ -L "$link" && ! -e "$link" && -d "/Applications/Grok Build.app" ]] || return 0
+
+  warn "Relinking the cursor command to Grok Build.app"
+  runtime_with_lock homebrew brew install --cask --adopt grok-build-app ||
+    warn "Could not relink the cursor command; run brew install --cask --adopt grok-build-app"
 }
 
 filter_brewfile_for_existing_apps() {
@@ -439,6 +454,7 @@ install_brewfile() {
   command -v brew >/dev/null 2>&1 || return 1
   normalize_homebrew_taps
   repair_legacy_zathura_receipts
+  repair_grok_build_cursor_link
   [[ -n "$temp_brewfile" && -f "$temp_brewfile" ]] || prepare_brewfiles
   log "Installing Homebrew bundle with ${brew_bundle_jobs} parallel job(s)"
   runtime_with_lock homebrew brew bundle install --jobs="$brew_bundle_jobs" --no-upgrade --verbose --file "$temp_brewfile"
