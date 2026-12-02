@@ -652,7 +652,7 @@
     },
     "cursor": {
       "driver": "cursor",
-      "displayName": "Cursor",
+      "displayName": "Grok Build",
       "enabled": true
     },
     "pi": {
@@ -676,7 +676,7 @@
   },
   "storageCleanup": {
     "worktreeAfterDays": 21,
-    "worktreeSettledAfterDays": 14,
+    "worktreeSettledAfterDays": 10,
     "worktreeOnMerge": true,
     "worktreeOnDelete": true,
     "worktreeUnchanged": true
