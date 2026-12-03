@@ -10,9 +10,7 @@ min_version = "2026.11.14"
 # with node.corepack, so the pnpm and npm entries own those commands.
 pnpm = "latest"
 npm = "12.2.2"
-# Security exception to the four-day delay: 26.13.1 fixes the November
-# Node.js advisories, including CVE-2026-123863 and CVE-2026-123872.
-node = "26.13.1"
+node = "latest"
 # Security exception to the four-day delay: 3.8.1 fixes CVE-2026-105802,
 # CVE-2026-105803, CVE-2026-69260, and CVE-2026-69261.
 git-lfs = "3.8.1"
