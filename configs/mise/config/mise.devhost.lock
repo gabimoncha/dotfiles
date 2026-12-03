@@ -1243,7 +1243,7 @@ backend = "npm:agent-desktop"
 specifiers = ["latest"]
 
 [[tools."npm:cf"]]
-version = "1.0.0-rc.6"
+version = "1.0.0-rc.7"
 backend = "npm:cf"
 specifiers = ["latest"]
 
@@ -1438,7 +1438,7 @@ conda_deps = [
 ]
 
 [[tools.rust]]
-version = "1.100.0"
+version = "1.100.1"
 backend = "core:rust"
 specifiers = ["latest"]
 
@@ -1516,7 +1516,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884643"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "67.0.0"
+version = "68.0.0"
 backend = "npm:vercel"
 specifiers = ["latest"]
 
