@@ -97,8 +97,6 @@ minimum_release_age = "4d"
 # bun installs the npm: tools and has its own delay. Add each npm: entry to
 # minimumReleaseAgeExcludes in configs/bun/bunfig.toml too.
 minimum_release_age_excludes = [
-  # Node.js 26.14.0 patches Undici and ip-address bundled with npm.
-  "core:node",
   "npm:cf",
   "npm:eas-cli",
   "npm:agent-browser",
