@@ -10,9 +10,7 @@ min_version = "2026.11.14"
 # with node.corepack, so the pnpm and npm entries own those commands.
 pnpm = "latest"
 npm = "12.2.2"
-# Security exception to the four-day delay: 26.13.1 fixes the November
-# Node.js advisories, including CVE-2026-123863 and CVE-2026-123872.
-node = "26.13.1"
+node = "latest"
 # Security exception to the four-day delay: 3.8.1 fixes CVE-2026-105802,
 # CVE-2026-105803, CVE-2026-69260, and CVE-2026-69261.
 git-lfs = "3.8.1"
@@ -99,6 +97,8 @@ minimum_release_age = "4d"
 # bun installs the npm: tools and has its own delay. Add each npm: entry to
 # minimumReleaseAgeExcludes in configs/bun/bunfig.toml too.
 minimum_release_age_excludes = [
+  # Node.js 26.14.0 patches Undici and ip-address bundled with npm.
+  "core:node",
   "npm:cf",
   "npm:eas-cli",
   "npm:agent-browser",
