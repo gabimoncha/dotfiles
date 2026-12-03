@@ -639,14 +639,14 @@ url = "https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.co
 checksum = "sha256:b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a875"
 
 [[tools.act]]
-version = "0.2.98"
+version = "0.2.99"
 backend = "aqua:nektos/act"
-specifiers = ["0.2.98"]
+specifiers = ["0.2.99"]
 
 [tools.act."platforms.macos-arm64"]
-checksum = "sha256:14477d7e076b12a885c54301beff2b524a905e4238a2b3ec9b3d1fd0efdc100f"
-url = "https://github.com/nektos/act/releases/download/v0.2.98/act_Darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/nektos/act/releases/assets/753293523"
+checksum = "sha256:53e650238211e6af86458c252e896dac30497eb16fecf08dd7fef4d9ce6eec5b"
+url = "https://github.com/nektos/act/releases/download/v0.2.99/act_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/nektos/act/releases/assets/802523672"
 provenance = "github-attestations"
 
 [[tools.awscli]]

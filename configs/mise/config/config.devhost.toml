@@ -70,7 +70,7 @@ awscli = { version = "2.38.4", os = "macos" }
 gcloud = { version = "589.0.0", os = "macos" }
 mkcert = { version = "latest", os = "macos" }
 hub = { version = "latest", os = "macos" }
-act = { version = "0.2.98", os = "macos" }
+act = { version = "0.2.99", os = "macos" }
 pandoc = { version = "latest", os = "macos" }
 typst = { version = "latest", os = "macos" }
 imagemagick = { version = "latest", os = "macos" }
