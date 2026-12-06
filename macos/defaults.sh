@@ -44,6 +44,12 @@ log "Applying the macOS preferences in mise.macos.toml"
 log "Applying input sources"
 ensure_keyboard_input_sources
 
+# Rex keeps its custom themes as binary data, which mise cannot write. The
+# file holds the JSON bytes that Rex stores. A new theme made on another Mac
+# is replaced; copy it into the file to keep it.
+log "Applying the Rex custom themes"
+defaults write com.superlogical.rex Workspace.customThemes -data "$(xxd -p "${script_dir}/rex-themes.json" | tr -d '\n')"
+
 . "${script_dir}/../bin/lib/dotfiles-profile.sh"
 profile="$(dotfiles_profile "${script_dir}/.." 2>/dev/null || true)"
 

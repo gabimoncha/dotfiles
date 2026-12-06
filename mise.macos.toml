@@ -61,6 +61,38 @@ SortDirection = 1
 AutomaticCheckEnabled = true
 AutomaticDownload = true
 
+# Rex's look and terminal settings. Rex keeps its custom themes as binary data,
+# which mise cannot write, so macos/defaults.sh writes macos/rex-themes.json,
+# the theme that darkThemeID names. The open windows, the servers, and the
+# update channel stay with each Mac.
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.animationStyle" = "snappy"
+"Workspace.appearance" = "dark"
+"Workspace.cursorShadersEnabled" = false
+"Workspace.darkThemeID" = "custom-4A3AF0CB-00A5-424C-8FEC-AB228258B96C"
+"Workspace.darkUsesExtendedThemePalette" = true
+"Workspace.inactivePaneFadeMode" = "both"
+"Workspace.interfaceStyle" = "useTheme"
+"Workspace.lightThemeID" = "orchard-breeze"
+"Workspace.paneDensity" = "comfortable"
+"Workspace.sidebarPosition" = "left"
+"Workspace.tabIconTintMode" = "off"
+"Workspace.tabStyle" = "vertical"
+"Workspace.terminalCellHeightPercent" = 6.0
+"Workspace.terminalCharacterSpacing" = "1"
+"Workspace.terminalCopyOnSelect" = true
+"Workspace.terminalCursorBlinkIntervalMilliseconds" = 500
+"Workspace.terminalCursorBlinkUsesCustomInterval" = false
+"Workspace.terminalCursorStyle" = "block"
+"Workspace.terminalCursorStyleForced" = false
+"Workspace.terminalFallbackFontNames" = []
+"Workspace.terminalFontName" = "Geist Mono"
+"Workspace.terminalFontPointSize" = 14.0
+"Workspace.terminalFontSmoothing" = true
+"Workspace.terminalUseThemePalette" = false
+"Workspace.terminalUsesDisplayP3" = true
+"Workspace.usesStandardInactiveWindowPaneStyles" = true
+
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.controlcenter"
 key = "Battery"
