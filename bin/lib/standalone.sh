@@ -211,6 +211,16 @@ standalone_probe() {
   ' "$timeout" "$@" </dev/null
 }
 
+# Prints a tool's version through standalone_probe. rex has no --version flag,
+# and --autostart=false keeps it from starting a Rex server.
+standalone_version() {
+  local name="$1" command="$2"
+  case "$name" in
+    rex) standalone_probe "$command" version --autostart=false ;;
+    *) standalone_probe "$command" --version ;;
+  esac
+}
+
 # macOS ships shasum; Debian ships sha256sum. Absolute paths come first, so a
 # mise shim cannot answer while mise itself is missing.
 standalone_sha256() {
