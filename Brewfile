@@ -38,6 +38,8 @@ cask "ghostty"
 cask "google-chrome"
 cask "grok-build-app"
 cask "raycast"
+# The Rex client and its rex CLI. mise.macos.toml holds its preferences.
+cask "rex-app"
 cask "tailscale-app"
 cask "xykong/tap/flux-markdown"
 

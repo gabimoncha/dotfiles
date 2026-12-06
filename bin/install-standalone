@@ -128,6 +128,10 @@ run_installer() {
     # interactive prompts and prevents it from changing shell profiles.
     pi) PI_LEGACY_INSTALL=0 /usr/bin/ruby -e 'Process.setsid; exec("sh", ARGV.fetch(0))' "$installer" ;;
     t3) T3CODE_CHANNEL=nightly T3CODE_INSTALL_BIN_DIR="$(dirname "$command")" sh "$installer" ;;
+    # The script uses sudo to add the Rex apt repository and install the rex
+    # package. Where systemd does not run, as in a container, it installs no
+    # services, and the first connection starts a Rex server.
+    rex) sh "$installer" ;;
     *)
       runtime_warn "No installer runner for $name"
       return 1
@@ -168,7 +172,7 @@ remove_homebrew_mise() {
 
 install_one() {
   local name="$1" command="$2" installer_url="$3" installer status=0
-  if standalone_installed "$name" && standalone_probe "$command" --version >/dev/null 2>&1; then
+  if standalone_installed "$name" && standalone_version "$name" "$command" >/dev/null 2>&1; then
     printf '%s is installed: %s\n' "$name" "$command"
     [[ "$name" != mise ]] || remove_homebrew_mise
     [[ "$name" != cursor ]] || repair_cursor_launchd_path "$(dirname "$command")"
@@ -217,7 +221,7 @@ install_one() {
   rm -rf "$work_dir"
   work_dir=""
   if [[ "$status" == 0 ]]; then
-    standalone_installed "$name" && standalone_probe "$command" --version >/dev/null 2>&1 || status=1
+    standalone_installed "$name" && standalone_version "$name" "$command" >/dev/null 2>&1 || status=1
   fi
   if [[ "$status" != 0 ]]; then
     runtime_warn "$name installation failed. Existing settings were preserved."
@@ -232,12 +236,22 @@ install_one() {
 }
 
 update_one() {
-  local name="$1" command="$2" arguments="$3" args=()
+  local name="$1" command="$2" arguments="$3" installer_url="${4:-}" args=() dir status=0
   if [[ "$name" == mise ]]; then
     args=(self-update --yes --no-plugins)
   elif [[ "$arguments" == - ]]; then
     printf 'Skipping %s: it updates itself\n' "$name"
     return 0
+  elif [[ "$arguments" == installer ]]; then
+    if [[ "$DOTFILES_RUN_MODE" == dry-run ]]; then
+      printf 'Would run %s again\n' "$installer_url"
+      return 0
+    fi
+    dir="$(mktemp -d "${TMPDIR:-/tmp}/update-standalone.XXXXXX")" || return 1
+    download "$installer_url" "$dir/install.sh" || status=$?
+    [[ "$status" != 0 ]] || run_installer "$name" "$dir/install.sh" "$command" || status=$?
+    rm -rf "$dir"
+    return "$status"
   else
     read -r -a args <<<"$arguments"
   fi
@@ -256,7 +270,7 @@ update_one() {
 status_one() {
   local name="$1" command="$2" version
   if standalone_installed "$name"; then
-    version="$(standalone_probe "$command" --version 2>/dev/null | head -n 1)" || version="version check failed"
+    version="$(standalone_version "$name" "$command" 2>/dev/null | head -n 1)" || version="version check failed"
     printf 'ok       %-9s %s (%s)\n' "$name" "$command" "$version"
   else
     printf 'missing  %-9s %s\n' "$name" "$command"
@@ -293,7 +307,7 @@ case "$action" in
         continue
       fi
       if [[ "$DOTFILES_RUN_MODE" == dry-run ]]; then
-        update_one "$name" "$command" "$update"
+        update_one "$name" "$command" "$update" "$installer"
         continue
       fi
       if ! standalone_installed "$name"; then
@@ -306,7 +320,7 @@ case "$action" in
         continue
       fi
       runtime_run_job "$name" recoverable 'Run ./bin/install-standalone update after fixing the reported error.' \
-        update_one "$name" "$command" "$update" </dev/null
+        update_one "$name" "$command" "$update" "$installer" </dev/null
       # The other updaters can run tools through mise shims, so mise finishes
       # before they start.
       if [[ "$name" == mise ]]; then runtime_wait_jobs || status=1; fi
