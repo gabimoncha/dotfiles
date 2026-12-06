@@ -315,7 +315,7 @@ backend = "npm:agent-device"
 specifiers = ["latest"]
 
 [[tools."npm:eas-cli"]]
-version = "27.11.0"
+version = "28.2.0"
 backend = "npm:eas-cli"
 specifiers = ["latest"]
 
