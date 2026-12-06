@@ -41,6 +41,7 @@ minimumReleaseAgeExcludes = [
   "oxlint-plugin-react-doctor",
   "bun-types",
   "eas-cli",
+  "@expo/apple-utils",
   "@expo/eas-build-job",
   "@expo/eas-json",
   "@expo/logger",
