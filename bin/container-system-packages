@@ -2,8 +2,9 @@
 # Restores the system packages and the login shell in a new NAS container.
 # The container entrypoint starts this as box. A rebuild or a new image makes a
 # new container, which loses what apt installed: the setup prerequisites, the
-# packages in [bootstrap.packages], and the zsh login shell. The home volume
-# keeps the mise tools. A marker in the container's own file system makes a
+# packages in [bootstrap.packages], the zsh login shell, and the standalone
+# tools that install outside HOME, such as Rex. The home volume keeps the mise
+# tools and the other standalone tools, so install-standalone skips them. A marker in the container's own file system makes a
 # restart skip this. A failed run writes no marker, so the next start retries.
 set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,7 +14,7 @@ case "${1:-}" in
     if [[ -f "$marker" ]]; then
       echo "This container has its system packages: $marker"
     else
-      echo 'Would install the setup prerequisites, the bootstrap packages, and the login shell.'
+      echo 'Would install the setup prerequisites, the bootstrap packages, the login shell, and the missing standalone tools.'
     fi
     exit 0
     ;;
@@ -35,6 +36,7 @@ exec >>"$logs/container-system-packages.log" 2>&1
 printf '%s: restoring system packages\n' "$(date -u '+%Y-%m-%d %H:%M:%S')"
 "$repo_root/bin/linux-prerequisites"
 "$repo_root/bin/repo-mise" bootstrap --only packages,user --yes
+"$repo_root/bin/install-standalone" install
 sudo -n install -d -m 0755 "$(dirname "$marker")"
 sudo -n touch "$marker"
 printf '%s: done\n' "$(date -u '+%Y-%m-%d %H:%M:%S')"

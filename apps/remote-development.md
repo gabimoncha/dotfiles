@@ -127,7 +127,8 @@ A restart keeps the container and its system packages. A build makes a new
 container from the image, which removes what apt installed. At each start, the
 entrypoint runs `bin/container-system-packages` in the background. In a new
 container, it installs the setup prerequisites and the packages in
-`[bootstrap.packages]`, and sets the zsh login shell. A marker in
+`[bootstrap.packages]`, sets the zsh login shell, and installs the missing
+standalone tools, such as Rex, which apt puts outside the home volume. A marker in
 `/var/lib/dotfiles/` makes a restart skip it, and a failed run tries again at
 the next start. It logs to `~/.local/state/dotfiles/container-system-packages.log`.
 Add a system package to `mise.container.toml`, not with a manual `apt-get`.
