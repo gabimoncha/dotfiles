@@ -5,7 +5,6 @@
 # settings are in mise.devhost.toml, so the MacBook Air keeps its own.
 
 [dotfiles]
-"~/Library/Application Support/com.mitchellh.ghostty/config" = { source = "configs/ghostty/config", mode = "symlink" }
 # The login script that gives GUI apps the telemetry opt-outs.
 "~/bin/dotfiles-telemetry-env" = { source = "macos/dotfiles-telemetry-env", mode = "symlink" }
 # Commit signing. configs/git/gitconfig includes it.
@@ -52,7 +51,7 @@ DSDontWriteUSBStores = true
 # file add their own apps.
 # mise adds the missing ones and leaves other login items alone.
 [bootstrap.settings.macos.login_items]
-apps = ["/Applications/Ghostty.app", "/Applications/Raycast.app", "/Applications/Tailscale.app"]
+apps = ["/Applications/Raycast.app", "/Applications/Rex.app", "/Applications/Tailscale.app"]
 
 [bootstrap.settings.macos.defaults."com.apple.ActivityMonitor"]
 SortDirection = 1

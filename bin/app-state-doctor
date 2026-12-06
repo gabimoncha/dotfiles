@@ -62,28 +62,6 @@ spotlight_hotkey_enabled() {
   [[ -z "$enabled" || "$enabled" == "true" || "$enabled" == "1" ]]
 }
 
-managed_link_matches() {
-  [[ -L "$1" && -f "$2" ]] || return 1
-  /usr/bin/ruby -e 'exit(File.identical?(ARGV.fetch(0), ARGV.fetch(1)) ? 0 : 1)' "$1" "$2"
-}
-
-check_ghostty() {
-  local source="${repo_root}/configs/ghostty/config"
-  local target="${HOME}/Library/Application Support/com.mitchellh.ghostty/config"
-
-  if managed_link_matches "$target" "$source"; then
-    ok "Ghostty config is linked at ~/Library/Application Support/com.mitchellh.ghostty/config"
-    return 0
-  fi
-
-  if [[ -e "$target" || -L "$target" ]]; then
-    warn "Ghostty config exists but is not linked to this repo"
-  else
-    warn "Ghostty config is missing at ~/Library/Application Support/com.mitchellh.ghostty/config"
-  fi
-  info "Run ./bin/link-dotfiles."
-}
-
 check_tmux() {
   local missing=()
   local plugin
@@ -165,7 +143,6 @@ check_sudo_touch_id() {
 
 check_tmux
 if [[ "$(uname -s)" == Darwin ]]; then
-  check_ghostty
   check_raycast
   check_sudo_touch_id
 fi

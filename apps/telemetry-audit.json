@@ -2120,24 +2120,6 @@
       "setup_actions": {}
     },
     {
-      "id": "ghostty",
-      "tool": "ghostty",
-      "source": "cask",
-      "kind": "app",
-      "research": {
-        "tool": "Ghostty",
-        "status": "none_found",
-        "mechanism": "No documented persistent analytics/usage or crash-upload opt-out setting found. Upstream states built-in crash reports are local and are not automatically sent off the machine.",
-        "sources": [
-          "https://raw.githubusercontent.com/ghostty-org/ghostty/main/README.md",
-          "https://ghostty.org/docs/config/reference"
-        ],
-        "notes": "Crash files are Sentry envelopes at $XDG_STATE_HOME/ghostty/crash, default ~/.local/state/ghostty/crash, generated on restart after a crash. Sending them to the project requires a separate manual sentry-cli send-envelope action. Sentry envelope format does not imply automatic telemetry. Configuration reference has no documented telemetry or crash-report opt-out key. macOS auto-update = off is supported but controls update checks only; reference states update checks do not add explicit tracking beyond normal protocol information. Preserve existing configuration and preferences; no analytics/crash key edit is justified by this audit. Terminal commands and package-manager traffic are separate.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
       "id": "google_chrome",
       "tool": "google-chrome",
       "source": "cask",

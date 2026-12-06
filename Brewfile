@@ -34,7 +34,6 @@ brew "zlib"
 mas "The Unarchiver", id: 425424353
 
 cask "font-hack-nerd-font"
-cask "ghostty"
 cask "google-chrome"
 cask "grok-build-app"
 cask "raycast"

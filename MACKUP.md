@@ -52,8 +52,7 @@ mode or add apps whose files this repository already links.
 ./bin/file-restore mackup --force
 ```
 
-Cursor settings belong here; Ghostty belongs to this repository, and
-AeroSpace to fleet.
+Cursor settings belong here, and AeroSpace to fleet.
 OBS uses Mackup's built-in profile for preferences, profiles and scenes, not
 plugins, logs or caches. SSH uses Mackup's built-in profile: `~/.ssh/config`
 and `~/.ssh/authorized_keys`. It does not copy keys. On a new Mac, make or

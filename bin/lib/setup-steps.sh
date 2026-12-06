@@ -116,7 +116,6 @@ cask_app_bundle_name() {
     expo-orbit) printf 'Orbit' ;;
     figma) printf 'Figma' ;;
     font-hack-nerd-font) printf '' ;;
-    ghostty) printf 'Ghostty' ;;
     google-chrome) printf 'Google Chrome' ;;
     grok-build-app) printf 'Grok Build' ;;
     helium-browser) printf 'Helium' ;;

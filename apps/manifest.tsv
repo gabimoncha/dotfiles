@@ -1,7 +1,6 @@
 # Apps for every Mac. apps/manifest.devhost.tsv adds the apps of the development
 # Macs, and apps/manifest.<profile>.tsv adds the apps of one profile.
 # key	type	token_or_url	app_bundle	notes
-ghostty	cask	ghostty	Ghostty	Homebrew cask.
 google-chrome	cask	google-chrome	Google Chrome	Homebrew cask.
 grok-build-app	cask	grok-build-app	Grok Build	Homebrew cask; the Cursor editor, renamed. It links the cursor and grok-build commands.
 mole	formula	mole	-	Homebrew formula; the mise entry github:tw93/Mole gets only the analyze and status helpers, not the mo and mole commands.
