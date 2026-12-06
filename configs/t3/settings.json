@@ -602,7 +602,11 @@
         "opencode/iceman-free",
         "opencode/inkling-2-small-free",
         "opencode/hy4-flash-free",
-        "opencode/beam-free"
+        "opencode/beam-free",
+        "opencode/seaglass-alpha-free",
+        "opencode/subq-savant-1.4-free",
+        "opencode/tidepool-alpha-free",
+        "opencode/tinsel-alpha-free"
       ],
       "modelOrder": [
         "opencode/deepseek-v4.1-flash-free",
