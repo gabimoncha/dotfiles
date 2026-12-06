@@ -34,7 +34,9 @@
         "gpt-6.1-sol",
         "gpt-6-sol",
         "claude-fable-5-2",
-        "claude-opus-5-5"
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5"
       ],
       "modelOrder": [
         "gpt-6.2-astra",
@@ -133,7 +135,14 @@
         "glm-5p3-flash",
         "deepseek-v41-flash-1017",
         "gemini-4-carbon",
-        "gemini-4-hydrogen"
+        "gemini-4-hydrogen",
+        "gpt-6-luna",
+        "gpt-6.1-terra",
+        "gpt-6-astra",
+        "gpt-6.2-astra",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.2-sol"
       ],
       "modelOrder": [
 
