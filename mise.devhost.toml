@@ -32,6 +32,10 @@
 "~/.t3/userdata/settings.json/dotfiles" = { source = "configs/t3/settings.json", merge = true, permissions = "0600" }
 "~/.config/opencode/opencode.json/dotfiles" = { source = "configs/opencode/opencode.json", merge = true, permissions = "0600" }
 "~/.pi/agent/settings.json/dotfiles" = { source = "configs/pi/settings.json", merge = true, permissions = "0600" }
+# The Rex session-start hook, as `rex skill setup` writes it. The Claude Code
+# hook is in configs/claude/settings.json, and the Rex skill is in
+# configs/agents/skills/rex. Codex runs a new hook only after /hooks approves it.
+"~/.codex/hooks.json/dotfiles" = { source = "configs/codex/hooks.json", merge = true, permissions = "0600" }
 
 # mise keeps a glob link after its source goes away. This hook removes the
 # broken skill links, the CLI's (../../.agents/skills/<name>) and mise's. It runs

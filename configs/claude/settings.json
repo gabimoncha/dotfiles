@@ -39,6 +39,15 @@
             "command": "[ -z \"$CLAUDE_ENV_FILE\" ] || grep -qsF 'mise hook-env --force' \"$CLAUDE_ENV_FILE\" || printf '%s\\n' '[ -n \"${__MISE_TASK_TOOL_ARGS-}${MISE_TASK_NAME-}\" ] || eval \"$(mise hook-env --force -s \"${ZSH_VERSION:+zsh}${BASH_VERSION:+bash}\")\"' >> \"$CLAUDE_ENV_FILE\""
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
