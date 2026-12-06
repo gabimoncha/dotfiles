@@ -60,15 +60,10 @@ When shims are absent from PATH, use `mise exec -- <command>`.
 
 ## tmux over SSH
 
-An interactive SSH login to a host with these dotfiles attaches to a tmux
-session that has no client. With no free session, it creates `main`, or a
-numbered session when `main` is in use. The session keeps running when the
-connection drops or you close the terminal, and the next login gets it back.
-When several connections drop at once, a login can get another free session
-than before. `prefix d` detaches and ends the SSH connection. `exit` in the
-last window closes the session. The prefix is `Ctrl-a`. Run
-`ssh -t HOST zsh` for a shell outside tmux, or
-`ssh -t HOST tmux new-session -A -s NAME` for a named session.
+An interactive SSH login starts a plain shell. For sessions that survive a
+dropped connection, open the host in Rex, which keeps them on the host's Rex
+server. tmux stays installed for Claude Code agent teams. Run
+`ssh -t HOST tmux new-session -A -s NAME` for a tmux session on a host.
 
 From a tmux on your Mac, the remote session hides its status bar and uses the
 prefix `Ctrl-b`, so you see one status bar, `Ctrl-a` goes to the Mac tmux, and
