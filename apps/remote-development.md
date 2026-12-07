@@ -221,8 +221,8 @@ DOTFILES_SKIP_GITHUB_AUTH=1 ./bin/setup   # until you log in to GitHub
 Setup installs Ruby, Git, and curl (`bin/linux-prerequisites`), zsh,
 build-essential, and unzip (`mise.linux.toml`), makes zsh the login shell,
 installs the shared mise tools, and installs the tools in
-`apps/standalone.tsv`: mise, Codex, Claude Code, Cursor Agent, OpenCode, Pi,
-and T3. It links the shared dotfiles and skips the Mac-only ones. The agent
+`apps/standalone.tsv`: mise, Codex, Claude Code, Cursor Agent, OpenCode,
+Antigravity CLI, Pi, and T3. It links the shared dotfiles and skips the Mac-only ones. The agent
 rules of the box come from its fleet host folder.
 
 The apt packages and the login shell live in the container layer. After a

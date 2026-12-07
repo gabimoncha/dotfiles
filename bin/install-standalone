@@ -124,6 +124,12 @@ run_installer() {
     claude) bash "$installer" ;;
     cursor) PATH="$(dirname "$command"):$PATH" bash "$installer" ;;
     opencode) bash "$installer" --no-modify-path ;;
+    # `agy install` adds a PATH line to every shell file in HOME, and those
+    # files link into this repo. A temporary HOME gets the lines instead.
+    antigravity)
+      mkdir "$(dirname "$installer")/home" &&
+        HOME="$(dirname "$installer")/home" bash "$installer" --dir "$(dirname "$command")"
+      ;;
     # Pi reads /dev/tty even with redirected stdin. A new session prevents
     # interactive prompts and prevents it from changing shell profiles.
     pi) PI_LEGACY_INSTALL=0 /usr/bin/ruby -e 'Process.setsid; exec("sh", ARGV.fetch(0))' "$installer" ;;
@@ -271,9 +277,9 @@ status_one() {
   local name="$1" command="$2" version
   if standalone_installed "$name"; then
     version="$(standalone_version "$name" "$command" 2>/dev/null | head -n 1)" || version="version check failed"
-    printf 'ok       %-9s %s (%s)\n' "$name" "$command" "$version"
+    printf 'ok       %-11s %s (%s)\n' "$name" "$command" "$version"
   else
-    printf 'missing  %-9s %s\n' "$name" "$command"
+    printf 'missing  %-11s %s\n' "$name" "$command"
     return 1
   fi
 }

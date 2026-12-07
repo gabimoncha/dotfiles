@@ -328,7 +328,7 @@ the terminal.
 
 The first phase installs the foundation tools: Homebrew, standalone mise, an
 isolated GitHub CLI, Codex CLI, and Claude Code. On every role except lightshell,
-it also installs Cursor Agent and OpenCode v2.
+it also installs Cursor Agent, OpenCode v2, and Antigravity CLI.
 It also installs one app, Raycast, and changes an attribute of it, so that
 macOS shows the App Management prompt in this phase and not in the middle of
 the app installs. Then it stops:

@@ -19,6 +19,7 @@ codex	all	first	~/.local/bin/codex	~/.codex/packages/standalone	https://chatgpt.
 claude	all	first	~/.local/bin/claude	~/.local/share/claude	https://claude.ai/install.sh	upgrade
 cursor	linux,mainhost,devstation	first	~/.local/bin/agent	~/.local/share/cursor-agent	https://cursor.com/install	update
 opencode	linux,mainhost,devstation	first	~/.opencode/bin/opencode	~/.opencode/bin	https://opencode.ai/v2/install	upgrade
+antigravity	linux,mainhost,devstation	first	~/.local/bin/agy	~/.local/bin	https://antigravity.google/cli/install.sh	update
 pi	linux,mainhost,devstation	after-mise	~/.pi/agent/bin/pi	~/.pi/agent	https://pi.dev/install.sh	update --all
 t3	linux,devstation	first	~/.local/bin/t3	~/.t3/runtime/versions	https://t3.codes/install.sh	-
 rex	linux	first	/usr/bin/rex	/usr/bin	https://pkgs.superlogical.com/rex/install.sh	installer
