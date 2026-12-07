@@ -306,6 +306,10 @@ checksum = "sha256:41f7d9f2b769a8f8ec1d59441fdaafc44687f1425088bb2440a56257f2d58
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.6-hc645fd0_0.conda"
 checksum = "sha256:822b2a88313977594230b7be745324e4c50293a35cf9244bb19ecc9c2c385288"
 
+[conda-packages.macos-arm64."libcxx-23.1.7-hc645fd0_0@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda"
+checksum = "sha256:16f8f5fff8f2c67b46309dff79388bcb0967790dca51204cf4e862bad80e0964"
+
 [conda-packages.macos-arm64."libdav1d7-1.5.5-h602ebc4_0@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/libdav1d7-1.5.5-h602ebc4_0.conda"
 checksum = "sha256:8ac62d590c1d7476af6a32ab339aee73659cceef98e5fc266cf5b9e8dd19c6fd"
@@ -550,6 +554,10 @@ checksum = "sha256:6a59822009524ea227ef1e7585fc18b0835c127069661f5b3a1165c0e3fb3
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda"
 checksum = "sha256:44fbc526456571a9fb8fa18157f6f269d4d4bd40eef20183a93b9c9296f94497"
 
+[conda-packages.macos-arm64."openssl-4.1.1-hbc83236_0@c1b73878875fcef502c3d18f6926f84c"]
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/openssl-4.1.1-hbc83236_0.conda"
+checksum = "sha256:d3aa1378466c6b31acbbeaada4bbe61ed6cc7ceed6f4f57d4c3ee9fb5b8189e8"
+
 [conda-packages.macos-arm64."pango-1.58.2-hc6efcc1_3@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/pango-1.58.2-hc6efcc1_3.conda"
 checksum = "sha256:4206a8d179dbc2ae070d7c5ed148b73ccf5ec8a962f428e2645527bad9c016de"
@@ -711,15 +719,14 @@ url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/asset
 provenance = "github-attestations"
 
 [[tools.ccache]]
-version = "4.14.3"
+version = "4.14.4"
 backend = "github:ccache/ccache"
 specifiers = ["latest"]
 
 [tools.ccache."platforms.macos-arm64"]
-checksum = "sha256:764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5"
-checksum_source = "mise-versions"
-url = "https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3-darwin.tar.gz"
-url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/725170134"
+checksum = "sha256:de1429cbcd37d761c5b01153aa99f6f7df7b9a6796d0bd6661bea72782954c72"
+url = "https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4-darwin.tar.gz"
+url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/814298585"
 
 [[tools.cloudflared]]
 version = "2026.10.2"
@@ -1263,7 +1270,7 @@ backend = "npm:oh-my-t3"
 specifiers = ["0.8.1"]
 
 [[tools."npm:skills"]]
-version = "1.9.1"
+version = "1.10.0"
 backend = "npm:skills"
 specifiers = ["latest"]
 
@@ -1386,7 +1393,7 @@ conda_deps = [
 ]
 
 [[tools.portless]]
-version = "0.18.1"
+version = "0.19.0"
 backend = "npm:portless"
 specifiers = ["latest"]
 
@@ -1409,7 +1416,7 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.redis]]
-version = "8.10.3"
+version = "8.12.0"
 backend = "conda:redis-server"
 specifiers = ["latest"]
 
@@ -1417,8 +1424,8 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.redis."platforms.linux-x64"]
-checksum = "sha256:abf11922000cd415bfa9767e960a9562046ac7be1aea84bfff62aba680642793"
-url = "https://conda.anaconda.org/conda-forge/linux-64/redis-server-8.10.3-h89b2107_0.conda"
+checksum = "sha256:efe7ff12f195ed8e872075747f89026d458604191e79a5082a4e2f9c5343ecb2"
+url = "https://conda.anaconda.org/conda-forge/linux-64/redis-server-8.12.0-h89b2107_0.conda"
 conda_deps = [
     "libgcc-16.2.0-ha9f2e26_7@5ccb58a007fe5626d5765256a0c18b6f",
     "libstdcxx-16.2.0-h934c35e_7@5ccb58a007fe5626d5765256a0c18b6f",
@@ -1429,11 +1436,11 @@ conda_deps = [
 ]
 
 [tools.redis."platforms.macos-arm64"]
-checksum = "sha256:8fccb438eca33dc3c38a1ca5cf2d71f67e966ea1a2cb13d39ab5b43a607894ef"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/redis-server-8.10.3-hff47066_0.conda"
+checksum = "sha256:623bd960d860236ac1ea4b2c4a901bc631d844f98f16afcc93db9f58ed81a343"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/redis-server-8.12.0-h47247fb_0.conda"
 conda_deps = [
-    "libcxx-23.1.6-hc645fd0_0@c1b73878875fcef502c3d18f6926f84c",
-    "openssl-3.6.5-h55eecbc_0@c1b73878875fcef502c3d18f6926f84c",
+    "openssl-4.1.1-hbc83236_0@c1b73878875fcef502c3d18f6926f84c",
+    "libcxx-23.1.7-hc645fd0_0@c1b73878875fcef502c3d18f6926f84c",
     "ca-certificates-2026.11.20-hbd8a1cb_0@18d15a582b33db35de5b9b2165de46b2",
 ]
 
@@ -1459,34 +1466,37 @@ url = "https://github.com/mozilla/sccache/releases/download/v0.20.1/sccache-v0.2
 url_api = "https://api.github.com/repos/mozilla/sccache/releases/assets/788075078"
 
 [[tools.shellcheck]]
-version = "0.11.0"
+version = "0.12.0"
 backend = "aqua:koalaman/shellcheck"
 specifiers = ["latest"]
 
 [tools.shellcheck."platforms.linux-x64"]
-checksum = "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056942"
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools.shellcheck."platforms.macos-arm64"]
-checksum = "sha256:56affdd8de5527894dca6dc3d7e0a99a873b0f004d7aabc30ae407d3f48b0a79"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056932"
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [[tools.shfmt]]
-version = "3.14.1"
+version = "3.15.0"
 backend = "aqua:mvdan/sh"
 specifiers = ["latest"]
 
 [tools.shfmt."platforms.linux-x64"]
-checksum = "sha256:76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf"
-url = "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_amd64"
-url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/547320883"
+checksum = "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762022"
 
 [tools.shfmt."platforms.macos-arm64"]
-checksum = "sha256:b7c872db63553ccffc7253aba3ed7d4885a27d83f1ba567b1138c6315a5847e5"
-url = "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_darwin_arm64"
-url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/547320930"
+checksum = "sha256:f47c095e05b61181986ae2043ff5025b6b7232ac194a75f519ab3f8e364653a9"
+checksum_source = "mise-versions"
+url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_arm64"
+url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817762072"
 
 [[tools.typst]]
 version = "0.15.1"
@@ -1516,7 +1526,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884643"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "68.0.0"
+version = "68.5.0"
 backend = "npm:vercel"
 specifiers = ["latest"]
 
