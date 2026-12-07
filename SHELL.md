@@ -105,7 +105,9 @@ keytool -list -v -keystore "$HOME/.android/debug.keystore" -alias androiddebugke
 ## Coding agent updates
 
 `harness update` updates Codex, Claude Code, Pi and its packages, OpenCode v2,
-and Cursor Agent. Vendor updates run in parallel. The T3 Code desktop app
+and Cursor Agent. Vendor updates run in parallel. After the Codex CLI, it
+updates the Codex background server (`codex app-server daemon update`) where
+Codex installed one. That update can stop a running Codex session. The T3 Code desktop app
 updates itself and its `t3` command. On Linux, the T3 app updates the T3
 server. A failure does not stop other
 updates, and the command returns nonzero when any update fails.

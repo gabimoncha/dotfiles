@@ -115,11 +115,11 @@ run_installer() {
   case "$name" in
     mise)
       PATH="$work_dir:$PATH" DOTFILES_INSTALLER_CURL="$(cat "$work_dir/real-curl")" \
-      MISE_VERSION="v${pinned_mise_version}" MISE_INSTALL_PATH="$command" MISE_INSTALL_HELP=0 sh "$installer"
+        MISE_VERSION="v${pinned_mise_version}" MISE_INSTALL_PATH="$command" MISE_INSTALL_HELP=0 sh "$installer"
       ;;
     codex)
       PATH="$(dirname "$command"):$PATH" CODEX_NON_INTERACTIVE=1 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" \
-      CODEX_INSTALL_DIR="$(dirname "$command")" sh "$installer"
+        CODEX_INSTALL_DIR="$(dirname "$command")" sh "$installer"
       ;;
     claude) bash "$installer" ;;
     cursor) PATH="$(dirname "$command"):$PATH" bash "$installer" ;;
@@ -241,6 +241,19 @@ install_one() {
   [[ "$name" != cursor ]] || repair_cursor_launchd_path "$(dirname "$command")"
 }
 
+# `codex update` updates only the CLI. Codex installs its background server,
+# the app-server daemon, separately, so update the daemon where Codex installed
+# one. The daemon update can stop a running Codex session.
+update_codex_daemon() {
+  local command="$1"
+  [[ -e "${CODEX_HOME:-$HOME/.codex}/packages/app-server-daemon/current" ]] || return 0
+  if [[ "$DOTFILES_RUN_MODE" == dry-run ]]; then
+    printf 'Would run: %q app-server daemon update\n' "$command"
+    return 0
+  fi
+  CODEX_NON_INTERACTIVE=1 "$command" app-server daemon update
+}
+
 update_one() {
   local name="$1" command="$2" arguments="$3" installer_url="${4:-}" args=() dir status=0
   if [[ "$name" == mise ]]; then
@@ -265,10 +278,14 @@ update_one() {
     printf 'Would run: %q' "$command"
     printf ' %q' "${args[@]}"
     printf '\n'
+    [[ "$name" != codex ]] || update_codex_daemon "$command"
     return 0
   fi
   case "$name" in
-    codex) CODEX_NON_INTERACTIVE=1 "$command" "${args[@]}" ;;
+    codex)
+      CODEX_NON_INTERACTIVE=1 "$command" "${args[@]}" || return
+      update_codex_daemon "$command"
+      ;;
     *) "$command" "${args[@]}" ;;
   esac
 }
