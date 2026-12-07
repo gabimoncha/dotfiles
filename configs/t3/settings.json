@@ -636,7 +636,8 @@
         "gemini-pro-orchestrator",
         "gemini-pro-orchestrator-argon",
         "claude-opus-5-5",
-        "claude-sonnet-5-5"
+        "claude-sonnet-5-5",
+        "gemini-pro-orchestrator-neon"
       ],
       "modelOrder": [
 
