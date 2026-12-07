@@ -245,7 +245,6 @@ specifiers = ["latest"]
 
 [tools.lazygit."platforms.linux-x64"]
 checksum = "sha256:0347b058ceccd067f412e6db1a40217a4161fca53663183ffe34d0ac429a3f87"
-checksum_source = "mise-versions"
 url = "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz"
 url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/822213003"
 
@@ -448,7 +447,6 @@ specifiers = ["latest"]
 
 [tools.zoxide."platforms.linux-x64"]
 checksum = "sha256:566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0"
-checksum_source = "mise-versions"
 url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/826644547"
 
