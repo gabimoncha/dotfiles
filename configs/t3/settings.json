@@ -677,6 +677,10 @@
       "driver": "opencode",
       "displayName": "OpenCode",
       "enabled": true
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "enabled": true
     }
   },
   "defaultThreadEnvMode": "worktree",

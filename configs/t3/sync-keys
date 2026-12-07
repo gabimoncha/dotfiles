@@ -36,6 +36,8 @@ public .providerInstances.pi.enabled
 public .providerInstances.opencode.driver
 public .providerInstances.opencode.displayName
 public .providerInstances.opencode.enabled
+public .providerInstances.antigravity.driver
+public .providerInstances.antigravity.enabled
 private .providerInstances.codex.config.binaryPath
 private .providerInstances.codex.config.homePath
 private .providerInstances.codex.config.shadowHomePath
