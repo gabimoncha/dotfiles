@@ -60,6 +60,8 @@ small cases in that script:
 - Pi owns `~/.pi/agent`. mise still owns Node and npm, so setup installs Pi
   after the Node inventory.
 - OpenCode v2 owns `~/.opencode/bin`.
+- Antigravity CLI owns `~/.local/bin/agy`. Its installer runs with a temporary
+  HOME, because `agy install` adds a PATH line to every shell file in HOME.
 - Cursor Agent owns `~/.local/share/cursor-agent`. The Cursor editor, now
   Grok Build, is the `grok-build-app` cask.
 - mise lives at `~/.local/bin/mise`. Its pinned installer is checksum-verified.
