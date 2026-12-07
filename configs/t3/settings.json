@@ -11,6 +11,10 @@
     {
       "provider": "claudeAgent",
       "model": "claude-fable-5-2"
+    },
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
     }
   ],
   "defaultModelSelection": {
@@ -142,7 +146,8 @@
         "gpt-6.2-astra",
         "gpt-6-sol",
         "gpt-6.1-sol",
-        "gpt-6.2-sol"
+        "gpt-6.2-sol",
+        "gemini-4-neon"
       ],
       "modelOrder": [
 
@@ -622,6 +627,19 @@
         "opencode/iceman-free",
         "opencode/inkling-2-small-free",
         "opencode/longcat-2.5-free"
+      ]
+    },
+    "antigravity": {
+      "hiddenModels": [
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-pro-orchestrator",
+        "gemini-pro-orchestrator-argon",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "modelOrder": [
+
       ]
     }
   },

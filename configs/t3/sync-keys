@@ -17,6 +17,8 @@ public .providerModelPreferences.pi.hiddenModels
 public .providerModelPreferences.pi.modelOrder
 public .providerModelPreferences.opencode.hiddenModels
 public .providerModelPreferences.opencode.modelOrder
+public .providerModelPreferences.antigravity.hiddenModels
+public .providerModelPreferences.antigravity.modelOrder
 public .reviewGuidesEnabled
 public .reviewGuideModelSelection.instanceId
 public .reviewGuideModelSelection.model
