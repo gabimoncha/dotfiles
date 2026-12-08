@@ -50,6 +50,7 @@ minimumReleaseAgeExcludes = [
   "@cloudflare/build-output-utils",
   "@cloudflare/config",
   "@cloudflare/runtime-types",
+  "@cloudflare/workers-types",
   "miniflare",
 ]
 globalStore = true
