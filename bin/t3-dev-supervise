@@ -21,6 +21,9 @@ export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
 # The daemon does not read the zsh files that load the telemetry opt-outs.
 # T3 and its agents inherit them here.
 [ ! -r "$HOME/.config/zsh/telemetry.sh" ] || . "$HOME/.config/zsh/telemetry.sh"
+# Only interactive zsh loads the private secrets file from fleet. Codex in T3
+# reads CLIPROXYAPI_API_KEY from the T3 process, so load the file here too.
+[ ! -r "$HOME/.config/local/secrets.zsh" ] || . "$HOME/.config/local/secrets.zsh"
 export T3CODE_HOME="$HOME/.t3" T3CODE_HOST=0.0.0.0 T3CODE_PORT=3773
 # `t3 serve` uses the working directory for provider sessions.
 cd /workspace

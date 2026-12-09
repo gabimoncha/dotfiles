@@ -274,6 +274,10 @@ does not configure a running app. On macOS, a private
 `~/Library/LaunchAgents/local.cliproxyapi.environment.plist` loads that file and
 runs `launchctl setenv` at login for apps opened from the Dock. Reopen an app
 that was already running when the environment changed.
+In `nasbox`, the T3 daemon reads no zsh files. `bin/t3-dev-supervise` loads
+the private `~/.config/local/secrets.zsh` from fleet before it starts T3, so
+the key reaches T3 and Codex. Nothing refreshes the key there. After a key
+change, restart T3 with `./bin/container-daemons restart t3`.
 Remove conflicting Claude auth helpers and cloud-provider overrides. Restart
 clients after configuration.
 `./bin/save-settings` excludes the private URLs and tokens.
