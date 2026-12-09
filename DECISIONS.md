@@ -588,6 +588,8 @@ development network for `nasbox` clients. The NAS's existing Tailscale Serve
 provides remote HTTPS access. Dotfiles keeps the public provider settings;
 fleet keeps the Compose file. Private client URLs, keys, and the live
 server configuration stay outside Git. Codex uses `env_key` for its proxy key.
+In `nasbox`, `bin/t3-dev-supervise` loads the key from the private secrets
+file, because the T3 daemon reads no zsh files.
 T3's shared launch arguments select the proxy. The global Codex provider stays
 `openai` so the desktop app can use ChatGPT sign-in. T3 shares only the default
 Codex instance's driver and launch arguments; its other state stays local.
