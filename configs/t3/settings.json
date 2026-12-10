@@ -1,10 +1,6 @@
 {
   "favorites": [
     {
-      "provider": "claudeAgent",
-      "model": "claude-opus-5-5"
-    },
-    {
       "provider": "codex",
       "model": "gpt-6.2-sol"
     },
@@ -13,17 +9,21 @@
       "model": "claude-fable-5-2"
     },
     {
+      "provider": "claudeAgent",
+      "model": "claude-opus-5-5"
+    },
+    {
       "provider": "antigravity",
       "model": "gemini-4-neon"
     }
   ],
   "defaultModelSelection": {
-    "instanceId": "claudeAgent",
-    "model": "claude-opus-5-5"
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon"
   },
   "textGenerationModelSelection": {
     "instanceId": "codex",
-    "model": "gpt-6.2-sol"
+    "model": "gpt-6.1-terra"
   },
   "providerModelPreferences": {
     "codex": {
@@ -636,7 +636,6 @@
         "gemini-pro-orchestrator",
         "gemini-pro-orchestrator-argon",
         "claude-opus-5-5",
-        "claude-sonnet-5-5",
         "gemini-pro-orchestrator-neon"
       ],
       "modelOrder": [
@@ -646,20 +645,12 @@
   },
   "reviewGuidesEnabled": true,
   "reviewGuideModelSelection": {
-    "instanceId": "codex",
-    "model": "gpt-6.2-sol",
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon",
     "options": [
       {
-        "id": "reasoningEffort",
-        "value": "high"
-      },
-      {
-        "id": "serviceTier",
-        "value": "ultrafast"
-      },
-      {
-        "id": "cyberAccessProgram",
-        "value": "standard"
+        "id": "thought_level",
+        "value": "medium"
       }
     ]
   },
@@ -711,14 +702,13 @@
     "mode": "conventional_commits"
   },
   "storageCleanup": {
-    "worktreeAfterDays": 21,
+    "worktreeAfterDays": 15,
     "worktreeSettledAfterDays": 10,
     "worktreeOnMerge": true,
     "worktreeOnDelete": true,
     "worktreeUnchanged": true
   },
-  "compactIdleThreads": true,
-  "idleCompaction": "beforeCacheExpires",
+  "idleCompaction": "off",
   "snoozeLimitedThreads": true,
   "autoResumeLimitedThreads": true,
   "snoozePresets": [
