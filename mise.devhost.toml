@@ -62,10 +62,16 @@ if [ -e "$HOME/.gemini/config/hooks.json" ]; then
     [ -d "$agy_cfg" ] || continue
     target="$agy_cfg/hooks.json"
     if [ -L "$target" ]; then
-      if [ "$(readlink "$target" || true)" = "$HOME/.gemini/config/hooks.json" ]; then
+      current="$(readlink "$target" || true)"
+      if [ "$current" = "$HOME/.gemini/config/hooks.json" ]; then
         continue
       fi
-      ln -sfn "$HOME/.gemini/config/hooks.json" "$target" && echo "Updated $target" || true
+      case "$current" in
+        */.gemini/config/hooks.json | */configs/antigravity/hooks.json)
+          ln -sfn "$HOME/.gemini/config/hooks.json" "$target" && echo "Updated $target" || true ;;
+        *)
+          echo "Left custom link $target -> $current intact" || true ;;
+      esac
     elif [ ! -e "$target" ]; then
       ln -s "$HOME/.gemini/config/hooks.json" "$target" && echo "Linked $target" || true
     fi

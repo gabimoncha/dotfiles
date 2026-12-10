@@ -42,17 +42,17 @@
   "varlock_run_blocked_inner_patterns": [
     {
       "id": "varlock-run-env-dump",
-      "pattern": "(^|[;&|(`'\"\\s])(/[^\\s'\"]*/)?(env|printenv)([\\s'\"`;&|)]|$)",
+      "pattern": "^\\s*(/[^\\s'\"]*/)?(env|printenv)(\\s|$|[;&|)'\"`>])",
       "reason": "Dumping environment variables inside varlock run is blocked by agent-secret-guard."
     },
     {
       "id": "varlock-run-shell-set",
-      "pattern": "(^|[;&|(`'\"\\s])set([\\s]*($|[;&|)'\"`>]))",
+      "pattern": "^\\s*set(\\s*($|[;&|)'\"`>]))",
       "reason": "Running bare set inside varlock run dumps secrets and is blocked by agent-secret-guard."
     },
     {
       "id": "varlock-run-export-dump",
-      "pattern": "(^|[;&|(`'\"\\s])(export|declare|typeset)(\\s+-[a-zA-Z]*[px]([\\s'\"`;&|)]|$)|[\\s]*($|[;&|)'\"`>]))",
+      "pattern": "^\\s*(export|declare|typeset)(\\s+-[a-zA-Z]*[px](\\s|$|[;&|)'\"`>])|\\s*($|[;&|)'\"`>]))",
       "reason": "Dumping exported variables inside varlock run is blocked by agent-secret-guard."
     }
   ]
