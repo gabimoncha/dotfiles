@@ -54,7 +54,6 @@ public .desktop.appearanceDarkChromeTheme.semanticColors.diffAdded
 public .desktop.appearanceDarkChromeTheme.semanticColors.diffRemoved
 public .desktop.appearanceDarkChromeTheme.semanticColors.skill
 public .desktop.followUpQueueMode
-public .desktop.conversationDetailMode
 public .desktop.ambient-suggestions-enabled
 public .desktop.enabled-reasoning-efforts
 public .desktop.show-context-window-usage
@@ -73,8 +72,9 @@ private .mcp_servers
 private .notify
 private .marketplaces
 private .tui
-# configs/codex/defaults.toml sets the sandbox only once. Each host owns it.
+# configs/codex/defaults.toml sets these keys only once. Each host owns them.
 private .sandbox_mode
+private .desktop.conversationDetailMode
 public .model_providers.cliproxyapi.name
 public .model_providers.cliproxyapi.wire_api
 public .model_providers.cliproxyapi.env_key

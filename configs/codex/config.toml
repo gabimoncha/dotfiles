@@ -67,7 +67,6 @@ appearanceTheme = "system"
 appearanceLightCodeThemeId = "everforest"
 appearanceDarkCodeThemeId = "everforest"
 followUpQueueMode = "queue"
-conversationDetailMode = "STEPS_COMMANDS"
 ambient-suggestions-enabled = false
 enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "persistent", "max"]
 show-context-window-usage = true

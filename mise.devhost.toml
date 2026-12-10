@@ -3,8 +3,8 @@
 # entry here. The agent rules come from fleet.
 
 [dotfiles]
-"~/.androidrc" = { source = "configs/android/androidrc", mode = "symlink" }
-"~/.config/.bunfig.toml" = { source = "configs/bun/bunfig.toml", mode = "symlink" }
+"~/.androidrc" = { source = "configs/android/androidrc", mode = "symlink", main_checkout = true }
+"~/.config/.bunfig.toml" = { source = "configs/bun/bunfig.toml", mode = "symlink", main_checkout = true }
 
 # A link to mise acts as a shim: mise runs the tool that the link name names.
 # The Claude and Codex MCP configs start this path. A link to the tool's
@@ -16,9 +16,9 @@
 # into the repository, so commit configs/agents after `skills add`, `update`,
 # or `remove`. Claude Code reads only ~/.claude/skills, so each skill also gets
 # a link there. The glob leaves Claude Code's own items in that folder alone.
-"~/.agents/skills" = { source = "configs/agents/skills", mode = "symlink" }
-"~/.agents/.skill-lock.json" = { source = "configs/agents/skill-lock.json", mode = "symlink" }
-"~/.claude/skills/*" = { source = "configs/agents/skills/*", mode = "symlink" }
+"~/.agents/skills" = { source = "configs/agents/skills", mode = "symlink", main_checkout = true }
+"~/.agents/.skill-lock.json" = { source = "configs/agents/skill-lock.json", mode = "symlink", main_checkout = true }
+"~/.claude/skills/*" = { source = "configs/agents/skills/*", mode = "symlink", main_checkout = true }
 # Claude Code asks before it reads a file outside the project, and a skill's
 # real folder is in this repository. An allow rule on a symlinked path applies
 # only when the link path and its target both match
@@ -31,16 +31,16 @@
 # and creates a missing file with mode 0600, because it can hold tokens.
 "~/.t3/userdata/settings.json/dotfiles" = { source = "configs/t3/settings.json", merge = true, permissions = "0600" }
 "~/.config/opencode/opencode.json/dotfiles" = { source = "configs/opencode/opencode.json", merge = true, permissions = "0600" }
-"~/.config/opencode/plugins/secret-guard.ts" = { source = "configs/opencode/plugins/secret-guard.ts", mode = "symlink" }
+"~/.config/opencode/plugins/secret-guard.ts" = { source = "configs/opencode/plugins/secret-guard.ts", mode = "symlink", main_checkout = true }
 "~/.pi/agent/settings.json/dotfiles" = { source = "configs/pi/settings.json", merge = true, permissions = "0600" }
-"~/.pi/agent/extensions/secret-guard.ts" = { source = "configs/pi/extensions/secret-guard.ts", mode = "symlink" }
+"~/.pi/agent/extensions/secret-guard.ts" = { source = "configs/pi/extensions/secret-guard.ts", mode = "symlink", main_checkout = true }
 # The Rex session-start hook and agent-secret-guard PreToolUse hook. The Claude
 # Code hooks are in configs/claude/settings.json, and the Rex skill is in
 # configs/agents/skills/rex. Codex runs a new hook only after /hooks approves it.
 "~/.codex/hooks.json/dotfiles" = { source = "configs/codex/hooks.json", merge = true, permissions = "0600" }
-"~/.codex/rules/secret-guard.rules" = { source = "configs/codex/rules/secret-guard.rules", mode = "symlink" }
-"~/.cursor/hooks.json" = { source = "configs/cursor/hooks.json", mode = "symlink" }
-"~/.gemini/config/hooks.json" = { source = "configs/antigravity/hooks.json", mode = "symlink" }
+"~/.codex/rules/secret-guard.rules" = { source = "configs/codex/rules/secret-guard.rules", mode = "symlink", main_checkout = true }
+"~/.cursor/hooks.json" = { source = "configs/cursor/hooks.json", mode = "symlink", main_checkout = true }
+"~/.gemini/config/hooks.json" = { source = "configs/antigravity/hooks.json", mode = "symlink", main_checkout = true }
 
 # mise keeps a glob link after its source goes away. This hook removes the
 # broken skill links, the CLI's (../../.agents/skills/<name>) and mise's, and

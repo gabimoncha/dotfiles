@@ -9,45 +9,45 @@
 min_version = { soft = "2026.12.6" }
 
 [dotfiles]
-"~/.zshenv" = { source = "configs/zsh/zshenv", mode = "symlink" }
-"~/.zprofile" = { source = "configs/zsh/zprofile", mode = "symlink" }
-"~/.zshrc" = { source = "configs/zsh/zshrc", mode = "symlink" }
-"~/.p10k.zsh" = { source = "configs/zsh/p10k.zsh", mode = "symlink" }
+"~/.zshenv" = { source = "configs/zsh/zshenv", mode = "symlink", main_checkout = true }
+"~/.zprofile" = { source = "configs/zsh/zprofile", mode = "symlink", main_checkout = true }
+"~/.zshrc" = { source = "configs/zsh/zshrc", mode = "symlink", main_checkout = true }
+"~/.p10k.zsh" = { source = "configs/zsh/p10k.zsh", mode = "symlink", main_checkout = true }
 # Each other file in configs/zsh gets its own link in ~/.config/zsh. mise
 # removes the link of a file that is deleted from configs/zsh.
-"~/.config/zsh" = { source = "configs/zsh", mode = "symlink-each", exclude = [
+"~/.config/zsh" = { source = "configs/zsh", mode = "symlink-each", main_checkout = true, exclude = [
   "zshenv",
   "zprofile",
   "zshrc",
   "p10k.zsh",
 ] }
-"~/.config/bash/mise-activate.bash" = { source = "configs/bash/mise-activate.bash", mode = "symlink" }
-"~/.bash_profile" = { source = "configs/bash/bash_profile", mode = "symlink" }
+"~/.config/bash/mise-activate.bash" = { source = "configs/bash/mise-activate.bash", mode = "symlink", main_checkout = true }
+"~/.bash_profile" = { source = "configs/bash/bash_profile", mode = "symlink", main_checkout = true }
 
-"~/.gitconfig" = { source = "configs/git/gitconfig", mode = "symlink" }
-"~/.config/git/ignore" = { source = "configs/git/ignore", mode = "symlink" }
-"~/bin/gh" = { source = "configs/gh/gh", mode = "symlink" }
-"~/bin/dotfiles-gh-real" = { source = "configs/gh/dotfiles-gh-real", mode = "symlink" }
+"~/.gitconfig" = { source = "configs/git/gitconfig", mode = "symlink", main_checkout = true }
+"~/.config/git/ignore" = { source = "configs/git/ignore", mode = "symlink", main_checkout = true }
+"~/bin/gh" = { source = "configs/gh/gh", mode = "symlink", main_checkout = true }
+"~/bin/dotfiles-gh-real" = { source = "configs/gh/dotfiles-gh-real", mode = "symlink", main_checkout = true }
 
-"~/.tmux.conf" = { source = "configs/tmux/tmux.conf", mode = "symlink" }
-"~/.rgrc" = { source = "configs/ripgrep/rgrc", mode = "symlink" }
+"~/.tmux.conf" = { source = "configs/tmux/tmux.conf", mode = "symlink", main_checkout = true }
+"~/.rgrc" = { source = "configs/ripgrep/rgrc", mode = "symlink", main_checkout = true }
 "~/.config/pnpm/config.yaml/dotfiles" = { source = "configs/pnpm/config.yaml", merge = true, permissions = "0600" }
-"~/.config/nvim" = { source = "configs/nvim", mode = "symlink" }
-"~/.config/tsrs/tsgo" = { source = "configs/tsrs/tsgo", mode = "symlink" }
+"~/.config/nvim" = { source = "configs/nvim", mode = "symlink", main_checkout = true }
+"~/.config/tsrs/tsgo" = { source = "configs/tsrs/tsgo", mode = "symlink", main_checkout = true }
 
 # The global mise config folder: runtime tools and settings, each role's
 # config.<role>.toml, and their locks. Its miserc.local.toml links to this
 # repository's .miserc.local.toml, so mise loads this machine's role files.
-"~/.config/mise" = { source = "configs/mise/config", mode = "symlink" }
+"~/.config/mise" = { source = "configs/mise/config", mode = "symlink", main_checkout = true }
 
-"~/bin/harness" = { source = "configs/harness/harness", mode = "symlink" }
-"~/.config/agent-secret-guard/policy.json" = { source = "configs/agent-secret-guard/policy.json", mode = "symlink" }
-"~/bin/agent-secret-guard" = { source = "configs/agent-secret-guard/agent-secret-guard", mode = "symlink" }
+"~/bin/harness" = { source = "configs/harness/harness", mode = "symlink", main_checkout = true }
+"~/.config/agent-secret-guard/policy.json" = { source = "configs/agent-secret-guard/policy.json", mode = "symlink", main_checkout = true }
+"~/bin/agent-secret-guard" = { source = "configs/agent-secret-guard/agent-secret-guard", mode = "symlink", main_checkout = true }
 # Removes the old Claude Code wrapper. T3 Code offers `claude update` only for
 # the vendor command ~/.local/bin/claude. See DECISIONS.md.
 "~/bin/claude" = { mode = "absent" }
-"~/bin/npx" = { source = "configs/npx/npx", mode = "symlink" }
-"~/bin/px" = { source = "configs/npx/npx", mode = "symlink" }
+"~/bin/npx" = { source = "configs/npx/npx", mode = "symlink", main_checkout = true }
+"~/bin/px" = { source = "configs/npx/npx", mode = "symlink", main_checkout = true }
 # These apps rewrite their settings. mise sets only the keys in the sources,
 # and creates a missing file with mode 0600, because it can hold tokens.
 "~/.claude/settings.json/dotfiles" = { source = "configs/claude/settings.json", merge = true, permissions = "0600" }
