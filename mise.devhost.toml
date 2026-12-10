@@ -276,3 +276,14 @@ tilesize = 34
 "windowLayoutScreenGap" = 8
 "windowLayoutShortcutsEnabled" = true
 "windowLayoutWindowGap" = 8
+
+# macOS developer mode for Apple-signed debuggers and physical iOS device
+# testing (such as agent-device). Skipped on Linux via `os = "macos"`, and not
+# loaded on lightshell (MacBook Air). mise v2026.12.6 has no built-in host
+# check for DevToolsSecurity (docs/bootstrap/macos-host.md, "Host checks").
+[doctor.checks.devtools-security]
+description = "macOS developer mode (DevToolsSecurity) is enabled"
+os = "macos"
+run = '/usr/sbin/DevToolsSecurity -status | grep -Eq "^Developer mode is .+ enabled\.$"'
+hint = "Run sudo /usr/sbin/DevToolsSecurity -enable, or ./bin/install-mobile-dev"
+timeout = "10s"

@@ -456,6 +456,22 @@ setting, does not.
 `./bin/app-state-doctor` checks the managed app links, tmux plugins, Raycast,
 Spotlight hotkeys, and Touch ID. It is not a complete installation test.
 
+### Physical iOS devices
+
+Setup enables macOS developer mode (`DevToolsSecurity`) on development Macs
+during `mobile_setup`. Before you run `agent-device` against a physical iPhone
+or iPad over USB, finish these steps on the Mac and the device:
+
+1. Connect the iPhone or iPad over USB, unlock it, and tap **Trust** on the
+   device.
+2. Open **Xcode > Window > Devices and Simulators** once so iOS shows
+   **Settings > Privacy & Security > Developer Mode**. Then turn Developer Mode
+   on.
+
+Configure the signing environment variables (`AGENT_DEVICE_IOS_TEAM_ID` and
+`AGENT_DEVICE_IOS_AUTH_KEY_*`) per machine in the private fleet repository.
+Keep Team IDs, Key IDs, and signing keys out of this public repository.
+
 ## Recovery
 
 To let a coding agent repair a failed step, ask it to follow
@@ -487,7 +503,7 @@ Authentication output is omitted. Review logs before you share them.
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `./bin/preflight`                                       | Check macOS updates, the repository prerequisites, the mise keys, and the lock sidecars.                                                                                                                                                              |
 | `./bin/repo-mise run check`                             | Run the repository checks: `git diff --check`, the task checks, and `./bin/preflight`.                                                                                                                                                                |
-| `./bin/repo-mise doctor project`                        | Check the installed tools, mobile readiness on a Mac, and app state on a main Mac.                                                                                                                                                                    |
+| `./bin/repo-mise doctor project`                        | Check the installed tools, macOS developer mode and mobile readiness on a development Mac, and app state on a main Mac.                                                                                                                               |
 | `./bin/repo-mise bootstrap status`                      | Compare this machine with the checkouts, files, preferences, and login jobs in the mise files.                                                                                                                                                        |
 | `./bin/link-dotfiles [--status \| --diff \| --dry-run]` | Apply, check, or preview the managed files.                                                                                                                                                                                                           |
 | `./bin/repo-mise bootstrap repos status`                | Check the Oh My Zsh, plugin, and TPM checkouts.                                                                                                                                                                                                       |
@@ -502,8 +518,8 @@ Authentication output is omitted. Review logs before you share them.
 | `./bin/install-standalone status`                       | Report the vendor-installed tools in `apps/standalone.tsv`.                                                                                                                                                                                           |
 | `./bin/install-standalone [NAME...]`                    | Install or repair those tools. `--dry-run` previews.                                                                                                                                                                                                  |
 | `./bin/install-steam [--dry-run]`                       | Install Valve's verified ARM64 Steam bootstrapper.                                                                                                                                                                                                    |
-| `./bin/check-mobile-ready`                              | Check Xcode, iOS, Android Studio, the Android SDK and `adb`, and `apps/mobile.Brewfile`. On Linux, check only the Android SDK, the JDK, and `adb`.                                                                                                    |
-| `./bin/install-mobile-dev [--dry-run]`                  | Install or repair Xcode, iOS support, Android Studio, the Android SDK, and the mobile formulae. On Linux, install only the Android SDK.                                                                                                               |
+| `./bin/check-mobile-ready`                              | Check macOS developer mode (`DevToolsSecurity`), Xcode, iOS, Android Studio, the Android SDK and `adb`, and `apps/mobile.Brewfile`. On Linux, check only the Android SDK, the JDK, and `adb`.                                                         |
+| `./bin/install-mobile-dev [--dry-run]`                  | Enable macOS developer mode (`DevToolsSecurity`) and install or repair Xcode, iOS support, Android Studio, the Android SDK, and the mobile formulae. On Linux, install only the Android SDK.                                                          |
 | `./bin/sudo-grant --check`                              | Report a leftover sudo grant. `--enable` and `--disable` change it.                                                                                                                                                                                   |
 | `./bin/setup-tmux`                                      | Install missing TPM plugins and reload a running server.                                                                                                                                                                                              |
 | `./bin/repo-mise bootstrap macos defaults status`       | Compare the macOS preferences, Dock apps, and login items with the mise files.                                                                                                                                                                        |

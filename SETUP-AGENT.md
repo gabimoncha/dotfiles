@@ -99,6 +99,9 @@ The step is `mobile_setup`. The repair is done when
 Run `./bin/install-mobile-dev`. It skips finished steps. Then use the first
 error in its output:
 
+- **macOS developer mode (DevToolsSecurity) is disabled.** Follow the `sudo`
+  rule above, then run `sudo /usr/sbin/DevToolsSecurity -enable` or rerun
+  `./bin/install-mobile-dev`.
 - **The App Store did not install Xcode.** Ask the user to open the App Store
   app, sign in, and confirm that Xcode shows **Get** or **Open**. Then rerun the
   script. If the App Store cannot install Xcode, ask the user to download the

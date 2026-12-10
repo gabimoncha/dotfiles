@@ -46,6 +46,14 @@ fi
 
 if [[ "$macos" -eq 0 ]]; then
   :
+elif mobile_devtools_security_enabled; then
+  pass "macOS developer mode (DevToolsSecurity) is enabled"
+else
+  fail "macOS developer mode (DevToolsSecurity) is disabled (run sudo /usr/sbin/DevToolsSecurity -enable or ./bin/install-mobile-dev)"
+fi
+
+if [[ "$macos" -eq 0 ]]; then
+  :
 elif mobile_android_studio_ready; then
   pass "Android Studio is installed"
 else

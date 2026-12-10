@@ -43,6 +43,19 @@ resolve_mas() {
   printf '%s\n' "$candidate"
 }
 
+# Enables macOS developer mode authorization policies so Apple-signed debuggers
+# and physical iOS device tools (such as agent-device) run without repeated
+# admin prompts. mise v2026.12.6 has no setting for DevToolsSecurity
+# (docs/bootstrap/macos-host.md, "Host checks").
+enable_devtools_security() {
+  if mobile_devtools_security_enabled; then
+    log "macOS developer mode (DevToolsSecurity) is enabled"
+    return 0
+  fi
+  log "Enabling macOS developer mode (DevToolsSecurity)"
+  run sudo "$mobile_devtools_security_bin" -enable
+}
+
 install_xcode() {
   local mas_bin
 
@@ -238,6 +251,7 @@ if [[ "$macos" -eq 1 && "$dry_run" -eq 0 ]] && sudo -n true 2>/dev/null; then
 fi
 
 if [[ "$macos" -eq 1 ]]; then
+  enable_devtools_security || status=1
   # Later Xcode steps need the earlier ones. The Android steps do not need Xcode.
   if install_xcode && configure_xcode; then
     install_ios_platform || status=1
