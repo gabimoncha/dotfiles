@@ -8,10 +8,9 @@
 # when this repository needs a newer release. mise updates itself without the
 # four-day delay, so the installed mise is often newer than the pin.
 # The macOS files need 2026.11.8, the first release that reads
-# [bootstrap.settings.macos]. The pin is 2026.11.14, the release that every
-# fleet host runs, so a new machine gets the mise that the others use.
-pinned_mise_version=2026.11.14
-pinned_installer_sha256=ef67c7eb5845bd1332b6adc07bbf044a3ae10acdd4e8281a9ad6ba035205d101
+# [bootstrap.settings.macos].
+pinned_mise_version=2026.12.6
+pinned_installer_sha256=33116b1fc946c9d65427016d309d792b383d50fef900f79f149d865e0caabe19
 
 # An older mise can refuse the current global config, so read only its version.
 mise_installed_version() {
