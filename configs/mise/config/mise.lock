@@ -419,7 +419,7 @@ url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos
 url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688988"
 
 [[tools.turbo]]
-version = "2.11.13"
+version = "2.11.14"
 backend = "npm:turbo"
 specifiers = ["latest"]
 
