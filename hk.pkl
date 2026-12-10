@@ -10,6 +10,7 @@ local shellFiles =
   List(
     "bin/*",
     "bin/lib/*.sh",
+    "configs/agent-secret-guard/agent-secret-guard",
     "configs/bash/*.bash",
     "configs/bash/bash_profile",
     "configs/gh/gh",
@@ -65,7 +66,11 @@ hooks {
   ["pre-commit"] {
     fix = true
     stash = "git"
-    steps = hookSteps
+    steps = (hookSteps) {
+      ["varlock-scan"] {
+        check = "if [ -f .env.schema ] && command -v varlock >/dev/null 2>&1; then varlock scan --staged; fi"
+      }
+    }
   }
   ["check"] {
     steps = hookSteps

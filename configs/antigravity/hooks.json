@@ -1,0 +1,16 @@
+{
+  "secret-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/bin/agent-secret-guard --harness antigravity",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

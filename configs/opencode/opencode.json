@@ -1,3 +1,95 @@
 {
-  "$schema": "https://opencode.ai/config.json"
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "~/.config/local/secrets.zsh",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.config/fleet/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "~/.varlock/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/*.p8",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env.local",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env.*.local",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.config/local/secrets.zsh",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.config/fleet/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.varlock/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.p8",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.env.local",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.env.*.local",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*security*find-generic-password*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*security*find-internet-password*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*varlock*printenv*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*varlock*reveal*",
+      "effect": "deny"
+    }
+  ]
 }
