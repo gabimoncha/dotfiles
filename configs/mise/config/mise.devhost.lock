@@ -1406,25 +1406,25 @@ backend = "npm:portless"
 specifiers = ["latest"]
 
 [[tools.python]]
-version = "3.15.2"
+version = "3.15.3"
 backend = "core:python"
 specifiers = [
     "3.15",
-    "3.15.2",
+    "3.15.3",
 ]
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:7b03163a980c607ba8194709d4a4086735a7a9c488cc475b098157306927b36b"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "sha256:c2c2993b2596ecab4aeee241a61d3aa52b0420782604b3dfac499c0aa8942323"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3+20261208-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
-checksum = "sha256:1b1b03fca8aa351698403f3d100ee83db7a5d99748fc7707681ac31a6a846ad9"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2+20261026-aarch64-apple-darwin-install_only_stripped.tar.gz"
+checksum = "sha256:3ea2087f4c0a453f4978acebe3376e210fff5d43bda11d33e9d5fa32e24da7a0"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3+20261208-aarch64-apple-darwin-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [[tools.redis]]
-version = "8.12.1"
+version = "8.12.2"
 backend = "conda:redis-server"
 specifiers = ["latest"]
 
@@ -1432,8 +1432,8 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.redis."platforms.linux-x64"]
-checksum = "sha256:5e00251235634ea08e7ffd3cb28da9c78a2382050c68537b6e875a85b24b45df"
-url = "https://conda.anaconda.org/conda-forge/linux-64/redis-server-8.12.1-h89b2107_0.conda"
+checksum = "sha256:83620a6594a316ffa6b0961f36ad908c0dbba960dcda7b1c93e7cf02a240f2ae"
+url = "https://conda.anaconda.org/conda-forge/linux-64/redis-server-8.12.2-h89b2107_0.conda"
 conda_deps = [
     "libstdcxx-16.2.0-h934c35e_7@5ccb58a007fe5626d5765256a0c18b6f",
     "libgcc-16.2.0-ha9f2e26_7@5ccb58a007fe5626d5765256a0c18b6f",
@@ -1444,8 +1444,8 @@ conda_deps = [
 ]
 
 [tools.redis."platforms.macos-arm64"]
-checksum = "sha256:62a72f17d3ff631e4bdf3f6192198eba218a390b947d1b8327d813aa93e68781"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/redis-server-8.12.1-h47247fb_0.conda"
+checksum = "sha256:db4111354ee13ceb09e86c0a1cae9ec97b144e52ee50dfbcd258a199eadda70f"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/redis-server-8.12.2-h47247fb_0.conda"
 conda_deps = [
     "openssl-4.1.1-hbc83236_0@c1b73878875fcef502c3d18f6926f84c",
     "libcxx-23.1.7-hc645fd0_0@c1b73878875fcef502c3d18f6926f84c",
