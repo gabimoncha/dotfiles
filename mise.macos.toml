@@ -6,9 +6,9 @@
 
 [dotfiles]
 # The login script that gives GUI apps the telemetry opt-outs.
-"~/bin/dotfiles-telemetry-env" = { source = "macos/dotfiles-telemetry-env", mode = "symlink" }
+"~/bin/dotfiles-telemetry-env" = { source = "macos/dotfiles-telemetry-env", mode = "symlink", main_checkout = true }
 # Commit signing. configs/git/gitconfig includes it.
-"~/.config/git/macos" = { source = "configs/git/macos.gitconfig", mode = "symlink" }
+"~/.config/git/macos" = { source = "configs/git/macos.gitconfig", mode = "symlink", main_checkout = true }
 
 # The login job runs that script. mise expands ~/ in program when it writes the
 # plist. bin/load-login-jobs applies it.

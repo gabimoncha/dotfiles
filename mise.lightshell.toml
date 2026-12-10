@@ -7,7 +7,7 @@
 
 [dotfiles]
 # The Air's Git identity. configs/git/gitconfig includes this path.
-"~/.config/git/profile" = { source = "configs/git/air.gitconfig", mode = "symlink" }
+"~/.config/git/profile" = { source = "configs/git/air.gitconfig", mode = "symlink", main_checkout = true }
 
 # The Air's login items. mise adds them to the list in mise.macos.toml.
 [bootstrap.settings.macos.login_items]

@@ -12,8 +12,8 @@
 
 [dotfiles]
 # Dictation and the Mackup backup, which stores its files in Synology Drive.
-"~/Documents/superwhisper/settings/settings.json" = { source = "configs/superwhisper/settings.json", mode = "symlink" }
-"~/.mackup.cfg" = { source = "configs/mackup/mackup.cfg", mode = "symlink" }
+"~/Documents/superwhisper/settings/settings.json" = { source = "configs/superwhisper/settings.json", mode = "symlink", main_checkout = true }
+"~/.mackup.cfg" = { source = "configs/mackup/mackup.cfg", mode = "symlink", main_checkout = true }
 
 # Login items for a main Mac. mise adds them to the list in mise.macos.toml.
 [bootstrap.settings.macos.login_items]
