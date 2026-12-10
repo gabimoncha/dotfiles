@@ -351,6 +351,16 @@ its read-only check. `apps/mobile.Brewfile` lists the formulae that need full
 Xcode. Mobile setup is on by default. The skip flag does not remove mobile
 tools from the common mise inventory.
 
+On development Macs, `bin/install-mobile-dev` also enables macOS developer mode
+(`sudo /usr/sbin/DevToolsSecurity -enable`) when it is disabled, so Apple-signed
+debuggers and physical iOS device tools such as `agent-device` run without
+repeated admin prompts. mise 2026.12.6 has no setting or host check for
+`DevToolsSecurity`: `[bootstrap.settings.macos.expect]` checks only FileVault,
+automatic login, and screen lock (`docs/bootstrap/macos-host.md`, "Host
+checks"). `bin/check-mobile-ready` and the macOS-only
+`[doctor.checks.devtools-security]` check in `mise.devhost.toml` inspect
+`/usr/sbin/DevToolsSecurity -status` read-only.
+
 On Linux, the mobile step installs only the Android SDK, so an agent on the
 NAS can build Android apps and drive a USB phone. Google publishes the Linux
 SDK packages only for x86_64. `ANDROID_HOME` is `~/Android/Sdk`, where the T3

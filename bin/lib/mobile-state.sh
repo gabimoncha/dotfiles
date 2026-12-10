@@ -4,8 +4,17 @@
 
 mobile_applications_dir="${DOTFILES_APPLICATIONS_DIR:-/Applications}"
 mobile_plistbuddy_bin="${DOTFILES_PLISTBUDDY_BIN:-/usr/libexec/PlistBuddy}"
+mobile_devtools_security_bin="${DOTFILES_DEVTOOLS_SECURITY_BIN:-/usr/sbin/DevToolsSecurity}"
 # Mac App Store id of Xcode. brew bundle cannot install it because mas needs sudo.
 mobile_xcode_app_store_id=497799835
+
+# DevToolsSecurity -status exits 0 even when disabled, so match its output.
+# mise v2026.12.6 [bootstrap.settings.macos.expect] checks only FileVault,
+# automatic login, and screen lock (docs/bootstrap/macos-host.md, "Host checks").
+mobile_devtools_security_enabled() {
+  [[ -x "$mobile_devtools_security_bin" ]] || return 1
+  "$mobile_devtools_security_bin" -status 2>/dev/null | grep -Eq '^Developer mode is .+ enabled\.$'
+}
 
 mobile_selected_xcode_app() {
   local developer_dir
