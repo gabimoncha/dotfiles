@@ -4,3 +4,6 @@
 # needs a public rule. Settings on neither list are counted, not saved: run
 # ./bin/save-settings --show-new to list them.
 public ."$schema"
+# V2 permission rules blocking secret reads, edits, and dump commands. Uses
+# public-home because entries reference ~/ paths deployed on every host.
+public-home .permissions

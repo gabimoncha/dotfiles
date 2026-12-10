@@ -41,6 +41,8 @@ min_version = { soft = "2026.12.6" }
 "~/.config/mise" = { source = "configs/mise/config", mode = "symlink" }
 
 "~/bin/harness" = { source = "configs/harness/harness", mode = "symlink" }
+"~/.config/agent-secret-guard/policy.json" = { source = "configs/agent-secret-guard/policy.json", mode = "symlink" }
+"~/bin/agent-secret-guard" = { source = "configs/agent-secret-guard/agent-secret-guard", mode = "symlink" }
 # Removes the old Claude Code wrapper. T3 Code offers `claude update` only for
 # the vendor command ~/.local/bin/claude. See DECISIONS.md.
 "~/bin/claude" = { mode = "absent" }

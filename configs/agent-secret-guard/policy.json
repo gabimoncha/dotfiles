@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "blocked_paths": [
+    "~/.config/local/secrets.zsh",
+    "~/.config/fleet/**",
+    "~/.varlock/**",
+    "**/*.p8",
+    "**/.env",
+    "**/.env.local",
+    "**/.env.*.local"
+  ],
+  "allowed_paths": [
+    "**/.env.schema",
+    "**/.env.example",
+    "**/.env.sample",
+    "**/.env.template",
+    "**/.env.macos"
+  ],
+  "blocked_commands": [
+    {
+      "id": "macos-keychain-generic",
+      "pattern": "(^|[;&|(`\\s])(/[^\\s'\"]*/)?security\\s+find-generic-password(\\s|$|[;&|)])",
+      "reason": "Reading macOS Keychain generic passwords is blocked by agent-secret-guard."
+    },
+    {
+      "id": "macos-keychain-internet",
+      "pattern": "(^|[;&|(`\\s])(/[^\\s'\"]*/)?security\\s+find-internet-password(\\s|$|[;&|)])",
+      "reason": "Reading macOS Keychain internet passwords is blocked by agent-secret-guard."
+    },
+    {
+      "id": "varlock-printenv",
+      "pattern": "(^|[;&|(`\\s])(/[^\\s'\"]*/)?varlock\\s+printenv(\\s|$|[;&|)])",
+      "reason": "varlock printenv exposes secret values; use varlock load --agent or varlock run -- <cmd>."
+    },
+    {
+      "id": "varlock-reveal",
+      "pattern": "(^|[;&|(`\\s])(/[^\\s'\"]*/)?varlock\\s+reveal(\\s|$|[;&|)])",
+      "reason": "varlock reveal exposes secret values; ask the user to run it directly."
+    }
+  ],
+  "varlock_load_requires_agent_flag": true,
+  "varlock_run_blocked_inner_patterns": [
+    {
+      "id": "varlock-run-env-dump",
+      "pattern": "(^|[;&|(`'\"\\s])(/[^\\s'\"]*/)?(env|printenv)([\\s'\"`;&|)]|$)",
+      "reason": "Dumping environment variables inside varlock run is blocked by agent-secret-guard."
+    },
+    {
+      "id": "varlock-run-shell-set",
+      "pattern": "(^|[;&|(`'\"\\s])set([\\s]*($|[;&|)'\"`>]))",
+      "reason": "Running bare set inside varlock run dumps secrets and is blocked by agent-secret-guard."
+    },
+    {
+      "id": "varlock-run-export-dump",
+      "pattern": "(^|[;&|(`'\"\\s])(export|declare|typeset)(\\s+-[a-zA-Z]*[px]([\\s'\"`;&|)]|$)|[\\s]*($|[;&|)'\"`>]))",
+      "reason": "Dumping exported variables inside varlock run is blocked by agent-secret-guard."
+    }
+  ]
+}

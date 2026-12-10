@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeReadFile": [
+      {
+        "command": "~/bin/agent-secret-guard --harness cursor",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "~/bin/agent-secret-guard --harness cursor",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "~/bin/agent-secret-guard --harness cursor",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ]
+  }
+}

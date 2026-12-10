@@ -31,18 +31,24 @@
 # and creates a missing file with mode 0600, because it can hold tokens.
 "~/.t3/userdata/settings.json/dotfiles" = { source = "configs/t3/settings.json", merge = true, permissions = "0600" }
 "~/.config/opencode/opencode.json/dotfiles" = { source = "configs/opencode/opencode.json", merge = true, permissions = "0600" }
+"~/.config/opencode/plugins/secret-guard.ts" = { source = "configs/opencode/plugins/secret-guard.ts", mode = "symlink" }
 "~/.pi/agent/settings.json/dotfiles" = { source = "configs/pi/settings.json", merge = true, permissions = "0600" }
-# The Rex session-start hook, as `rex skill setup` writes it. The Claude Code
-# hook is in configs/claude/settings.json, and the Rex skill is in
+"~/.pi/agent/extensions/secret-guard.ts" = { source = "configs/pi/extensions/secret-guard.ts", mode = "symlink" }
+# The Rex session-start hook and agent-secret-guard PreToolUse hook. The Claude
+# Code hooks are in configs/claude/settings.json, and the Rex skill is in
 # configs/agents/skills/rex. Codex runs a new hook only after /hooks approves it.
 "~/.codex/hooks.json/dotfiles" = { source = "configs/codex/hooks.json", merge = true, permissions = "0600" }
+"~/.codex/rules/secret-guard.rules" = { source = "configs/codex/rules/secret-guard.rules", mode = "symlink" }
+"~/.cursor/hooks.json" = { source = "configs/cursor/hooks.json", mode = "symlink" }
+"~/.gemini/config/hooks.json" = { source = "configs/antigravity/hooks.json", mode = "symlink" }
 
 # mise keeps a glob link after its source goes away. This hook removes the
-# broken skill links, the CLI's (../../.agents/skills/<name>) and mise's. It runs
-# after each `mise dot apply` and must not fail: a failure makes
-# bin/link-dotfiles undo the apply.
+# broken skill links, the CLI's (../../.agents/skills/<name>) and mise's, and
+# links ~/.gemini/config/hooks.json into T3 Code's isolated Antigravity
+# provider config folders. It runs after each `mise dot apply` and must not
+# fail: a failure makes bin/link-dotfiles undo the apply.
 [bootstrap.hooks.post-dotfiles]
-description = "Remove broken links in ~/.claude/skills"
+description = "Clean broken ~/.claude/skills links and link Antigravity hooks into T3 Code"
 run = """
 for link in "$HOME"/.claude/skills/* "$HOME"/.claude/skills/.[!.]*; do
   [ -L "$link" ] && [ ! -e "$link" ] || continue
@@ -51,6 +57,20 @@ for link in "$HOME"/.claude/skills/* "$HOME"/.claude/skills/.[!.]*; do
       rm -f "$link" && echo "Removed the broken skill link $link" || true ;;
   esac
 done
+if [ -e "$HOME/.gemini/config/hooks.json" ]; then
+  for agy_cfg in "$HOME"/.t3/userdata/providers/antigravity/*/config; do
+    [ -d "$agy_cfg" ] || continue
+    target="$agy_cfg/hooks.json"
+    if [ -L "$target" ]; then
+      if [ "$(readlink "$target" || true)" = "$HOME/.gemini/config/hooks.json" ]; then
+        continue
+      fi
+      ln -sfn "$HOME/.gemini/config/hooks.json" "$target" && echo "Updated $target" || true
+    elif [ ! -e "$target" ]; then
+      ln -s "$HOME/.gemini/config/hooks.json" "$target" && echo "Linked $target" || true
+    fi
+  done
+fi
 true
 """
 
