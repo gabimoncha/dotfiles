@@ -308,7 +308,7 @@ backend = "npm:agent-browser"
 specifiers = ["latest"]
 
 [[tools."npm:agent-device"]]
-version = "0.21.48"
+version = "0.22.0"
 backend = "npm:agent-device"
 specifiers = ["latest"]
 

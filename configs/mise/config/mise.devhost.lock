@@ -971,7 +971,7 @@ url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
 [[tools.exiftool]]
-version = "13.65"
+version = "13.66"
 backend = "conda:exiftool"
 specifiers = ["latest"]
 
@@ -979,8 +979,8 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.exiftool."platforms.macos-arm64"]
-checksum = "sha256:8de4ae6d49eab2f1bf7d546a85311b305a98d6f952b8eaf2cbbeb8af849c181a"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.65-pl5321hce30654_0.conda"
+checksum = "sha256:94e5bd2852e068e4c526106b7cded9416fd19dcbc5f48d853fcbdc3a6353d2c1"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.66-pl5321hce30654_0.conda"
 conda_deps = ["perl-5.32.1-10_hb001647_perl5@c1b73878875fcef502c3d18f6926f84c"]
 
 [[tools.gcloud]]
@@ -1258,7 +1258,7 @@ backend = "npm:agent-desktop"
 specifiers = ["latest"]
 
 [[tools."npm:cf"]]
-version = "1.0.0"
+version = "1.1.0"
 backend = "npm:cf"
 specifiers = ["latest"]
 
