@@ -255,10 +255,10 @@ Configure only Codex and Claude Code after the proxy is reachable:
 On Macs, use the private Tailscale HTTPS URL. In `nasbox`, use
 `http://cliproxyapi:8317` through the shared Docker network.
 
-| Client      | Private settings on each machine                                                                                                                                                                                                                                                 |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Codex in T3 | Set `model_providers.cliproxyapi.base_url` to the URL plus `/v1` in `~/.codex/config.toml`. Supply `CLIPROXYAPI_API_KEY` to Codex, either in the T3 process environment or through fleet's `~/bin/codex` `varlock run` wrapper. The shared T3 launch arguments select the proxy. |
-| Claude Code | In `~/.claude/settings.json`, set `env.ANTHROPIC_BASE_URL` to the URL and `env.ANTHROPIC_AUTH_TOKEN` to the client key. Do not set `env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`.                                                                                             |
+| Client      | Private settings on each machine                                                                                                                                                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Codex in T3 | Set `model_providers.cliproxyapi.base_url` to the URL plus `/v1` in `~/.codex/config.toml`. Fleet's `extras/shell-secrets` merges `model_providers.cliproxyapi.experimental_bearer_token` during `fleet:apply`. The shared T3 launch arguments select the proxy. |
+| Claude Code | In `~/.claude/settings.json`, set `env.ANTHROPIC_BASE_URL` to the URL and `env.ANTHROPIC_AUTH_TOKEN` to the client key. Do not set `env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY`.                                                                             |
 
 Claude Code shows only its own models. With gateway model discovery, Claude
 Code adds every model of the proxy to its model list, and T3 shows each one
@@ -266,22 +266,17 @@ in the Claude picker. The proxy gives each non-Claude model to Claude clients
 under a changed `claude-…` ID. A provider with a model prefix lists each model
 two times: with the prefix and without it.
 
-The tracked Codex provider uses native `env_key` authentication. Remove an old
-`model_providers.cliproxyapi.auth` block before using it. For GUI and T3 starts,
-the parent process must receive `CLIPROXYAPI_API_KEY`; a terminal export alone
-does not configure a running app. On macOS, a private
-`~/.config/local/cliproxyapi.zsh` supplies the key to interactive shells. A private
-`~/Library/LaunchAgents/local.cliproxyapi.environment.plist` loads that file and
-runs `launchctl setenv` at login for apps opened from the Dock. Reopen an app
-that was already running when the environment changed.
-In `nasbox`, `bin/t3-dev-supervise` does not source
-`~/.config/local/secrets.zsh`. Instead, fleet installs a `~/bin/codex` wrapper
-that runs Codex per command through `varlock run`, so each Codex call gets
-`CLIPROXYAPI_API_KEY` without keeping the key in the T3 daemon environment.
-Remove conflicting Claude auth helpers and cloud-provider overrides. Restart
-clients after configuration.
-`./bin/save-settings` excludes the private URLs and tokens.
-Shared settings still use `./bin/link-dotfiles` and `./bin/save-settings`.
+Codex authenticates to the proxy with
+`model_providers.cliproxyapi.experimental_bearer_token` in `~/.codex/config.toml`
+(mode `0600`). During `fleet:apply`, fleet's `extras/shell-secrets` merges that
+token into `~/.codex/config.toml` and removes any stale `env_key` under
+`[model_providers.cliproxyapi]`. That merge replaces the retired `~/bin/codex`
+wrapper and login job, so neither T3 nor the login session needs
+`CLIPROXYAPI_API_KEY` in its process environment. Remove any old
+`model_providers.cliproxyapi.auth` block, conflicting Claude auth helpers, and
+cloud-provider overrides. Restart clients after configuration.
+`./bin/save-settings` excludes the private URLs, `env_key`, and tokens. Shared
+settings still use `./bin/link-dotfiles` and `./bin/save-settings`.
 
 When you apply dotfiles, mise adds `/models` to the local Codex proxy URL to
 set `model_catalog_url`. This lets Codex show the proxy's model options,
@@ -342,20 +337,12 @@ Setup installs `t3` with the vendor script, as on the NAS container, and
 how your other devices reach the server. The T3 app on another machine updates
 the server.
 
-The service needs the proxy key in its environment. Codex in T3 reads
-`CLIPROXYAPI_API_KEY` from the T3 process, and a terminal export does not
-reach a login service. Use the private files of the
-[NAS agent proxy](#nas-agent-proxy) section: `~/.config/local/cliproxyapi.zsh`
-and the login job that runs `launchctl setenv`. At login, the T3 service can
-start before that job, and then it has no key. The restart test on the Mac
-mini showed this. So the login job on the Mac mini runs a private script,
-`~/.config/local/cliproxyapi-environment.sh`. After `launchctl setenv`, the
-script reads the process of `com.t3tools.t3code.service`. If that process has
-no `CLIPROXYAPI_API_KEY`, the script runs `launchctl kickstart -k` on the
-service one time. A later run of the job finds the key and does not restart
-the service. Set the
-proxy URL to the NAS's Tailscale HTTPS URL, as on the other Macs, so the Mac
-mini needs Tailscale signed in before the agents work.
+Codex in T3 reads its proxy bearer token from `~/.codex/config.toml`, which
+fleet's `extras/shell-secrets` merges during `fleet:apply` (see
+[NAS agent proxy](#nas-agent-proxy)). The T3 service does not need
+`CLIPROXYAPI_API_KEY` in its process environment. Set the proxy URL to the
+NAS's Tailscale HTTPS URL, as on the other Macs, so the Mac mini needs
+Tailscale signed in before the agents work.
 
 ### Remote access
 

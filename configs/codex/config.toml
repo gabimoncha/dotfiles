@@ -103,5 +103,4 @@ skill = "#d699b6"
 [model_providers.cliproxyapi]
 name = "CLIProxyAPI on NAS"
 wire_api = "responses"
-env_key = "CLIPROXYAPI_API_KEY"
 supports_websockets = true
