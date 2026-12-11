@@ -597,10 +597,11 @@ The proxy publishes only on NAS loopback and joins the existing
 development network for `nasbox` clients. The NAS's existing Tailscale Serve
 provides remote HTTPS access. Dotfiles keeps the public provider settings;
 fleet keeps the Compose file. Private client URLs, keys, and the live
-server configuration stay outside Git. Codex uses `env_key` for its proxy key.
-In `nasbox`, fleet wraps `~/bin/codex` per command through `varlock run` instead
-of sourcing `~/.config/local/secrets.zsh` in `bin/t3-dev-supervise`, so the
-T3 daemon process does not hold the key.
+server configuration stay outside Git. Fleet's `extras/shell-secrets` merges
+`model_providers.cliproxyapi.experimental_bearer_token` into
+`~/.codex/config.toml` (mode `0600`) during `fleet:apply` and removes any stale
+`env_key`, so the T3 daemon and login session do not hold the key and no
+`~/bin/codex` wrapper is needed.
 T3's shared launch arguments select the proxy. The global Codex provider stays
 `openai` so the desktop app can use ChatGPT sign-in. T3 shares only the default
 Codex instance's driver and launch arguments; its other state stays local.
