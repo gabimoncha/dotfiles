@@ -85,15 +85,6 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "updatedAt": "2026-10-29T22:31:29.094Z"
     },
-    "install-anti-slop": {
-      "installedAt": "2026-11-12T15:06:30.319Z",
-      "skillFolderHash": "97962dc9fad565ca7695bf57805d9d0138ce1def",
-      "skillPath": "skills/install-anti-slop/SKILL.md",
-      "source": "dmmulroy/anti-slop",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
-      "updatedAt": "2026-11-12T15:06:30.319Z"
-    },
     "project-setup": {
       "commit": "4cef907886860588309d60a27f0d419d0b1ccd40",
       "installedAt": "2026-11-10T15:09:42.076Z",
@@ -121,15 +112,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/kitlangton/scrawl.git",
       "updatedAt": "2026-10-23T11:07:41.211Z"
-    },
-    "setup-matt-pocock-skills": {
-      "installedAt": "2026-09-20T14:46:48.581Z",
-      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
-      "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-11-01T22:09:44.346Z"
     },
     "show-me": {
       "installedAt": "2026-10-02T16:12:38.996Z",
