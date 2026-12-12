@@ -14,7 +14,7 @@ private values and run `git diff --cached --check`.
 ## What setup trusts
 
 Bootstrap pins the mise, gh, and Homebrew installer inputs. The mise lockfile
-records tool versions and available checksums. pipx dependency graphs include
+records tool versions and available checksums. PyPI dependency graphs include
 hashes. Some backends record only versions. Homebrew entries have no lockfile.
 The four-day release delay limits exposure to new releases. It cannot prove
 that a package is safe. Explicit exclusions, required features, and requested

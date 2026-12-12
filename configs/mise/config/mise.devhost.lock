@@ -1308,22 +1308,6 @@ url = "https://github.com/skaji/relocatable-perl/releases/download/5.44.0.0/perl
 url_api = "https://api.github.com/repos/skaji/relocatable-perl/releases/assets/478554580"
 provenance = "github-attestations"
 
-[[tools."pipx:httpie"]]
-version = "3.2.4"
-backend = "pipx:httpie"
-specifiers = ["latest"]
-uv = { path = "locks/mise.devhost/pipx-httpie/3.2.4~86d29274", digest = "sha256:667b66c572c9a416e05eaf97e6e366b1bb1446b01f101ba25074f488d3640f91" }
-
-[tools."pipx:httpie".options]
-python = "3.15"
-with = '["certifi==2026.10.19"]'
-
-[[tools."pipx:tldr"]]
-version = "3.4.4"
-backend = "pipx:tldr"
-specifiers = ["latest"]
-uv = { path = "locks/mise.devhost/pipx-tldr/3.4.4", digest = "sha256:c06b755b1f873d2ce1b5aa6305ca0e0f064e09846ce43d9739bdd738afd70ada" }
-
 [[tools.pitchfork]]
 version = "2.37.0"
 backend = "packslip:github.com/jdx/pitchfork"
@@ -1403,6 +1387,22 @@ conda_deps = [
 version = "0.19.0"
 backend = "npm:portless"
 specifiers = ["latest"]
+
+[[tools."pypi:httpie"]]
+version = "3.2.4"
+backend = "pypi:httpie"
+specifiers = ["latest"]
+uv = { path = "locks/mise.devhost/pypi-httpie/3.2.4~a54a00f3", digest = "sha256:667b66c572c9a416e05eaf97e6e366b1bb1446b01f101ba25074f488d3640f91" }
+
+[tools."pypi:httpie".options]
+python = "3.15"
+with = '["certifi==2026.10.19"]'
+
+[[tools."pypi:tldr"]]
+version = "3.4.4"
+backend = "pypi:tldr"
+specifiers = ["latest"]
+uv = { path = "locks/mise.devhost/pypi-tldr/3.4.4", digest = "sha256:c06b755b1f873d2ce1b5aa6305ca0e0f064e09846ce43d9739bdd738afd70ada" }
 
 [[tools.python]]
 version = "3.15.3"

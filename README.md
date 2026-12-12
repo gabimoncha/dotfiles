@@ -590,7 +590,7 @@ to `config.devhost.toml`, which locks into `mise.devhost.lock`. Then run
 `./bin/repo-mise --global lock --global` in the checkout that you edit, with a
 development role such as `DOTFILES_PROFILE=mainhost`, and commit the config, the lockfiles, and the sidecar
 folder `configs/mise/config/locks/`.
-The sidecars hold the locked dependencies of the pipx tools. An older
+The sidecars hold the locked dependencies of the `pypi:` tools. An older
 lockfile moves the tools back to its versions.
 
 A tool for one role goes in `configs/mise/config/config.<role>.toml`,
@@ -607,7 +607,7 @@ their tools work only inside them.
 After an interactive `mise install` or `mise up`, and after `mise run dot:update`,
 `./bin/save-lock` commits a changed lockfile and pushes it to `main`, so the
 other machines get the same versions at their next pull. The commit holds only
-the lock files that HEAD already tracks and their pipx sidecar files. The
+the lock files that HEAD already tracks and their PyPI sidecar files. The
 script stops without a commit when a lock file is new or when the lock paths
 have staged changes, so commit a lock layout change yourself. The script does
 nothing on another branch. It stops when `origin/main` changed the lock too,

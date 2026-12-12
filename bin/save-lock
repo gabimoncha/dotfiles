@@ -48,7 +48,7 @@ if ! git diff --cached --quiet HEAD -- "${paths[@]}"; then
   say 'the mise lock paths have staged changes. Commit or unstage them yourself.'
   exit 1
 fi
-# mise adds a sidecar folder for a new pipx version. Any other new file here
+# mise adds a sidecar folder for a new PyPI tool version. Any other new file here
 # is a new lock file, which HEAD does not track.
 if git cat-file -e "HEAD:$sidecars" 2>/dev/null; then sidecars_tracked=1; else sidecars_tracked=0; fi
 while IFS= read -r file; do

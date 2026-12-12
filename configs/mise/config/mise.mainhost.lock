@@ -18,8 +18,8 @@ checksum = "sha256:29fce20c736f62aa8885b1e83552c5fd8dcc63edc5ffc1b47f2de591a06cd
 url = "https://github.com/ollama/ollama/releases/download/v0.40.8/ollama-darwin.tgz"
 url_api = "https://api.github.com/repos/ollama/ollama/releases/assets/663837940"
 
-[[tools."pipx:mackup"]]
+[[tools."pypi:mackup"]]
 version = "0.11.4"
-backend = "pipx:mackup"
+backend = "pypi:mackup"
 specifiers = ["latest"]
-uv = { path = "locks/mise.mainhost/pipx-mackup/0.11.4", digest = "sha256:52b013f048dc694beefc39742b4721c4b38f4b16cbe135c46020fb125e5d9dee" }
+uv = { path = "locks/mise.mainhost/pypi-mackup/0.11.4", digest = "sha256:52b013f048dc694beefc39742b4721c4b38f4b16cbe135c46020fb125e5d9dee" }
