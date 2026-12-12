@@ -39,24 +39,6 @@
       "sourceUrl": "https://github.com/cloudflare/skills.git",
       "updatedAt": "2026-12-01T20:43:38.106Z"
     },
-    "clarity": {
-      "installedAt": "2026-10-05T20:01:08.305Z",
-      "skillFolderHash": "0403282d396338418ea7e5c024ce365ca398d7ce",
-      "skillPath": "skills/clarity/SKILL.md",
-      "source": "flowcopilot/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/flowcopilot/skills.git",
-      "updatedAt": "2026-11-03T14:13:42.365Z"
-    },
-    "commit": {
-      "installedAt": "2026-09-18T20:29:35.008Z",
-      "skillFolderHash": "523332dcf573ea32e1b287d508c1be52b35400c5",
-      "skillPath": "commit/SKILL.md",
-      "source": "legendapp/legend-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/legendapp/legend-skills.git",
-      "updatedAt": "2026-11-01T22:09:39.871Z"
-    },
     "creative-act": {
       "installedAt": "2026-11-15T20:43:31.483Z",
       "skillFolderHash": "fd8b3b5bccedec5c0f03f0b069991aa469bef4ce",
@@ -74,15 +56,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/flowcopilot/skills.git",
       "updatedAt": "2026-11-03T18:28:02.888Z"
-    },
-    "explore-subagents": {
-      "installedAt": "2026-09-18T20:29:58.956Z",
-      "skillFolderHash": "ca9e3d1098bdb9bffb0be371454f59df04beaadd",
-      "skillPath": "skills/essentials/explore-subagents/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-11-01T22:09:41.160Z"
     },
     "expo": {
       "installedAt": "2026-11-10T15:05:55.141Z",
@@ -112,24 +85,6 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "updatedAt": "2026-10-29T22:31:29.094Z"
     },
-    "github-writing": {
-      "installedAt": "2026-11-15T20:10:37.497Z",
-      "skillFolderHash": "a9e399675a3e70853b395a4e24bc49a4a651186d",
-      "skillPath": "skills/essentials/github-writing/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-11-15T20:11:07.552Z"
-    },
-    "hk-init": {
-      "installedAt": "2026-11-15T20:43:31.483Z",
-      "skillFolderHash": "afc0ac948f235bf2fa5171580c920e174e5e87d8",
-      "skillPath": "skills/hk-init/SKILL.md",
-      "source": "TudorAndrei/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/TudorAndrei/skills.git",
-      "updatedAt": "2026-11-15T20:43:31.483Z"
-    },
     "install-anti-slop": {
       "installedAt": "2026-11-12T15:06:30.319Z",
       "skillFolderHash": "97962dc9fad565ca7695bf57805d9d0138ce1def",
@@ -138,25 +93,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
       "updatedAt": "2026-11-12T15:06:30.319Z"
-    },
-    "mise-review": {
-      "installedAt": "2026-11-15T20:10:37.498Z",
-      "skillFolderHash": "77345568fcdb1e7a6a8f09f95368b8754e8a18c2",
-      "skillPath": "skills/essentials/mise-review/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-11-15T20:11:07.553Z"
-    },
-    "pr": {
-      "commit": "62e3b2cd54a507bcf619f407772a4d13ca1f10a1",
-      "installedAt": "2026-10-26T17:05:49.359Z",
-      "skillFolderHash": "373305f9e83da48b967aaeee50498f9994caa9de",
-      "skillPath": "skills/essentials/pr/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-11-26T14:28:17.739Z"
     },
     "project-setup": {
       "commit": "4cef907886860588309d60a27f0d419d0b1ccd40",
@@ -213,15 +149,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "updatedAt": "2026-10-30T10:19:12.516Z"
-    },
-    "statechart": {
-      "installedAt": "2026-11-01T23:10:16.680Z",
-      "skillFolderHash": "a79a48c6970be3b63d6efefb0a306b7c87de88d0",
-      "skillPath": "harness/pstack/claude-code/skills/statechart/SKILL.md",
-      "source": "cursor/plugins",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cursor/plugins.git",
-      "updatedAt": "2026-11-01T23:10:16.680Z"
     },
     "untangle-codebase": {
       "installedAt": "2026-11-07T00:29:17.268Z",
