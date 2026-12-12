@@ -2,7 +2,6 @@
 # Synology, and the T3 Code desktop app. The root Brewfile has the entries for
 # every Mac. Each third-party tap here was reviewed, as in the root Brewfile.
 tap "anomalyco/tap", trusted: true
-tap "kitlangton/tap", trusted: true
 
 # Mac App Store
 mas "Endel", id: 1346247457
@@ -24,7 +23,6 @@ cask "obs"
 cask "obsidian"
 cask "paper-design"
 cask "pgadmin4"
-cask "kitlangton/tap/scrawl"
 cask "signal"
 cask "slack"
 cask "spotify"

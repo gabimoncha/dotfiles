@@ -577,9 +577,9 @@ agent CLIs and mise itself are vendor-installed exceptions in
 `apps/standalone.tsv`. Put an app for every Mac, the Air too, in the root
 `Brewfile`, an app for the development Macs in `apps/devhost.Brewfile`, and an
 app for one role in `apps/<role>.Brewfile`. On a main Mac, the T3 nightly
-desktop app is a Homebrew cask, and Hex and Scrawl come from their vendor
-taps, `anomalyco/tap` and `kitlangton/tap`. A devstation runs the T3 server
-from `apps/standalone.tsv` instead.
+desktop app is a Homebrew cask, and Hex comes from the vendor tap
+`anomalyco/tap`. A devstation runs the T3 server from `apps/standalone.tsv`
+instead.
 `vscode "publisher.extension"` lines in the Brewfile select Cursor extensions.
 
 `~/.config/mise` links to `configs/mise/config/`, the global mise config
