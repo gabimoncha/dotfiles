@@ -122,16 +122,6 @@
       "sourceUrl": "https://github.com/humanlayer/skills.git",
       "updatedAt": "2026-10-02T16:12:38.996Z"
     },
-    "skill-creator": {
-      "installedAt": "2026-10-30T10:19:12.516Z",
-      "pluginName": "example-skills",
-      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-10-30T10:19:12.516Z"
-    },
     "untangle-codebase": {
       "installedAt": "2026-11-07T00:29:17.268Z",
       "pluginName": "untangle-codebase",
@@ -151,16 +141,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/dmno-dev/varlock.git",
       "updatedAt": "2026-11-25T10:19:09.019Z"
-    },
-    "writing-for-agents": {
-      "installedAt": "2026-10-26T17:05:49.360Z",
-      "pluginName": "mattpocock-skills",
-      "skillFolderHash": "ad2925850efb8973a72d2e666f7a975f9a2d4a9b",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-10-26T17:05:49.360Z"
     }
   },
   "version": 3
