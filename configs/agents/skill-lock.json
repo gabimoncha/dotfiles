@@ -85,6 +85,16 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "updatedAt": "2026-10-29T22:31:29.094Z"
     },
+    "hex-annotate": {
+      "commit": "88f6e3bb79abc26bf40ef738f5590cbfbc2f6a7c",
+      "installedAt": "2026-12-12T18:40:54.934Z",
+      "skillFolderHash": "661377f87894e120cd834bd5e3d068c0240c6e84",
+      "skillPath": "skills/hex-annotate/SKILL.md",
+      "source": "anomalyco/hex",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anomalyco/hex.git",
+      "updatedAt": "2026-12-12T18:40:54.934Z"
+    },
     "project-setup": {
       "commit": "4cef907886860588309d60a27f0d419d0b1ccd40",
       "installedAt": "2026-11-10T15:09:42.076Z",
@@ -103,15 +113,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/flowcopilot/skills.git",
       "updatedAt": "2026-11-10T15:05:55.142Z"
-    },
-    "scrawl": {
-      "installedAt": "2026-10-23T11:07:41.211Z",
-      "skillFolderHash": "afddc05003828078d088586e829c1938d3b731f9",
-      "skillPath": "skills/scrawl/SKILL.md",
-      "source": "kitlangton/scrawl",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/kitlangton/scrawl.git",
-      "updatedAt": "2026-10-23T11:07:41.211Z"
     },
     "show-me": {
       "installedAt": "2026-10-02T16:12:38.996Z",
