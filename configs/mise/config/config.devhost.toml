@@ -13,7 +13,7 @@ cargo-binstall = "1.27.0"
 sccache = "latest"
 direnv = "latest"
 bun = "1.4.5"
-uv = "0.13.10"
+uv = "latest"
 # Pin the security release so mise can select it during the four-day wait.
 python = "3.15.3"
 cloudflared = "2026.10.2"
