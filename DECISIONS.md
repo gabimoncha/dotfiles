@@ -689,12 +689,16 @@ Path checks do not prove that restored executable configuration is safe.
 
 ### Agent skills
 
-The repository tracks the installed skill folders in `configs/agents/skills/`
+The repository tracks shared skill folders in `configs/agents/skills/`
 and the `skills` CLI lock in `configs/agents/skill-lock.json`. A new machine
-gets every skill with `git pull` and `./bin/link-dotfiles`, with no network
+gets every shared skill with `git pull` and `./bin/link-dotfiles`, with no network
 install and no reinstall step in setup. A list of sources would be smaller,
 but each machine would then install whatever the sources hold that day, and
 local edits to a skill would not reach the other machines.
+
+The personal skills checkout owns its selection and creates local links
+after setup. Keeping those links out of Git and the CLI lock lets a host
+use a different checkout path or skip personal skills entirely.
 
 The cost is churn. The CLI writes `updatedAt` for each update and
 `lastSelectedAgents` for each install, so the lock changes even when no skill
@@ -727,7 +731,7 @@ the entry is a `/defaults` merge: it sets `permissions.allow` only on a host
 that has no allow list, and `bin/save-settings` never saves it. A host that
 already has an allow list needs the three rules added by hand.
 
-Every host gets the same skills, including the container. At the first apply,
+Development hosts share the same installed copies, including the container. At the first apply,
 `bin/link-dotfiles` moves each machine's old `~/.agents/skills` folder and lock
 to its link backup, so a skill that the repository lacks stays there. `creative-act` stays out because its source has no license, and this
 repository is public. `licenses/skills/` keeps the license of each source.
