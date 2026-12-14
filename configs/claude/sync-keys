@@ -16,7 +16,6 @@ public .askUserQuestionTimeout
 public .dialogExpiry
 public .preferredNotifChannel
 public .switchModelsOnFlag
-public .teammateMode
 public .useAutoModeDuringPlan
 public .skipDangerousModePermissionPrompt
 public .attribution.commit

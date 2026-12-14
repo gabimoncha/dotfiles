@@ -16,7 +16,6 @@
   "dialogExpiry": "never",
   "preferredNotifChannel": "auto",
   "switchModelsOnFlag": true,
-  "teammateMode": "tmux",
   "useAutoModeDuringPlan": true,
   "skipDangerousModePermissionPrompt": true,
   "attribution": {
