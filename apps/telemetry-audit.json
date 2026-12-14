@@ -1490,7 +1490,6 @@
           "WRANGLER_SEND_METRICS": "false",
           "WRANGLER_SEND_ERROR_REPORTS": "false"
         },
-        "command": "wrangler telemetry disable",
         "scope": "CLI usage and error reports. Deployment dependency metadata needs dependencies_instrumentation.enabled=false in each project; dotfiles does not own those files.",
         "gui_environment": "One-shot user LaunchAgent dev.mise.telemetry-env, which mise installs, applies the reviewed variables; reopen existing apps. Login-start races can retain the previous environment."
       }
