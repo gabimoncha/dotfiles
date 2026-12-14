@@ -223,12 +223,17 @@ the default T3 home; a custom `T3CODE_HOME` needs a matching file entry.
 
 ### Agent skills
 
-`configs/agents/skills/` holds the installed agent skills, and
+`configs/agents/skills/` holds the shared skills, and
 `configs/agents/skill-lock.json` records where each one comes from. Every
-development host gets the same skills. The Air gets none. `./bin/link-dotfiles` links `~/.agents/skills` to the
+development host gets the same shared skills. The Air gets none. `./bin/link-dotfiles` links `~/.agents/skills` to the
 folder and `~/.agents/.skill-lock.json` to the lock. It also links each skill
 into `~/.claude/skills/`, because Claude Code does not read `~/.agents/skills`.
 Codex reads `~/.agents/skills`.
+
+For personal skills, clone [gabimoncha/skills](https://github.com/gabimoncha/skills)
+and run `mise run link` there once after applying dotfiles. Each link points
+at the checkout, so edits and pulls need no reinstall. Git ignores links
+at the top level of the skills folder and still tracks installed directories.
 
 The `skills` CLI from the mise tools writes through these links into the
 repository. Install, update, or remove a skill on a development host, then commit the

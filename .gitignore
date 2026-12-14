@@ -27,6 +27,10 @@ mise.*.local.toml
 /local/*
 !/local/*.example
 
+# Local skill links share this folder with the CLI's installed directories.
+/configs/agents/skills/*
+!/configs/agents/skills/*/
+
 # Keep credentials from the retired workstation proxy out of Git.
 /configs/cliproxyapi/*
 

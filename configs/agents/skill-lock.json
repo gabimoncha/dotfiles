@@ -95,16 +95,6 @@
       "sourceUrl": "https://github.com/anomalyco/hex.git",
       "updatedAt": "2026-12-12T18:40:54.934Z"
     },
-    "project-setup": {
-      "commit": "4cef907886860588309d60a27f0d419d0b1ccd40",
-      "installedAt": "2026-11-10T15:09:42.076Z",
-      "skillFolderHash": "d19e9272437665b7dd311fd0ca7e8d9a8a95e2d4",
-      "skillPath": "skills/essentials/project-setup/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-12-10T13:16:01.014Z"
-    },
     "react-native": {
       "installedAt": "2026-11-10T15:05:55.142Z",
       "skillFolderHash": "d1101dece996de7339a4accbc83d0671afae21ac",
@@ -113,16 +103,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/flowcopilot/skills.git",
       "updatedAt": "2026-11-10T15:05:55.142Z"
-    },
-    "show-me": {
-      "commit": "c97573ca0adc5b3593f96cf81e78bb342a4ecaf8",
-      "installedAt": "2026-10-02T16:12:38.996Z",
-      "skillFolderHash": "7c99c69c4f17d700d9b7d0b616c3a282bfc5c09805c4b3347ba365f464e589e6",
-      "skillPath": "skills/essentials/show-me/SKILL.md",
-      "source": "gabimoncha/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-12-14T12:22:48.969Z"
     },
     "untangle-codebase": {
       "installedAt": "2026-11-07T00:29:17.268Z",
