@@ -971,7 +971,7 @@ url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
 [[tools.exiftool]]
-version = "13.66"
+version = "13.67"
 backend = "conda:exiftool"
 specifiers = ["latest"]
 
@@ -979,8 +979,8 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.exiftool."platforms.macos-arm64"]
-checksum = "sha256:94e5bd2852e068e4c526106b7cded9416fd19dcbc5f48d853fcbdc3a6353d2c1"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.66-pl5321hce30654_0.conda"
+checksum = "sha256:d37bdd95cb67e563057d428b2ad44ff1f2b457ef7dd73baadf38c4b862b0b16e"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.67-pl5321hce30654_0.conda"
 conda_deps = ["perl-5.32.1-10_hb001647_perl5@c1b73878875fcef502c3d18f6926f84c"]
 
 [[tools.gcloud]]
@@ -1034,7 +1034,7 @@ url = "https://github.com/coollabsio/coolify-cli/releases/download/v1.11.0/cooli
 url_api = "https://api.github.com/repos/coollabsio/coolify-cli/releases/assets/678021453"
 
 [[tools."github:dmno-dev/varlock"]]
-version = "1.25.0"
+version = "1.26.0"
 backend = "github:dmno-dev/varlock"
 specifiers = ["latest"]
 
@@ -1042,16 +1042,15 @@ specifiers = ["latest"]
 version_prefix = "varlock@"
 
 [tools."github:dmno-dev/varlock"."platforms.linux-x64"]
-checksum = "sha256:46c8bc6bce98878afe70ec3bfe16c8b56cd48a41687ea5418c8ec88844c0d073"
+checksum = "sha256:8800bc47a14b7e4372295ff079b943ee73c5ff95da48be1b08afdcb9b6ceba03"
 checksum_source = "mise-versions"
-url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/varlock-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/741963519"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735680"
 
 [tools."github:dmno-dev/varlock"."platforms.macos-arm64"]
-checksum = "sha256:7d75d56356537f12f7d52bc5f0a4318936e6d1699df3bc9c733825ad9de00d19"
-checksum_source = "mise-versions"
-url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.25.0/varlock-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/741963530"
+checksum = "sha256:76f668c4776f7481b3545cf6b148ae6f0643a75a2f54c12dfcc20175e0c0e849"
+url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735684"
 
 [[tools."github:flowcopilot/aether"]]
 version = "0.2.0"
@@ -1226,14 +1225,14 @@ checksum = "sha256:098dbf65069d8e0886aaa7f1fd90adc8d8e41e4b80a1bca8d88e308f3c91f
 url = "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-macosx_aarch64.tar.gz"
 
 [[tools.minisign]]
-version = "2.0.0"
+version = "2.0.1"
 backend = "aqua:jedisct1/minisign"
 specifiers = ["latest"]
 
 [tools.minisign."platforms.macos-arm64"]
-checksum = "sha256:011dbff0f96b630907b0e2b21f82219eeeff535c0798073384f61e1541922c86"
-url = "https://github.com/jedisct1/minisign/releases/download/2.0.0/minisign-2.0.0-macos.zip"
-url_api = "https://api.github.com/repos/jedisct1/minisign/releases/assets/838060575"
+checksum = "sha256:ee31659a00637be255009ebfe056a3cd99d7fce08bc4e48dfdabf7e89c95aea6"
+url = "https://github.com/jedisct1/minisign/releases/download/2.0.1/minisign-2.0.1-macos.zip"
+url_api = "https://api.github.com/repos/jedisct1/minisign/releases/assets/852230531"
 provenance = "minisign"
 
 [[tools.mkcert]]
@@ -1262,7 +1261,7 @@ backend = "npm:cf"
 specifiers = ["latest"]
 
 [[tools."npm:ctx7"]]
-version = "0.13.2"
+version = "0.13.3"
 backend = "npm:ctx7"
 specifiers = ["latest"]
 
