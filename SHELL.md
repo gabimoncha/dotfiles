@@ -58,34 +58,11 @@ Bun/Bunx and noninteractive installers do not inherit that protection.
 See [execution policy](SECURITY.md#what-setup-trusts) for its limits.
 When shims are absent from PATH, use `mise exec -- <command>`.
 
-## tmux over SSH
+## Remote sessions
 
-An interactive SSH login starts a plain shell. For sessions that survive a
-dropped connection, open the host in Rex, which keeps them on the host's Rex
-server. tmux stays installed for Claude Code agent teams. Run
-`ssh -t HOST tmux new-session -A -s NAME` for a tmux session on a host.
-
-From a tmux on your Mac, the remote session hides its status bar and uses the
-prefix `Ctrl-b`, so you see one status bar, `Ctrl-a` goes to the Mac tmux, and
-`Ctrl-b` goes to the remote tmux. For example, `Ctrl-b S` and `Ctrl-b s` open
-the remote session and window pickers, and `Ctrl-b d` detaches. `Ctrl-b Ctrl-b`
-sends `Ctrl-b` to the program, such as page up in nvim. The remote host sees
-the Mac tmux in `TERM` (`tmux-*` or `screen-*`). Each Mac window that runs
-`ssh HOST` has its own remote session. In such a window, `Ctrl-a c`, `Ctrl-a H`,
-and `Ctrl-a V` open another `ssh HOST` in a new Mac window or split
-([tmux-ssh-split](https://github.com/pschmitt/tmux-ssh-split)), which gets its
-own remote session. On macOS the plugin repeats a remote command, such as
-`uptime` in `ssh HOST uptime`, instead of removing it. Scroll the remote
-history with the mouse: the Mac tmux scrollback does not hold it. From a plain
-terminal tab or a phone, the remote session shows its status bar and uses
-`Ctrl-a`.
-
-The status bar runs the tmux-continuum autosave, so a hidden bar stops it. tmux
-also saves the sessions with tmux-resurrect at each detach, which includes a
-dropped connection. A container restart ends the sessions; tmux-resurrect
-restores their windows, but not the programs that ran in them. On the Mac,
-tmux-resurrect also starts the ssh panes again, and each one logs in to a free
-remote session.
+An interactive SSH login starts a plain shell. To keep a session running
+when the connection drops, open the host in Rex. Its server keeps the
+session on that host.
 
 ## Android
 

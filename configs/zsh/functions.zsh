@@ -521,7 +521,6 @@ dotfiles-update                  - pull dotfiles and reapply setup; not a full p
 ./bin/auth-setup                 - configure Git identity, GitHub SSH and API access
 ./bin/install-apps               - install apps from apps/manifest.tsv
 ./bin/install-apps --dry-run     - preview manifest app installation
-./bin/setup-tmux                 - install TPM and missing tmux plugins
 ./bin/app-state-doctor           - check managed app settings and restore readiness
 ./bin/file-backup                - back up to Synology with iCloud fallback; Raycast export is manual
 ./bin/file-restore               - restore Mackup, open Raycast import and offer Codex restore

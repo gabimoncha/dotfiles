@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 icloud_dir="${HOME}/Library/Mobile Documents/com~apple~CloudDocs"
 synology_dir="${HOME}/Library/CloudStorage/SynologyDrive-personal"
 issues=0
@@ -62,34 +61,6 @@ spotlight_hotkey_enabled() {
   [[ -z "$enabled" || "$enabled" == "true" || "$enabled" == "1" ]]
 }
 
-check_tmux() {
-  local missing=()
-  local plugin
-  local plugin_name
-
-  if [[ -f "${HOME}/.tmux.conf" || -L "${HOME}/.tmux.conf" ]]; then
-    ok "tmux config exists at ~/.tmux.conf"
-  else
-    warn "tmux config is missing; run ./bin/link-dotfiles"
-  fi
-
-  while IFS= read -r plugin || [[ -n "$plugin" ]]; do
-    [[ -z "$plugin" || "$plugin" == "tmux-plugins/tpm" ]] && continue
-    plugin_name="${plugin##*/}"
-    plugin_name="${plugin_name%%#*}"
-    if [[ ! -d "${HOME}/.tmux/plugins/${plugin_name}" ]]; then
-      missing+=("$plugin_name")
-    fi
-  done < <(sed -n "s/^[[:space:]]*set -g @plugin ['\"]\\([^'\"]*\\)['\"].*/\\1/p" "${repo_root}/configs/tmux/tmux.conf")
-
-  if [[ ${#missing[@]} -eq 0 ]]; then
-    ok "tmux plugins are installed"
-  else
-    warn "tmux plugins missing: ${missing[*]}"
-    info "Run ./bin/setup-tmux to install missing TPM plugins."
-  fi
-}
-
 check_raycast() {
   local rayconfig
 
@@ -141,7 +112,6 @@ check_sudo_touch_id() {
   info "Apple Watch approval depends on macOS Auto Unlock settings and is not directly managed by this repo."
 }
 
-check_tmux
 if [[ "$(uname -s)" == Darwin ]]; then
   check_raycast
   check_sudo_touch_id

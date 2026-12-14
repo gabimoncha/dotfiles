@@ -29,7 +29,6 @@ min_version = { soft = "2026.12.6" }
 "~/bin/gh" = { source = "configs/gh/gh", mode = "symlink", main_checkout = true }
 "~/bin/dotfiles-gh-real" = { source = "configs/gh/dotfiles-gh-real", mode = "symlink", main_checkout = true }
 
-"~/.tmux.conf" = { source = "configs/tmux/tmux.conf", mode = "symlink", main_checkout = true }
 "~/.rgrc" = { source = "configs/ripgrep/rgrc", mode = "symlink", main_checkout = true }
 "~/.config/pnpm/config.yaml/dotfiles" = { source = "configs/pnpm/config.yaml", merge = true, permissions = "0600" }
 "~/.config/nvim" = { source = "configs/nvim", mode = "symlink", main_checkout = true }
@@ -62,7 +61,6 @@ min_version = { soft = "2026.12.6" }
 "{{ env.ZSH_CUSTOM | default(value='~/.oh-my-zsh/custom') }}/themes/powerlevel10k" = { url = "https://github.com/romkatv/powerlevel10k.git", depth = 1 }
 "{{ env.ZSH_CUSTOM | default(value='~/.oh-my-zsh/custom') }}/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git", depth = 1 }
 "{{ env.ZSH_CUSTOM | default(value='~/.oh-my-zsh/custom') }}/plugins/zsh-fzf-history-search" = { url = "https://github.com/joshskidmore/zsh-fzf-history-search.git", depth = 1 }
-"~/.tmux/plugins/tpm" = { url = "https://github.com/tmux-plugins/tpm", depth = 1 }
 
 # In an activated shell in this folder, a pull or checkout that changes the
 # file entries prints a reminder. Edits in a worktree print nothing, because

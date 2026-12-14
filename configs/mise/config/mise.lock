@@ -401,23 +401,6 @@ checksum = "sha256:ad38145d8e2f5e45405adbcfe1fb1b20ce17619ab4ffb0b117df04d974c7d
 url = "https://github.com/jdx/ruby/releases/download/3.4.13-1/ruby-3.4.13.macos.tar.gz"
 provenance = "github-attestations"
 
-[[tools.tmux]]
-version = "3.8"
-backend = "aqua:tmux/tmux-builds"
-specifiers = ["latest"]
-
-[tools.tmux."platforms.linux-x64"]
-checksum = "sha256:147849ff18b62a8aa3d5d8f75dd07c3f9fdfad529f932236afdec838fc1d15e1"
-checksum_source = "mise-versions"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-linux-x86_64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688991"
-
-[tools.tmux."platforms.macos-arm64"]
-checksum = "sha256:ec926bbf28ddf55d0dc7c9791d43e03e251ddab392d763f7fbb38d4b8408d051"
-checksum_source = "mise-versions"
-url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688988"
-
 [[tools.turbo]]
 version = "2.11.14"
 backend = "npm:turbo"

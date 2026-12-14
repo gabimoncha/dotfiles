@@ -1,10 +1,10 @@
 {
   "checked_date": "2026-10-03",
-  "scope": "Tracked mise/Brewfile/app inventories, explicit setup tools, and managed shell/tmux plugins. Excludes project dependencies, other plugins, the Neovim plugins of configs/nvim/, and unrelated manually installed tools. Excludes tools from the GitHub owners gabimoncha, flowcopilot, and TudorAndrei, which belong to the owner's team. Excludes T3 Code, the t3-cli and t3-code@nightly entries, because the owner allows its product usage data.",
+  "scope": "Tracked mise/Brewfile/app inventories, explicit setup tools, and managed shell plugins. Excludes project dependencies, other plugins, the Neovim plugins of configs/nvim/, and unrelated manually installed tools. Excludes tools from the GitHub owners gabimoncha, flowcopilot, and TudorAndrei, which belong to the owner's team. Excludes T3 Code, the t3-cli and t3-code@nightly entries, because the owner allows its product usage data.",
   "verification": "Official documentation and upstream source reviews; fake-command tests only. No live installations, account changes, personal settings edits, or network-capture tests.",
   "coverage": {
-    "total": 171,
-    "reviewed": 171,
+    "total": 162,
+    "reviewed": 162,
     "pending": 0
   },
   "limitations": [
@@ -416,21 +416,6 @@
           "https://raw.githubusercontent.com/jesseduffield/lazygit/master/docs/Config.md"
         ],
         "notes": "update.method: never controls periodic update checks, not telemetry. git.autoFetch: false disables periodic Git fetches and changes repository service behavior rather than analytics. Command logs, UI state, repository status, custom commands, Git/forge integrations, and package-manager traffic have separate behavior. The search result mentioning disabled gh telemetry concerns Lazygit's integration tests and is not a Lazygit runtime control. This bounded documentation check does not prove the absence of all network activity. No installed CLI or live settings were tested.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "tmux",
-      "tool": "tmux",
-      "source": "mise",
-      "kind": "cli",
-      "research": {
-        "tool": "tmux",
-        "status": "none_found",
-        "mechanism": "No documented opt-out found for tmux usage analytics or remote crash/error reporting in the official command manual.",
-        "sources": ["https://raw.githubusercontent.com/tmux/tmux/master/tmux.1"],
-        "notes": "tmux is a terminal multiplexer whose clients communicate with its server through a socket. Verbose diagnostics are local log output, not a remote reporting control. Programs inside panes, configured shell commands/hooks, plugins, SSH sessions, and package-manager installation/update traffic have separate behavior. This bounded documentation check does not prove the absence of all network activity. No installed CLI or live settings were tested.",
         "checked_date": "2026-10-03"
       },
       "setup_actions": {}
@@ -2919,21 +2904,6 @@
       "setup_actions": {}
     },
     {
-      "id": "tpm",
-      "tool": "tpm",
-      "source": "setup",
-      "kind": "cli",
-      "research": {
-        "tool": "TPM (tmux-plugins/tpm)",
-        "status": "none_found",
-        "mechanism": "No documented opt-out found in the official plugin-manager README and documentation reviewed.",
-        "sources": ["https://raw.githubusercontent.com/tmux-plugins/tpm/master/README.md"],
-        "notes": "TPM installs, updates, removes, and sources configured tmux plugins. Git clone/update requests retrieve chosen plugin artifacts, not a developer telemetry control. Local install paths and key bindings configure plugin management. Loaded plugins execute separate code and require their own audits; those were outside this task. Shell/Git hooks, tmux, and installation traffic have separate behavior. Bounded documentation review; no plugin execution, live configuration access, or network validation.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
       "id": "idb_companion",
       "tool": "idb-companion",
       "source": "setup",
@@ -3096,114 +3066,6 @@
           "https://raw.githubusercontent.com/joshskidmore/zsh-fzf-history-search/master/zsh-fzf-history-search.zsh"
         ],
         "notes": "Shell widget reads local fc history and filters it with fzf. User-configured fzf arguments, installers and shell framework updates are separate. Bounded official search/source review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "tmux_resurrect",
-      "tool": "tmux-plugins/tmux-resurrect",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "tmux-plugins/tmux-resurrect",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/tmux-plugins/tmux-resurrect",
-          "https://raw.githubusercontent.com/tmux-plugins/tmux-resurrect/master/docs/save_dir.md"
-        ],
-        "notes": "Session save/restore plugin writes local files under ~/.tmux/resurrect by default. Configured save/restore hooks, restored programs and plugin-manager downloads are separate. Bounded official search/documentation review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "tmux_continuum",
-      "tool": "tmux-plugins/tmux-continuum",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "tmux-plugins/tmux-continuum",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/tmux-plugins/tmux-continuum",
-          "https://raw.githubusercontent.com/tmux-plugins/tmux-continuum/master/README.md"
-        ],
-        "notes": "Schedules local tmux-resurrect session saving and optional restore/startup. Save intervals and restoration are functional state, not identified analytics. Plugin-manager downloads are separate. Bounded official search/README review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "catppuccin_tmux",
-      "tool": "catppuccin/tmux",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "catppuccin/tmux",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/catppuccin/tmux",
-          "https://raw.githubusercontent.com/catppuccin/tmux/main/README.md"
-        ],
-        "notes": "Tmux theme and status-line plugin. Configured custom segments, helper plugins and installation/download traffic are separate. Bounded official search/README review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "tmux_battery",
-      "tool": "tmux-plugins/tmux-battery",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "tmux-plugins/tmux-battery",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/tmux-plugins/tmux-battery/blob/master/README.md",
-          "https://raw.githubusercontent.com/tmux-plugins/tmux-battery/master/README.md"
-        ],
-        "notes": "Status-line plugin reads local OS battery information. pmset on macOS supplies functional local metrics. Plugin-manager downloads are separate. Bounded official search/README review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "tmux_cpu",
-      "tool": "tmux-plugins/tmux-cpu",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "tmux-plugins/tmux-cpu",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/tmux-plugins/tmux-cpu",
-          "https://raw.githubusercontent.com/tmux-plugins/tmux-cpu/master/README.md"
-        ],
-        "notes": "Status-line plugin reads local OS CPU/GPU/RAM counters through system utilities. These local metrics are functional display data. Plugin-manager downloads are separate. Bounded official search/README review.",
-        "checked_date": "2026-10-03"
-      },
-      "setup_actions": {}
-    },
-    {
-      "id": "vim_tmux_navigator",
-      "tool": "christoomey/vim-tmux-navigator",
-      "source": "tmux-config",
-      "kind": "cli",
-      "research": {
-        "tool": "christoomey/vim-tmux-navigator",
-        "status": "none_found",
-        "mechanism": "No documented product analytics or crash-upload opt-out found.",
-        "sources": [
-          "https://github.com/christoomey/vim-tmux-navigator",
-          "https://raw.githubusercontent.com/christoomey/vim-tmux-navigator/master/README.md"
-        ],
-        "notes": "Local key bindings and pane/process detection. Vim/Neovim integrations, custom shell bindings and plugin-manager traffic are separate. Only the directly managed tmux plugin was reviewed; the Neovim config in configs/nvim/ was not edited. Bounded official search/README review.",
         "checked_date": "2026-10-03"
       },
       "setup_actions": {}

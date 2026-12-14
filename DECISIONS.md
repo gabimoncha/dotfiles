@@ -232,8 +232,7 @@ run the sandbox. `bin/save-settings` never saves a `/defaults` source, and the
 sandbox key is private, so one host's value cannot reach the others. The Codex target remains
 `~/.codex/config.toml`, independent of `CODEX_HOME`.
 
-The shell checkout declarations are in `mise.toml`, including TPM, which
-`bin/setup-tmux` also clones through mise. Setup clones only the missing paths.
+The shell checkout declarations are in `mise.toml`. Setup clones only the missing paths.
 `bin/dotfiles-update` uses `mise bootstrap repos exec` to fetch only the tip of
 each clean, unpinned branch from `origin` and fast-forward to it. The
 [`mise bootstrap repos update` options](https://github.com/jdx/mise/blob/v2026.11.8/docs/cli/bootstrap/repos/update.md#flags)

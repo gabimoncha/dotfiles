@@ -1,6 +1,6 @@
 # Telemetry controls
 
-Reviewed on 2026-10-03, with varlock added on 2026-11-25. The audit covers 171 of 171 entries.
+Reviewed on 2026-10-03, with varlock added on 2026-11-25. The audit covers 162 of 162 entries.
 
 Tools from the owner's team are out of scope: the GitHub owners `gabimoncha`, `flowcopilot`, and `TudorAndrei`. Do not add audit entries for them.
 
@@ -83,4 +83,4 @@ Turborepo’s optional experimental OTLP exporter can be disabled with `experime
 
 Each entry had a separate tool research assignment. Agent thread limits required reuse: 14 fresh tool agents, 137 focused assignments to reused workers, and 44 individual dispatcher audits. A separate agent reviewed the implementation.
 
-The audit includes the managed shell/tmux plugins. It excludes project dependencies, other plugins, the Neovim plugins of `configs/nvim/`, and tools outside the tracked inventories. Tests use fake commands and isolated settings. No fresh-Mac installation or network capture was performed.
+The audit includes the managed shell plugins. It excludes project dependencies, other plugins, the Neovim plugins of `configs/nvim/`, and tools outside the tracked inventories. Tests use fake commands and isolated settings. No fresh-Mac installation or network capture was performed.

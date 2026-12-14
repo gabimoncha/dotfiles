@@ -641,8 +641,6 @@ setup_shell() {
     warn 'Could not install the mise zsh completions. Run ./bin/repo-mise completion zsh --install.'
     status=1
   }
-  local tmux_path
-  if tmux_path="$(setup_real_tool tmux)"; then PATH="$(dirname "$tmux_path"):$PATH" "${repo_root}/bin/setup-tmux" || status=1; fi
   return "$status"
 }
 setup_standalone_agents() {
