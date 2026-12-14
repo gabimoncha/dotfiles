@@ -1527,7 +1527,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951007"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "68.9.0"
+version = "68.10.0"
 backend = "npm:vercel"
 specifiers = ["latest"]
 
