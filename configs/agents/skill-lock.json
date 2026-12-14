@@ -115,14 +115,14 @@
       "updatedAt": "2026-11-10T15:05:55.142Z"
     },
     "show-me": {
-      "commit": "2f4da174d613a1cccba35fa900eb59b42f3347d6",
+      "commit": "c97573ca0adc5b3593f96cf81e78bb342a4ecaf8",
       "installedAt": "2026-10-02T16:12:38.996Z",
-      "skillFolderHash": "a4d0206d2c89bfdc0b2254dcd0bd1548e9ba59c55e4dfe2d778ab9fe1aa71a24",
+      "skillFolderHash": "7c99c69c4f17d700d9b7d0b616c3a282bfc5c09805c4b3347ba365f464e589e6",
       "skillPath": "skills/essentials/show-me/SKILL.md",
       "source": "gabimoncha/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/gabimoncha/skills.git",
-      "updatedAt": "2026-12-14T12:15:56.240Z"
+      "updatedAt": "2026-12-14T12:22:48.969Z"
     },
     "untangle-codebase": {
       "installedAt": "2026-11-07T00:29:17.268Z",
