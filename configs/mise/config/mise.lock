@@ -318,12 +318,12 @@ backend = "npm:eas-cli"
 specifiers = ["latest"]
 
 [[tools."npm:oxfmt"]]
-version = "0.82.0"
+version = "0.83.0"
 backend = "npm:oxfmt"
 specifiers = ["latest"]
 
 [[tools."npm:oxlint"]]
-version = "1.97.0"
+version = "1.98.0"
 backend = "npm:oxlint"
 specifiers = ["latest"]
 
