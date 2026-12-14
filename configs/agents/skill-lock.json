@@ -115,13 +115,14 @@
       "updatedAt": "2026-11-10T15:05:55.142Z"
     },
     "show-me": {
+      "commit": "2f4da174d613a1cccba35fa900eb59b42f3347d6",
       "installedAt": "2026-10-02T16:12:38.996Z",
-      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "source": "humanlayer/skills",
+      "skillFolderHash": "a4d0206d2c89bfdc0b2254dcd0bd1548e9ba59c55e4dfe2d778ab9fe1aa71a24",
+      "skillPath": "skills/essentials/show-me/SKILL.md",
+      "source": "gabimoncha/skills",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "updatedAt": "2026-10-02T16:12:38.996Z"
+      "sourceUrl": "https://github.com/gabimoncha/skills.git",
+      "updatedAt": "2026-12-14T12:15:56.240Z"
     },
     "untangle-codebase": {
       "installedAt": "2026-11-07T00:29:17.268Z",

@@ -1,128 +1,29 @@
 ---
 name: show-me
-description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
+description: Explain the current topic with a concise visual, interactive diff, tree or diagram.
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
-Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
+Lead with the smallest visual that answers the current question. Keep only the labels, boundaries and decisions that matter. Put any explanation beside the part it explains. Skip the preamble.
 
-- Show logic or an algorithm as pseudocode:
+## Choose the shape
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
+- **Logic** — sketch the decision in pseudocode. Show the complete block when the user needs to copy it or most of it is new.
+- **Changes** — show a focused diff of code, file layout, component structure, calls or state transitions. Preserve enough context to see ownership and order.
+- **Hierarchy** — draw calls in execution order, components with relevant state and module boundaries, or files with a short responsibility beside each. Collapse secondary branches.
+- **Topology** — nest parts inside their owner, put peers side by side and draw a shared resource once underneath. Use arrows only for actual direction.
+- **Flow** — use a sequence for messages, a state diagram for transitions or a flowchart for decisions. Label paths with events or conditions.
+- **UI or comparison** — show one focused HTML view using the product's typography, spacing and labels.
 
-- Show runtime control flow as a call tree:
+Give each color one meaning across views, such as owner or state. Pair it with a label, symbol or line style. Use theme colors for both appearances.
 
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
+## Show it
 
-- Show UI structure as a component tree, including state and module boundaries that matter:
+1. In T3 with `html_preview` and `html_render`, use inline HTML for diagrams, comparisons, diffs and expandable trees. For diffs, trees and shared layers, use the [bundled viewer](VIEWER.md). For other shapes, write a self-contained HTML document with inline CSS and scripts. Keep the page transparent and fluid, without an outer frame, side padding or viewport heights. Use T3's `--foreground`, `--border`, `--chart-1` through `--chart-6` and font variables with standalone fallbacks. Use text nodes for data and escape any data embedded in HTML.
+2. Call `html_preview` first. Inspect the image, console and content height. Check a narrow phone width and the opposite appearance. Fix clipping, contrast or errors and preview again. Pass the same finished document and measured desktop height within the tool's limits to `html_render`. Let the visual speak for itself.
+3. Without inline HTML, use Markdown for simple views. Use fenced `diff`, pseudocode, indented trees or Mermaid with labeled subgraphs and consistent `classDef` strokes. If diagrams cannot render, use a text sketch.
+4. When interaction or layout matters outside T3, save a standalone HTML file in a temporary directory and link it. On a local desktop, open the quoted path using macOS `open`, Linux `xdg-open`, WSL `wslview` or Windows PowerShell `Start-Process -FilePath`. On remote or headless hosts or if opening fails, provide the file and a short Markdown equivalent.
 
-```tsx
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
-
-- Show file responsibility or a broad refactor as a shallow file tree:
-
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1)
-  return `use the ${skillName} skill`
-}
-```
-
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file — a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components; use real labels and data; support desktop and mobile. Then open it for the user:
-
-```
-Bash(open path/to/show-me-{description}.html)
-```
-
-### guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+Keep sensitive content local. Use synthetic data for reusable examples and tests.

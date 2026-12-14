@@ -15,7 +15,7 @@ branch on 2026-11-15. Some skill folders also keep their own license files.
 | `frontend-design`, `skill-creator`                                                                 | `anthropics/skills`       | Apache-2.0 | `LICENSE.txt` in each skill folder                              |
 | `hex-annotate`                                                                                     | `anomalyco/hex`           | MIT        | `anomalyco-hex.txt`, copied on 2026-12-12                       |
 | `install-anti-slop`                                                                                | `dmmulroy/anti-slop`      | MIT        | `dmmulroy-anti-slop.txt`                                        |
-| `show-me`                                                                                          | `humanlayer/skills`       | MIT        | `humanlayer-skills.txt`                                         |
+| `show-me`                                                                                          | `gabimoncha/skills`       | MIT        | `gabimoncha-skills.txt` and upstream `humanlayer-skills.txt`    |
 | `statechart`                                                                                       | `cursor/plugins`          | MIT        | `cursor-plugins.txt`, from `harness/pstack/claude-code/LICENSE` |
 | `untangle-codebase`                                                                                | `caldoai/skills`          | MIT        | `caldoai-skills.txt`                                            |
 | `varlock`                                                                                          | `dmno-dev/varlock`        | MIT        | `dmno-dev-varlock.txt`, copied on 2026-11-25                    |
