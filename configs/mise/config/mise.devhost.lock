@@ -1043,7 +1043,6 @@ version_prefix = "varlock@"
 
 [tools."github:dmno-dev/varlock"."platforms.linux-x64"]
 checksum = "sha256:8800bc47a14b7e4372295ff079b943ee73c5ff95da48be1b08afdcb9b6ceba03"
-checksum_source = "mise-versions"
 url = "https://github.com/dmno-dev/varlock/releases/download/varlock%401.26.0/varlock-linux-x64.tar.gz"
 url_api = "https://api.github.com/repos/dmno-dev/varlock/releases/assets/853735680"
 
@@ -1059,7 +1058,6 @@ specifiers = ["latest"]
 
 [tools."github:flowcopilot/aether"."platforms.linux-x64"]
 checksum = "sha256:1d45a615d8af48077461d5c240e2e60913ebea3e04f2fcf7b8820aa4102da36d"
-checksum_source = "mise-versions"
 url = "https://github.com/flowcopilot/aether/releases/download/v0.2.0/aether-0.2.0-x86_64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/flowcopilot/aether/releases/assets/865143036"
 
@@ -1308,13 +1306,13 @@ url_api = "https://api.github.com/repos/skaji/relocatable-perl/releases/assets/4
 provenance = "github-attestations"
 
 [[tools.pitchfork]]
-version = "2.37.0"
+version = "2.38.0"
 backend = "packslip:github.com/jdx/pitchfork"
 specifiers = ["latest"]
 
 [tools.pitchfork."platforms.linux-x64"]
-checksum = "sha256:23d37cd1d64ec790ff0f4eb76891016337964b09cede5640980af558ab33d455"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.37.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:96f88a8634b887f723d2d53f3abbb0cac56ac8690f886012b3ab2699d0aac8bc"
+url = "https://github.com/jdx/pitchfork/releases/download/v2.38.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
 repository_ids = { repository = "899500793" }
 
@@ -1412,8 +1410,8 @@ specifiers = [
 ]
 
 [tools.python."platforms.linux-x64"]
-checksum = "sha256:c2c2993b2596ecab4aeee241a61d3aa52b0420782604b3dfac499c0aa8942323"
-url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261208/cpython-3.15.3+20261208-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+checksum = "blake3:0caed2d50b447f24c36feef4bcfecaf8908e5121a35d684dd77afae19fa5423c"
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261211/cpython-3.15.3+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
 provenance = "github-attestations"
 
 [tools.python."platforms.macos-arm64"]
@@ -1462,7 +1460,6 @@ specifiers = ["latest"]
 
 [tools.sccache."platforms.linux-x64"]
 checksum = "sha256:178e37c0b0d48f8f95f72b6ea9e1f2c1327be93822dc98de36d25c851dc65c80"
-checksum_source = "mise-versions"
 url = "https://github.com/mozilla/sccache/releases/download/v0.21.0/sccache-v0.21.0-x86_64-unknown-linux-musl.tar.gz"
 url_api = "https://api.github.com/repos/mozilla/sccache/releases/assets/834440259"
 
