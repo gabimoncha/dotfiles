@@ -28,8 +28,9 @@ tests/ubuntu-devstation.sh                       # stub tests; they change nothi
 Run the script as your normal user. It uses `sudo` only for system changes.
 Each step skips work that is already done, so you can run it again after a
 failure. `--yes` passes `--yes` to `mise bootstrap` for a run without prompts.
-A new group membership takes effect at your next login. The script says when
-you need one. After you log back in, run the check.
+Reboot after group changes. Lingering keeps the systemd user manager alive
+across desktop logouts, so T3 can keep its old groups. Run the check from
+the agent session after the reboot with the desktop logged out.
 
 The script stops on any system other than Ubuntu 26.04 on x86_64. It also stops
 for any role other than `devstation`. A container has no USB devices or KVM of
@@ -40,7 +41,7 @@ its own.
 | Step          | What changes                                                                                                                                                                                      | Owner                                                                                |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `android-usb` | Installs `android-sdk-platform-tools-common`, which adds the udev rules (`51-android.rules`). Reloads udev when the rules are new. Adds you to `plugdev`.                                         | `mise.ubuntu-android.toml`, then the script for the group                            |
-| `kvm`         | Checks for VT-x or AMD-V and `/dev/kvm`. Adds you to `kvm` only when you cannot already read and write `/dev/kvm`.                                                                                | the script                                                                           |
+| `kvm`         | Checks for VT-x or AMD-V and `/dev/kvm`. Ensures the account belongs to `kvm` so access survives desktop logout.                                                                                  | the script                                                                           |
 | `emulator`    | Installs `system-images;android-37.0;google_apis;x86_64` into `ANDROID_HOME`. Creates the `devstation-api37` AVD.                                                                                 | the script, through `sdkmanager` and `avdmanager`, as `install-mobile-dev` uses them |
 | `docker`      | Adds Docker's apt repository with a pinned key fingerprint. Installs pinned Docker Engine packages. Starts and enables `docker` and `containerd`. Adds no group unless you pass `--docker-group`. | `mise.ubuntu-docker.toml`                                                            |
 
@@ -121,7 +122,8 @@ Dagger sends usage analytics unless `DO_NOT_TRACK=1`
 (`analytics/analytics.go` at v0.21.12). `configs/zsh/telemetry.sh` sets it for
 login shells. The check fails when a session does not have it, such as a
 service that does not read the shell files. Leave `DAGGER_CLOUD_TOKEN` unset.
-These local builds send no traces to Dagger Cloud.
+Use an account without a [saved Cloud login](https://github.com/dagger/dagger/blob/v0.21.12/internal/cloud/auth/auth.go).
+The check flags a credentials file without reading or changing it.
 
 ## Sources
 

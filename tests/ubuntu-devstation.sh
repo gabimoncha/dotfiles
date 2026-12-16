@@ -269,10 +269,10 @@ else
 fi
 
 # 10. android-usb on a new machine: mise installs the rules, udev reloads, and
-# the user joins plugdev; the script asks for a new login.
+# the user joins plugdev and the script asks for a reboot.
 setup_world
 run_world bash "$install_bin" --yes android-usb
-expect "android-usb applies mise, reloads udev, adds plugdev" 0 'Log out and back in'
+expect "android-usb applies mise, reloads udev, adds plugdev" 0 'Reboot'
 want=$'mise MISE_ENV=ubuntu-android bootstrap --only packages,services --yes\nsudo udevadm control --reload-rules\nsudo usermod -aG plugdev tester'
 if [[ "$(calls_text)" == "$want" ]]; then
   ok "android-usb runs exactly the expected commands"
@@ -320,7 +320,14 @@ expect "kvm needs VT-x or AMD-V" 1 'Turn on virtualization in the firmware'
 # 15. check: a group added in the database but not in this session.
 setup_world
 run_world STUB_DB_GROUPS="tester kvm" bash "$check_bin" kvm
-expect "check reports a pending kvm login" 1 'joins the kvm group at the next login'
+expect "check reports a pending kvm change" 1 'Reboot'
+chmod 600 "${world}/kvm"
+run_world bash "$install_bin" --dry-run kvm
+expect "desktop access alone still needs persistent membership" 0 'would run: sudo usermod -aG kvm tester'
+run_world bash "$check_bin" kvm
+expect "readable KVM without group access fails" 1 'not in the kvm group'
+run_world STUB_SESSION_GROUPS="tester kvm" bash "$check_bin" kvm
+expect "stale session membership fails" 1 'not in the kvm group'
 
 # 16. check: missing emulator libraries are named.
 setup_world
@@ -342,6 +349,10 @@ expect "check rejects a floating Dagger version" 1 'pin an exact Dagger version'
 run_world "${ready_env[@]}" DAGGER_CLOUD_TOKEN=x bash "$check_bin" --project "${world}/project" docker
 expect "check fails with analytics on and a Cloud token" 1 \
   'DO_NOT_TRACK is not 1' 'DAGGER_CLOUD_TOKEN is set'
+mkdir -p "${world}/home/.config/dagger"
+touch "${world}/home/.config/dagger/credentials.json"
+run_world "${ready_env[@]}" DO_NOT_TRACK=1 bash "$check_bin" --project "${world}/project" docker
+expect "check rejects a saved Dagger login without a token in the environment" 1 'Dagger Cloud credentials'
 
 # 18. check: the Docker daemon is out of reach without the group.
 setup_world

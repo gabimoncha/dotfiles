@@ -36,12 +36,12 @@ note() {
 
 check_group() {
   local group="$1" reason="$2"
-  if ubuntu_session_in_group "$group"; then
-    pass "this session is in the ${group} group"
-  elif ubuntu_user_in_group_db "$group"; then
-    fail "$(ubuntu_user) joins the ${group} group at the next login; log out and back in"
-  else
+  if ! ubuntu_user_in_group_db "$group"; then
     fail "$(ubuntu_user) is not in the ${group} group (${reason})"
+  elif ubuntu_session_in_group "$group"; then
+    pass "this session is in the ${group} group"
+  else
+    fail "Reboot so background services pick up the ${group} group"
   fi
 }
 
@@ -71,8 +71,8 @@ check_kvm() {
     pass "${ubuntu_kvm_device} is readable and writable by this session"
   else
     fail "this session cannot read and write ${ubuntu_kvm_device}"
-    check_group kvm "access to ${ubuntu_kvm_device}"
   fi
+  check_group kvm "access to ${ubuntu_kvm_device} outside the desktop session"
 }
 
 check_emulator() {
@@ -126,6 +126,14 @@ check_docker() {
 
 check_dagger() {
   local dagger_bin pin version
+  # Dagger v0.21.12 internal/cloud/auth/auth.go falls back to a saved login.
+  # Check only the path and stop before invoking Dagger with that identity.
+  local config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+  [[ "$config_home" == /* ]] || config_home="$HOME/.config"
+  if [[ -e "$config_home/dagger/credentials.json" ]]; then
+    fail "Dagger Cloud credentials exist. Use an account without a saved Cloud login for local builds."
+    return 0
+  fi
   if [[ ! -d "$project" ]]; then
     fail "--project ${project} is not a folder"
     return 0

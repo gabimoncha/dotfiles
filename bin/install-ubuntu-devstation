@@ -30,7 +30,7 @@ assume_yes=0
 docker_group=0
 steps=()
 status=0
-relogin=0
+reboot_needed=0
 
 usage() {
   cat <<EOF
@@ -79,7 +79,7 @@ apply_layer() {
   ubuntu_mise "$layer" "${args[@]}"
 }
 
-# Adds the current user to one group. The change applies at the next login.
+# A lingering user manager keeps its groups across desktop logouts.
 add_group() {
   local group="$1" reason="$2" user
   user="$(ubuntu_user)"
@@ -87,8 +87,8 @@ add_group() {
     if ubuntu_session_in_group "$group"; then
       log "${user} is in the ${group} group"
     else
-      log "${user} is in the ${group} group from the next login"
-      relogin=1
+      log "The current session still needs the ${group} group"
+      reboot_needed=1
     fi
     return 0
   fi
@@ -102,7 +102,7 @@ add_group() {
   fi
   log "Adding ${user} to the ${group} group: ${reason}"
   run sudo usermod -aG "$group" "$user" || return 1
-  relogin=1
+  reboot_needed=1
 }
 
 step_android_usb() {
@@ -128,11 +128,8 @@ step_kvm() {
     warn "${ubuntu_kvm_device} is missing. Turn on virtualization in the firmware settings and restart; this script does not load kernel modules."
     return 1
   fi
-  if ubuntu_kvm_usable; then
-    log "${ubuntu_kvm_device} is readable and writable by $(ubuntu_user)"
-    return 0
-  fi
-  add_group kvm "read and write ${ubuntu_kvm_device}, and nothing else"
+  # Desktop device permissions can disappear at logout.
+  add_group kvm "access to ${ubuntu_kvm_device} outside the desktop session"
 }
 
 step_emulator() {
@@ -245,10 +242,10 @@ for step in "${steps[@]}"; do
   esac
 done
 
-if [[ "$relogin" -eq 1 ]]; then
-  log "Log out and back in (or restart) so the new group membership applies, then run ./bin/check-ubuntu-devstation."
+if [[ "$reboot_needed" -eq 1 && "$dry_run" -eq 0 ]]; then
+  log "Reboot so background services pick up the new groups, then run ./bin/check-ubuntu-devstation."
 fi
-if [[ "$dry_run" -eq 1 || "$relogin" -eq 1 ]]; then
+if [[ "$dry_run" -eq 1 || "$reboot_needed" -eq 1 ]]; then
   exit "$status"
 fi
 "${repo_root}/bin/check-ubuntu-devstation" "${steps[@]}" || status=1
