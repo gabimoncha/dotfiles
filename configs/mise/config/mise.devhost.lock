@@ -971,7 +971,7 @@ url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
 [[tools.exiftool]]
-version = "13.67"
+version = "13.68"
 backend = "conda:exiftool"
 specifiers = ["latest"]
 
@@ -979,8 +979,8 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.exiftool."platforms.macos-arm64"]
-checksum = "sha256:d37bdd95cb67e563057d428b2ad44ff1f2b457ef7dd73baadf38c4b862b0b16e"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.67-pl5321hce30654_0.conda"
+checksum = "sha256:3c292c5dff0741cb15386c44bc423644633fa79614b225a3ea326ee89cf32c31"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.68-pl5321hce30654_0.conda"
 conda_deps = ["perl-5.32.1-10_hb001647_perl5@c1b73878875fcef502c3d18f6926f84c"]
 
 [[tools.gcloud]]
@@ -1295,14 +1295,14 @@ url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/738063061"
 provenance = "github-attestations"
 
 [[tools.perl]]
-version = "5.44.0.0"
+version = "5.44.0.1"
 backend = "aqua:skaji/relocatable-perl"
 specifiers = ["5.44.0"]
 
 [tools.perl."platforms.macos-arm64"]
-checksum = "sha256:213733e18662720a3d25fd6e1adeddd05f56ce50b5e1f8bc6bd194e3f43e44d2"
-url = "https://github.com/skaji/relocatable-perl/releases/download/5.44.0.0/perl-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/skaji/relocatable-perl/releases/assets/478554580"
+checksum = "sha256:13fbfb88318f2648a8142c2896f349e2455daecc62833444083fca54b6fc559a"
+url = "https://github.com/skaji/relocatable-perl/releases/download/5.44.0.1/perl-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/skaji/relocatable-perl/releases/assets/868560694"
 provenance = "github-attestations"
 
 [[tools.pitchfork]]
@@ -1527,7 +1527,7 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951007"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "68.10.0"
+version = "69.1.0"
 backend = "npm:vercel"
 specifiers = ["latest"]
 
@@ -1553,14 +1553,14 @@ signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows
 repository_ids = { repository = "1078528927" }
 
 [[tools.xcodegen]]
-version = "2.49.0"
+version = "2.49.1"
 backend = "aqua:yonaskolb/XcodeGen"
 specifiers = ["latest"]
 
 [tools.xcodegen."platforms.macos-arm64"]
-checksum = "sha256:ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53"
-url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.0/xcodegen.zip"
-url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/793459189"
+checksum = "sha256:85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b"
+url = "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip"
+url_api = "https://api.github.com/repos/yonaskolb/XcodeGen/releases/assets/862487951"
 
 [[tools.xcodes]]
 version = "2.2.1"
