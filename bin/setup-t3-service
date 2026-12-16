@@ -1,51 +1,197 @@
 #!/usr/bin/env bash
-# Installs the T3 server as a login service on a Mac that runs it with no
-# desktop app, such as the Mac mini. bin/install-standalone installs the t3
-# command first. The T3 app on another machine then updates this server. The
-# NAS container has no service manager and runs T3 as a mise daemon instead.
-# Exit 20 means deferred: the t3 command is not installed yet.
+# Installs the T3 server as a background service on a devstation that runs it
+# with no desktop app: a login service on a Mac, such as the Mac mini, and a
+# systemd user service on a Linux host with systemd. bin/install-standalone
+# installs the t3 command first. The T3 app on another machine then updates
+# this server. A Linux container has no service manager and runs T3 as a mise
+# daemon instead (mise.container.toml).
 #
-# Usage: setup-t3-service [--dry-run]
+# On Linux, `t3 service install` writes and starts the user unit
+# t3code.service. The unit must keep running with no login session, so the
+# user needs lingering: systemd then starts the user manager at boot and keeps
+# it after logout (https://t3.codes/docs/background-service). mise does not
+# enable lingering ("Units stop when you log out" in
+# https://mise.jdx.dev/bootstrap/systemd.html), and T3 owns its unit, which
+# its updates rewrite, so `[bootstrap.linux.systemd.units]` does not fit. This
+# script enables lingering with sudo and then lets T3 install its own unit.
+#
+# --check only reads state, for `./bin/repo-mise doctor project`.
+# Exit 20 means deferred: the t3 command or the systemd user manager is missing.
+#
+# Usage: setup-t3-service [--dry-run | --check]
 set -euo pipefail
-dry_run=0
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mode=install
 case "${1:-}" in
-  --dry-run) dry_run=1 ;;
+  --dry-run) mode=dry-run ;;
+  --check) mode=check ;;
   '') ;;
   *)
-    echo 'Usage: setup-t3-service [--dry-run]' >&2
+    echo 'Usage: setup-t3-service [--dry-run | --check]' >&2
     exit 2
     ;;
 esac
-if [[ "$(uname -s)" != Darwin ]]; then
-  echo 'setup-t3-service runs only on macOS.' >&2
-  exit 1
-fi
+system="$(uname -s)"
+case "$system" in
+  Darwin | Linux) ;;
+  *)
+    echo 'setup-t3-service runs only on macOS and Linux.' >&2
+    exit 1
+    ;;
+esac
 # The vendor command, not the launcher of the desktop app.
 t3="${HOME}/.local/bin/t3"
+unit=t3code.service
+user="$(id -un)"
+
+# --- Linux helpers ---------------------------------------------------------
+
+linger_enabled() {
+  [[ "$(loginctl show-user "$user" --property=Linger --value 2>/dev/null)" == yes ]]
+}
+# A shell from sudo, su, or a tool without PAM can lack XDG_RUNTIME_DIR, and
+# `systemctl --user` then cannot reach the user manager that lingering starts.
+use_user_runtime_dir() {
+  local runtime_dir
+  runtime_dir="/run/user/$(id -u)"
+  if [[ -z "${XDG_RUNTIME_DIR:-}" && -d "$runtime_dir" ]]; then
+    export XDG_RUNTIME_DIR="$runtime_dir"
+  fi
+}
+user_manager_ready() { systemctl --user show-environment >/dev/null 2>&1; }
+# Enabling lingering starts user@UID.service, which takes a moment.
+wait_for_user_manager() {
+  local tries=0
+  while ((tries < 15)); do
+    use_user_runtime_dir
+    user_manager_ready && return 0
+    tries=$((tries + 1))
+    sleep 1
+  done
+  return 1
+}
+unit_running() {
+  [[ "$(systemctl --user is-enabled "$unit" 2>/dev/null)" == enabled &&
+    "$(systemctl --user is-active "$unit" 2>/dev/null)" == active ]]
+}
+wait_for_unit() {
+  local tries=0
+  while ((tries < 15)); do
+    unit_running && return 0
+    tries=$((tries + 1))
+    sleep 1
+  done
+  return 1
+}
+# Prints why the service is not ready, or nothing when it is.
+linux_service_problem() {
+  if ! linger_enabled; then
+    printf 'lingering is off for %s, so the service stops at logout and does not start at boot\n' "$user"
+  elif ! user_manager_ready; then
+    printf 'the systemd user manager of %s is not reachable\n' "$user"
+  elif ! unit_running; then
+    printf '%s is not enabled and active\n' "$unit"
+  fi
+}
+
+if [[ "$system" == Linux ]]; then
+  # Keep the role check before any write. The container runs T3 as a mise
+  # daemon and must not get a second server from systemd.
+  . "${repo_root}/bin/lib/dotfiles-profile.sh"
+  profile="$(dotfiles_profile "$repo_root")" || exit
+  if [[ "$profile" == container ]]; then
+    if [[ "$mode" == check ]]; then
+      "${repo_root}/bin/container-daemons" status t3 | grep -qx 'Status: running' && exit 0
+      echo 'The t3 mise daemon is not running. Run ./bin/container-daemons start t3.' >&2
+      exit 1
+    fi
+    echo 'The container runs T3 as a mise daemon, not as a systemd service. Use ./bin/container-daemons.' >&2
+    exit 1
+  fi
+  if ! command -v systemctl >/dev/null 2>&1 || ! command -v loginctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
+    echo 'This Linux host does not run systemd, so `t3 service install` cannot run.' >&2
+    exit 20
+  fi
+  use_user_runtime_dir
+fi
+
 if [[ ! -x "$t3" ]]; then
   echo 'The t3 command is not installed. Run ./bin/install-standalone install t3, then rerun.' >&2
   exit 20
 fi
-service_status="$("$t3" service status 2>&1)" || {
-  printf '%s\n' "$service_status" >&2
-  exit 1
-}
-case "$service_status" in
-  *'not installed'*) ;;
-  *)
-    printf 'The T3 service is installed.\n%s\n' "$service_status"
+
+# --- macOS -----------------------------------------------------------------
+
+if [[ "$system" == Darwin ]]; then
+  service_status="$("$t3" service status 2>&1)" || {
+    printf '%s\n' "$service_status" >&2
+    exit 1
+  }
+  case "$service_status" in
+    *'not installed'*) ;;
+    *)
+      printf 'The T3 service is installed.\n%s\n' "$service_status"
+      exit 0
+      ;;
+  esac
+  if [[ "$mode" == check ]]; then
+    echo 'The T3 service is not installed. Run ./bin/setup-t3-service.' >&2
+    exit 1
+  fi
+  if [[ "$mode" == dry-run ]]; then
+    echo 'dry-run: would run t3 service install'
     exit 0
-    ;;
-esac
-if [[ "$dry_run" == 1 ]]; then
-  echo 'dry-run: would run t3 service install'
-  exit 0
-fi
-echo '==> Installing the T3 service'
-"$t3" service install
-cat <<'EOF'
+  fi
+  echo '==> Installing the T3 service'
+  "$t3" service install
+  cat <<'EOF'
 
 Next steps, which need your choices and private values:
 1. Run `t3 up` to choose how your other devices reach this server.
 2. Give the service the proxy key. See "Devstation Mac" in apps/remote-development.md.
+EOF
+  exit 0
+fi
+
+# --- Linux with systemd ----------------------------------------------------
+
+problem="$(linux_service_problem)"
+if [[ -z "$problem" ]]; then
+  printf 'The T3 service is running: %s is enabled and active, and %s lingers.\n' "$unit" "$user"
+  exit 0
+fi
+if [[ "$mode" == check ]]; then
+  printf 'The T3 service is not ready: %s. Run ./bin/setup-t3-service.\n' "$problem" >&2
+  exit 1
+fi
+if [[ "$mode" == dry-run ]]; then
+  linger_enabled || printf 'dry-run: would run sudo loginctl enable-linger %s\n' "$user"
+  echo 'dry-run: would run t3 service install'
+  exit 0
+fi
+if ! linger_enabled; then
+  printf '==> Enabling lingering for %s, so the T3 service runs without a login\n' "$user"
+  sudo loginctl enable-linger "$user"
+  linger_enabled || {
+    printf 'Lingering is still off. Check: loginctl show-user %s --property=Linger\n' "$user" >&2
+    exit 1
+  }
+fi
+if ! wait_for_user_manager; then
+  printf 'The systemd user manager of %s did not start. Check: systemctl --user status\n' "$user" >&2
+  exit 20
+fi
+# `t3 service install` installs, starts, or repairs the unit.
+echo '==> Installing the T3 service'
+"$t3" service install
+if ! wait_for_unit; then
+  printf '%s did not start. Check: systemctl --user status %s, and t3 service status\n' "$unit" "$unit" >&2
+  exit 1
+fi
+cat <<'EOF'
+
+Next steps, which need your choices and private values:
+1. Run `t3 up` to choose how your other devices reach this server.
+2. Optional: `t3 service protect` keeps the server alive when agents use up the
+   memory. It asks for sudo and changes system settings.
 EOF

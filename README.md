@@ -387,16 +387,19 @@ telemetry step runs even after a failure.
 
 ## Set up a Linux host
 
-Setup also runs on Debian and Ubuntu, for example the NAS container in
-[remote development](apps/remote-development.md). Run it as your normal user.
-It needs `sudo` for apt and the login shell. A container selects the
-`container` role by itself. Another Linux host saves `env = ["devstation"]`
-first. Then add its fleet folder as for a devstation Mac.
+Setup runs on Debian and Ubuntu. Use your normal account with `sudo` for
+apt, the login shell and, on a devstation, lingering. A Linux container
+selects its role automatically. For a fresh native Ubuntu 26.04 devstation,
+run the following from the dotfiles checkout. If your workspace already
+contains this repo, use that copy and skip the clone.
 
 ```bash
 mkdir -p ~/code/personal
 git clone https://github.com/gabimoncha/dotfiles.git ~/code/personal/dotfiles
 cd ~/code/personal/dotfiles
+test -e .miserc.local.toml || printf 'env = ["devstation"]\n' > .miserc.local.toml
+./bin/linux-prerequisites --dry-run
+./bin/linux-prerequisites
 ./bin/setup --dry-run
 ./bin/setup
 ```
@@ -407,12 +410,32 @@ Linux runs every step in one run. It has no App Store or restart step.
    diagnostics run on `/usr/bin/ruby`, as they do on macOS.
 2. mise installs the system packages in `mise.linux.toml` and the role files,
    and makes zsh the login shell.
-3. Setup installs the runtime tools, the agent CLIs, and T3
+3. Setup installs the runtime tools, the agent CLIs, T3, and the Rex server
    (`apps/standalone.tsv`), then links the shared files.
-4. The mobile step installs the Android SDK packages in
+4. On a devstation, the `t3_service` step runs `bin/setup-t3-service`. It
+   turns on lingering with `sudo loginctl enable-linger`, so systemd starts
+   your user manager at boot and keeps it after logout. Then
+   `t3 service install` writes and starts the user unit `t3code.service`.
+   The tokenburnmarket service uses the same user manager. Then run `t3 up`
+   to choose how other devices reach the server. `t3 service protect`, which
+   shields the server from the memory use of agents, is optional and asks for
+   `sudo`. The container has no systemd and runs both as mise daemons
+   instead.
+5. The mobile step installs the Android SDK packages in
    [android-sdk.txt](apps/android-sdk.txt) into `~/Android/Sdk` on x86_64. The
    JDK is Zulu 17, the `java` tool of mise, as on the Mac. `--skip-mobile-dev`
    skips this step.
+
+On Ubuntu Desktop 26.04 x86-64, [USB devices, KVM, an Android emulator and
+Docker](apps/ubuntu-devstation.md) are separate, optional steps. Preview
+them with `./bin/install-ubuntu-devstation --dry-run`.
+
+`./bin/repo-mise doctor project` checks readiness. On Linux, it also checks
+the commands in `apps/standalone.tsv` (`./bin/install-standalone status`) and
+the T3 service (`./bin/setup-t3-service --check`): on a devstation, lingering
+and an enabled, active `t3code.service`, and in the container, the t3 mise
+daemon. `./bin/test-linux-devstation` tests the devstation T3 service path
+with fake commands; CI runs it on an Ubuntu 26.04 runner.
 
 Tools marked `os = "macos"` in `configs/mise/config/config.toml` and
 `config.devhost.toml` stay on the Mac. Tools for one role are in
@@ -530,6 +553,7 @@ Authentication output is omitted. Review logs before you share them.
 | `./bin/configure-telemetry [--dry-run]`                 | Apply the telemetry opt-outs to installed tools.                                                                                                                                                                                                      |
 | `./bin/load-login-jobs [--dry-run]`                     | Mac: write and load the login jobs of `[bootstrap.macos.launchd.agents]` in the mise files. `./bin/configure-telemetry` runs it too.                                                                                                                  |
 | `./bin/container-daemons status`                        | Linux container: check the T3 and tokenburnmarket daemons. `logs <name>` and `restart <name>` read and restart one.                                                                                                                                   |
+| `./bin/setup-t3-service [--dry-run \| --check]`         | Devstation: install or repair the T3 server as a background service. On Linux, turn on lingering, then run `t3 service install`. `--check` only reads the state.                                                                                      |
 | `./bin/configure-screenshots`                           | Repair the PNG destination at `~/Screenshots`.                                                                                                                                                                                                        |
 | `./bin/finder-sidebar-favorites`                        | Retry the `code`, `work`, `personal`, and `screenshots` favorites.                                                                                                                                                                                    |
 | `./bin/setup-tokenburnmarket [--dry-run]`               | Sign in to tokenburnmarket and install its sync daemon. A Linux host without systemd runs it as a mise daemon (`mise.container.toml`). A connected host with a current daemon is not changed. `DOTFILES_SKIP_TOKENBURNMARKET=1` skips the setup step. |

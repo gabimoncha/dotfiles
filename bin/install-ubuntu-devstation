@@ -1,0 +1,252 @@
+#!/usr/bin/env bash
+# Opt-in preparation of a native Ubuntu Desktop 26.04 devstation on x86_64 for
+# Android USB devices, the Android emulator, and local Dagger builds on Docker
+# Engine. bin/setup does not run this. Each step skips finished work, so a
+# rerun continues after a failure. Run it as your normal user; it uses sudo
+# only for the system changes. Guide: apps/ubuntu-devstation.md.
+#
+# mise owns the system packages and services: mise.ubuntu-android.toml and
+# mise.ubuntu-docker.toml, applied with `mise bootstrap --only
+# packages,services`. Two needs have no mise feature, so this script does them:
+# - Group membership of the current user. [bootstrap.users.<name>] takes a
+#   literal account name (mise 2026.12.6, docs/bootstrap/accounts.md), and
+#   this public repository names no accounts. [bootstrap.user] sets only the
+#   login shell (docs/bootstrap/shell.md).
+# - The emulator system image and AVD. mise has no Android SDK manager; the
+#   SDK follows bin/install-mobile-dev (DECISIONS.md, "Xcode and mobile tools").
+
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=bin/lib/mobile-state.sh
+. "${repo_root}/bin/lib/mobile-state.sh"
+# shellcheck source=bin/lib/standalone.sh
+. "${repo_root}/bin/lib/standalone.sh"
+# shellcheck source=bin/lib/ubuntu-devstation.sh
+. "${repo_root}/bin/lib/ubuntu-devstation.sh"
+
+dry_run=0
+assume_yes=0
+docker_group=0
+steps=()
+status=0
+reboot_needed=0
+
+usage() {
+  cat <<EOF
+Usage: ./bin/install-ubuntu-devstation [--dry-run] [--yes] [--docker-group] [step...]
+
+Steps, in order (default: all): ${ubuntu_steps}
+  android-usb   udev rules for Android phones, and the plugdev group
+  kvm           the kvm group, so the emulator can use /dev/kvm
+  emulator      the ${ubuntu_system_image} image and the ${ubuntu_avd_name} AVD
+  docker        Docker Engine from Docker's apt repository, at pinned versions
+
+  --dry-run       show what would change; change nothing
+  --yes           pass --yes to mise bootstrap (no confirmation prompt)
+  --docker-group  also add you to the docker group. That group is equivalent
+                  to root on this machine; see apps/ubuntu-devstation.md.
+EOF
+}
+
+log() {
+  printf '==> %s\n' "$1"
+}
+
+warn() {
+  printf '!! %s\n' "$1" >&2
+}
+
+run() {
+  if [[ "$dry_run" -eq 1 ]]; then
+    log "dry-run: would run: $*"
+    return 0
+  fi
+  "$@"
+}
+
+# Applies one opt-in mise layer, unless its packages and services already match.
+apply_layer() {
+  # shellcheck disable=SC2054 # mise takes the parts as one comma list.
+  local layer="$1" args=(bootstrap --only packages,services)
+  if ubuntu_layer_ready "$layer"; then
+    log "mise.${layer}.toml packages and services match this machine"
+    return 0
+  fi
+  [[ "$dry_run" -eq 0 ]] || args+=(--dry-run)
+  [[ "$assume_yes" -eq 0 ]] || args+=(--yes)
+  log "Applying mise.${layer}.toml: mise ${args[*]}"
+  ubuntu_mise "$layer" "${args[@]}"
+}
+
+# A lingering user manager keeps its groups across desktop logouts.
+add_group() {
+  local group="$1" reason="$2" user
+  user="$(ubuntu_user)"
+  if ubuntu_user_in_group_db "$group"; then
+    if ubuntu_session_in_group "$group"; then
+      log "${user} is in the ${group} group"
+    else
+      log "The current session still needs the ${group} group"
+      reboot_needed=1
+    fi
+    return 0
+  fi
+  if ! ubuntu_group_exists "$group"; then
+    if [[ "$dry_run" -eq 1 ]]; then
+      log "dry-run: would add ${user} to the ${group} group once it exists (${reason})"
+      return 0
+    fi
+    warn "The ${group} group does not exist."
+    return 1
+  fi
+  log "Adding ${user} to the ${group} group: ${reason}"
+  run sudo usermod -aG "$group" "$user" || return 1
+  reboot_needed=1
+}
+
+step_android_usb() {
+  local had_rules=0
+  ubuntu_android_rules_installed && had_rules=1
+  apply_layer ubuntu-android || return 1
+  # The rules apply to devices plugged in after udev reloads them.
+  if [[ "$dry_run" -eq 0 && "$had_rules" -eq 0 ]] && ubuntu_android_rules_installed; then
+    run sudo udevadm control --reload-rules || return 1
+    log "Unplug and plug in the phone again so the new rules apply"
+  fi
+  # The rules also tag devices uaccess, which covers only the user of the
+  # active desktop seat. Agents in SSH or service sessions need the group.
+  add_group plugdev "adb over USB outside the desktop session (Google's Ubuntu device guide)"
+}
+
+step_kvm() {
+  if ! ubuntu_cpu_virtualization; then
+    warn "The CPU reports no VT-x (vmx) or AMD-V (svm). Turn on virtualization in the firmware settings."
+    return 1
+  fi
+  if ! ubuntu_kvm_device_present; then
+    warn "${ubuntu_kvm_device} is missing. Turn on virtualization in the firmware settings and restart; this script does not load kernel modules."
+    return 1
+  fi
+  # Desktop device permissions can disappear at logout.
+  add_group kvm "access to ${ubuntu_kvm_device} outside the desktop session"
+}
+
+step_emulator() {
+  local avdmanager
+  if ! mobile_android_package_installed emulator || [[ ! -x "$mobile_sdkmanager" ]]; then
+    warn "The Android SDK emulator or sdkmanager is missing from ${mobile_android_sdk_root}. Run ./bin/install-mobile-dev first."
+    return 1
+  fi
+  if [[ ! -x "${mobile_java_home}/bin/java" ]]; then
+    warn "sdkmanager needs Java at ${mobile_java_home}. Run ./bin/repo-mise --global install java."
+    return 1
+  fi
+  if ! mobile_android_metrics_off && [[ "$dry_run" -eq 0 ]]; then
+    warn "Your ~/.androidrc does not turn off Android CLI metrics. Run ./bin/link-dotfiles first."
+    return 1
+  fi
+  if mobile_android_package_installed "$ubuntu_system_image"; then
+    log "Android system image ${ubuntu_system_image} is installed"
+  elif [[ "$dry_run" -eq 1 ]]; then
+    log "dry-run: would install ${ubuntu_system_image} into ${mobile_android_sdk_root}"
+  else
+    log "Installing Android system image ${ubuntu_system_image}"
+    JAVA_HOME="$mobile_java_home" ANDROID_HOME="$mobile_android_sdk_root" \
+      "$mobile_sdkmanager" --sdk_root="$mobile_android_sdk_root" --install "$ubuntu_system_image" || return 1
+  fi
+  if ubuntu_avd_exists; then
+    log "AVD ${ubuntu_avd_name} exists in $(ubuntu_avd_home)"
+    return 0
+  fi
+  if [[ "$dry_run" -eq 1 ]]; then
+    log "dry-run: would create AVD ${ubuntu_avd_name} from ${ubuntu_system_image} in $(ubuntu_avd_home)"
+    return 0
+  fi
+  avdmanager="$(ubuntu_avdmanager_bin)"
+  log "Creating AVD ${ubuntu_avd_name}"
+  # avdmanager asks whether to make a custom hardware profile; answer no.
+  printf 'no\n' | JAVA_HOME="$mobile_java_home" ANDROID_HOME="$mobile_android_sdk_root" \
+    "$avdmanager" create avd --name "$ubuntu_avd_name" --package "$ubuntu_system_image"
+}
+
+step_docker() {
+  local conflicts
+  conflicts="$(ubuntu_docker_conflicts_installed)"
+  if [[ -n "$conflicts" ]]; then
+    warn "These packages conflict with Docker Engine: ${conflicts//$'\n'/ }."
+    warn "Remove them yourself after you check what uses them, as docs.docker.com/engine/install/ubuntu shows:"
+    warn "  sudo apt remove ${conflicts//$'\n'/ }"
+    return 1
+  fi
+  apply_layer ubuntu-docker || return 1
+  if [[ "$docker_group" -eq 1 ]]; then
+    warn "The docker group grants root-level privileges (docs.docker.com/engine/install/linux-postinstall)."
+    add_group docker "run Docker and the privileged Dagger engine without sudo" || return 1
+  elif ! ubuntu_docker_reachable; then
+    log "$(ubuntu_user) cannot reach the Docker daemon without sudo. Dagger needs that; see apps/ubuntu-devstation.md before you pass --docker-group."
+  fi
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dry-run) dry_run=1 ;;
+    --yes) assume_yes=1 ;;
+    --docker-group) docker_group=1 ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    android-usb | kvm | emulator | docker) steps+=("$1") ;;
+    *)
+      usage >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+if [[ "${#steps[@]}" -eq 0 ]]; then
+  # shellcheck disable=SC2206 # The step names have no spaces or globs.
+  steps=($ubuntu_steps)
+fi
+if [[ "$docker_group" -eq 1 && " ${steps[*]} " != *" docker "* ]]; then
+  warn "--docker-group needs the docker step."
+  exit 2
+fi
+
+if [[ "$(uname -s)" != Linux ]]; then
+  warn "install-ubuntu-devstation runs only on Linux."
+  exit 1
+fi
+if [[ "$(id -u)" -eq 0 ]]; then
+  warn "Run ./bin/install-ubuntu-devstation as your normal user, not with sudo."
+  exit 1
+fi
+if ! ubuntu_platform_supported; then
+  warn "This script supports Ubuntu 26.04 on x86_64, not $(ubuntu_platform_description)."
+  exit 1
+fi
+profile="$(dotfiles_profile "$repo_root")" || exit 1
+if [[ "$profile" != devstation ]]; then
+  warn "This script is for a native devstation, not the ${profile} role. A container has no USB, KVM, or Docker of its own."
+  exit 1
+fi
+
+for step in "${steps[@]}"; do
+  log "Step ${step}"
+  case "$step" in
+    android-usb) step_android_usb || status=1 ;;
+    kvm) step_kvm || status=1 ;;
+    emulator) step_emulator || status=1 ;;
+    docker) step_docker || status=1 ;;
+  esac
+done
+
+if [[ "$reboot_needed" -eq 1 && "$dry_run" -eq 0 ]]; then
+  log "Reboot so background services pick up the new groups, then run ./bin/check-ubuntu-devstation."
+fi
+if [[ "$dry_run" -eq 1 || "$reboot_needed" -eq 1 ]]; then
+  exit "$status"
+fi
+"${repo_root}/bin/check-ubuntu-devstation" "${steps[@]}" || status=1
+exit "$status"

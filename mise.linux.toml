@@ -17,3 +17,20 @@
 [bootstrap.user]
 # A full path: a bare name would take the first zsh on PATH.
 login_shell = "/usr/bin/zsh"
+
+# Readiness checks for Linux hosts: ./bin/repo-mise doctor project. Each one
+# only reads state.
+[doctor.checks.standalone]
+description = "mise, the agent CLIs, T3, and Rex from apps/standalone.tsv are installed"
+run = "bin/install-standalone status"
+hint = "Run ./bin/install-standalone install"
+timeout = "60s"
+
+# On a devstation, the systemd user service with lingering. On the container
+# layer, the t3 mise daemon.
+[doctor.checks.t3-service]
+description = "The T3 server runs as a background service"
+depends = "standalone"
+run = "bin/setup-t3-service --check"
+hint = "Run ./bin/setup-t3-service"
+timeout = "30s"

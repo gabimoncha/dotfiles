@@ -1,0 +1,190 @@
+#!/usr/bin/env bash
+# Tests the T3 service path of a Linux devstation, bin/setup-t3-service, with
+# fake t3, systemctl, loginctl, and sudo commands in a temporary HOME. Nothing
+# on the host changes: no unit, no lingering, no package. It needs a Linux host
+# that runs systemd, because the script checks /run/systemd/system. CI runs it
+# on the GitHub Ubuntu runner (.github/workflows/check.yml).
+#
+# Usage: test-linux-devstation
+set -euo pipefail
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ "$(uname -s)" != Linux || ! -d /run/systemd/system || "$(id -u)" == 0 ]]; then
+  echo 'test-linux-devstation needs a non-root user on a Linux host that runs systemd.' >&2
+  exit 1
+fi
+work="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-devstation-test.XXXXXX")"
+trap 'rm -rf "$work"' EXIT
+fakes="$work/fakes"
+mkdir -p "$fakes"
+
+cat >"$fakes/systemctl" <<'EOF'
+#!/usr/bin/env bash
+s="$FAKE_STATE"
+[[ "${1:-}" == --user ]] || exit 1
+case "${2:-}" in
+  show-environment) [[ -f "$s/manager" ]] ;;
+  is-enabled)
+    if [[ -f "$s/manager" && -f "$s/enabled" ]]; then echo enabled; else echo disabled; exit 1; fi ;;
+  is-active)
+    if [[ -f "$s/manager" && -f "$s/active" ]]; then echo active; else echo inactive; exit 3; fi ;;
+  *) exit 0 ;;
+esac
+EOF
+cat >"$fakes/loginctl" <<'EOF'
+#!/usr/bin/env bash
+s="$FAKE_STATE"
+case "${1:-}" in
+  show-user) if [[ -f "$s/linger" ]]; then echo yes; else echo no; fi ;;
+  enable-linger)
+    [[ "${FAKE_ROOT:-0}" == 1 ]] || { echo 'Access denied' >&2; exit 1; }
+    touch "$s/linger"
+    [[ -f "$s/no-manager" ]] || touch "$s/manager"
+    ;;
+  *) exit 1 ;;
+esac
+EOF
+cat >"$fakes/sudo" <<'EOF'
+#!/usr/bin/env bash
+printf 'sudo %s\n' "$*" >>"$FAKE_STATE/calls"
+FAKE_ROOT=1 exec "$@"
+EOF
+cat >"$work/t3" <<'EOF'
+#!/usr/bin/env bash
+s="$FAKE_STATE"
+case "${1:-} ${2:-}" in
+  'service status')
+    if [[ -f "$s/enabled" ]]; then echo 'T3 Code service: installed'; else echo 'T3 Code service: not installed'; fi ;;
+  'service install')
+    printf 't3 service install\n' >>"$s/calls"
+    [[ -f "$s/manager" ]] || { echo '[user-manager-unavailable]' >&2; exit 1; }
+    touch "$s/enabled"
+    [[ -f "$s/broken-unit" ]] || touch "$s/active"
+    ;;
+  *) exit 1 ;;
+esac
+EOF
+chmod +x "$fakes"/* "$work/t3"
+
+failures=0
+case_name=""
+output=""
+status=0
+user="$(id -un)"
+
+# Starts a case with a new HOME and a new fake state.
+new_case() {
+  case_name="$1"
+  export HOME="$work/home-${case_name}" FAKE_STATE="$work/state-${case_name}"
+  mkdir -p "$HOME/.local/bin" "$FAKE_STATE"
+  : >"$FAKE_STATE/calls"
+  cp "$work/t3" "$HOME/.local/bin/t3"
+}
+state() { touch "$FAKE_STATE/$1"; }
+# Runs bin/setup-t3-service with the fakes first on PATH.
+run() {
+  status=0
+  output="$(PATH="$fakes:$PATH" DOTFILES_PROFILE="${profile:-devstation}" \
+    "$repo_root/bin/setup-t3-service" "$@" 2>&1)" || status=$?
+}
+fail() {
+  printf 'FAIL %s: %s\n' "$case_name" "$1"
+  printf '  exit %s, output:\n%s\n' "$status" "$output" | sed 's/^/  /'
+  failures=$((failures + 1))
+}
+expect_status() { [[ "$status" == "$1" ]] || fail "exit $status, want $1"; }
+expect_output() { [[ "$output" == *"$1"* ]] || fail "output lacks: $1"; }
+expect_calls() {
+  local calls
+  calls="$(cat "$FAKE_STATE/calls")"
+  [[ "$calls" == "$1" ]] || fail "calls were [${calls//$'\n'/; }], want [${1//$'\n'/; }]"
+}
+pass() { [[ "$failures" != "$1" ]] || printf 'ok   %s\n' "$case_name"; }
+
+profile=devstation
+
+new_case dry-run
+before=$failures
+run --dry-run
+expect_status 0
+expect_output "would run sudo loginctl enable-linger $user"
+expect_output 'would run t3 service install'
+expect_calls ''
+pass "$before"
+
+new_case check-fresh
+before=$failures
+run --check
+expect_status 1
+expect_output 'lingering is off'
+expect_calls ''
+pass "$before"
+
+new_case install
+before=$failures
+run
+expect_status 0
+expect_output 'Run `t3 up`'
+expect_calls "sudo loginctl enable-linger $user
+t3 service install"
+run --check
+expect_status 0
+# A rerun changes nothing.
+: >"$FAKE_STATE/calls"
+run
+expect_status 0
+expect_output 'The T3 service is running'
+expect_calls ''
+pass "$before"
+
+new_case repair
+before=$failures
+state linger
+state manager
+state enabled
+run
+expect_status 0
+expect_calls 't3 service install'
+pass "$before"
+
+new_case no-user-manager
+before=$failures
+state no-manager
+run
+expect_status 20
+expect_output 'user manager'
+expect_calls "sudo loginctl enable-linger $user"
+pass "$before"
+
+new_case unit-fails
+before=$failures
+state linger
+state manager
+state broken-unit
+run
+expect_status 1
+expect_output 't3code.service did not start'
+pass "$before"
+
+new_case no-t3
+before=$failures
+rm "$HOME/.local/bin/t3"
+run
+expect_status 20
+expect_output 'install-standalone install t3'
+expect_calls ''
+pass "$before"
+
+profile=container
+new_case container
+before=$failures
+run
+expect_status 1
+expect_output 'mise daemon'
+expect_calls ''
+pass "$before"
+
+if [[ "$failures" != 0 ]]; then
+  printf '%s check(s) failed.\n' "$failures" >&2
+  exit 1
+fi
+echo 'All Linux devstation checks passed.'

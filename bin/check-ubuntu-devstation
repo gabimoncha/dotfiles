@@ -1,0 +1,216 @@
+#!/usr/bin/env bash
+# Read-only check of the opt-in steps of bin/install-ubuntu-devstation on a
+# native Ubuntu Desktop 26.04 devstation. It never runs sudo, installs, starts
+# an emulator, or starts the Dagger engine.
+#
+# Usage: ./bin/check-ubuntu-devstation [--project DIR] [step...]
+#   Steps (default: all): android-usb kvm emulator docker
+#   --project DIR also checks that DIR pins the Dagger CLI with mise.
+
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=bin/lib/mobile-state.sh
+. "${repo_root}/bin/lib/mobile-state.sh"
+# shellcheck source=bin/lib/standalone.sh
+. "${repo_root}/bin/lib/standalone.sh"
+# shellcheck source=bin/lib/ubuntu-devstation.sh
+. "${repo_root}/bin/lib/ubuntu-devstation.sh"
+
+failures=0
+steps=()
+project=""
+
+pass() {
+  printf 'ok  - %s\n' "$1"
+}
+
+fail() {
+  printf 'fail - %s\n' "$1"
+  failures=$((failures + 1))
+}
+
+note() {
+  printf 'note - %s\n' "$1"
+}
+
+check_group() {
+  local group="$1" reason="$2"
+  if ! ubuntu_user_in_group_db "$group"; then
+    fail "$(ubuntu_user) is not in the ${group} group (${reason})"
+  elif ubuntu_session_in_group "$group"; then
+    pass "this session is in the ${group} group"
+  else
+    fail "Reboot so background services pick up the ${group} group"
+  fi
+}
+
+check_android_usb() {
+  if ubuntu_layer_ready ubuntu-android; then
+    pass "mise.ubuntu-android.toml packages are installed"
+  else
+    fail "mise.ubuntu-android.toml packages are missing"
+  fi
+  if ubuntu_android_rules_installed; then
+    pass "Android udev rules: ${ubuntu_android_rules}"
+  else
+    fail "no Android udev rules at ${ubuntu_android_rules}"
+  fi
+  check_group plugdev "adb over USB outside the desktop session"
+}
+
+check_kvm() {
+  if ubuntu_cpu_virtualization; then
+    pass "the CPU has VT-x or AMD-V"
+  else
+    fail "the CPU reports no VT-x or AMD-V; turn on virtualization in the firmware settings"
+  fi
+  if ! ubuntu_kvm_device_present; then
+    fail "${ubuntu_kvm_device} is missing"
+  elif ubuntu_kvm_usable; then
+    pass "${ubuntu_kvm_device} is readable and writable by this session"
+  else
+    fail "this session cannot read and write ${ubuntu_kvm_device}"
+  fi
+  check_group kvm "access to ${ubuntu_kvm_device} outside the desktop session"
+}
+
+check_emulator() {
+  local libs
+  if mobile_android_package_installed emulator; then
+    pass "Android SDK package emulator is installed"
+  else
+    fail "Android SDK package emulator is not in ${mobile_android_sdk_root}; run ./bin/install-mobile-dev"
+    return 0
+  fi
+  if mobile_android_package_installed "$ubuntu_system_image"; then
+    pass "Android system image ${ubuntu_system_image} is installed"
+  else
+    fail "Android system image ${ubuntu_system_image} is not installed"
+  fi
+  if ubuntu_avd_exists; then
+    pass "AVD ${ubuntu_avd_name} exists"
+  else
+    fail "AVD ${ubuntu_avd_name} is missing from $(ubuntu_avd_home)"
+  fi
+  libs="$(ubuntu_emulator_missing_libs)"
+  if [[ -z "$libs" ]]; then
+    pass "the emulator finds its shared libraries"
+  else
+    fail "the emulator cannot load: ${libs//$'\n'/ } (find the apt package with: dpkg -S <library>, or apt-file search)"
+  fi
+  if ubuntu_emulator_accel_ok; then
+    pass "emulator -accel-check: KVM is installed and usable"
+  else
+    fail "emulator -accel-check does not report usable KVM"
+  fi
+}
+
+check_docker() {
+  local conflicts
+  conflicts="$(ubuntu_docker_conflicts_installed)"
+  if [[ -n "$conflicts" ]]; then
+    fail "packages that conflict with Docker Engine are installed: ${conflicts//$'\n'/ }"
+  fi
+  if ubuntu_layer_ready ubuntu-docker; then
+    pass "mise.ubuntu-docker.toml packages and services match (pinned Docker Engine, running and enabled)"
+  else
+    fail "mise.ubuntu-docker.toml packages or services differ; run ./bin/install-ubuntu-devstation docker"
+  fi
+  if ubuntu_docker_reachable; then
+    pass "this session reaches the Docker daemon without sudo"
+  else
+    fail "this session cannot reach the Docker daemon; Dagger needs it (see apps/ubuntu-devstation.md, --docker-group)"
+  fi
+}
+
+check_dagger() {
+  local dagger_bin pin version
+  # Dagger v0.21.12 internal/cloud/auth/auth.go falls back to a saved login.
+  # Check only the path and stop before invoking Dagger with that identity.
+  local config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
+  [[ "$config_home" == /* ]] || config_home="$HOME/.config"
+  if [[ -e "$config_home/dagger/credentials.json" ]]; then
+    fail "Dagger Cloud credentials exist. Use an account without a saved Cloud login for local builds."
+    return 0
+  fi
+  if [[ ! -d "$project" ]]; then
+    fail "--project ${project} is not a folder"
+    return 0
+  fi
+  # mise which also finds global tools. Require an exact local request
+  # and verify that the selected executable actually runs at that version.
+  if pin="$(cd "$project" && mise ls --current --no-global --json dagger 2>/dev/null |
+    jq -er 'first(.[] | select(.active and .installed and .requested_version == .version) | .version)')" &&
+    [[ "$pin" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] &&
+    dagger_bin="$(cd "$project" && mise which dagger 2>/dev/null)" &&
+    version="$(DO_NOT_TRACK=1 "$dagger_bin" version 2>/dev/null)" &&
+    [[ " $version " == *" v$pin "* ]]; then
+    pass "mise pins the Dagger CLI in ${project} at $pin"
+  else
+    fail "pin an exact Dagger version in ${project} and install it with mise (apps/ubuntu-devstation.md)"
+  fi
+  if [[ "${DO_NOT_TRACK:-}" == 1 ]]; then
+    pass "DO_NOT_TRACK=1 turns off Dagger's usage analytics"
+  else
+    fail "DO_NOT_TRACK is not 1 in this session; Dagger then sends usage analytics"
+  fi
+  if [[ -n "${DAGGER_CLOUD_TOKEN:-}" ]]; then
+    fail "DAGGER_CLOUD_TOKEN is set; local builds here use no Dagger Cloud"
+  fi
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --project)
+      [[ $# -ge 2 ]] || {
+        printf 'Usage: check-ubuntu-devstation [--project DIR] [step...]\n' >&2
+        exit 2
+      }
+      project="$2"
+      shift
+      ;;
+    android-usb | kvm | emulator | docker) steps+=("$1") ;;
+    -h | --help)
+      sed -n '2,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *)
+      printf 'Usage: check-ubuntu-devstation [--project DIR] [step...]\n' >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+if [[ "${#steps[@]}" -eq 0 ]]; then
+  # shellcheck disable=SC2206 # The step names have no spaces or globs.
+  steps=($ubuntu_steps)
+fi
+
+if ubuntu_platform_supported; then
+  pass "platform: Ubuntu 26.04 on x86_64"
+else
+  fail "platform: $(ubuntu_platform_description); these checks are for Ubuntu 26.04 on x86_64"
+  printf '\nUbuntu devstation check stopped (%s issue(s)).\n' "$failures"
+  exit 1
+fi
+
+for step in "${steps[@]}"; do
+  case "$step" in
+    android-usb) check_android_usb ;;
+    kvm) check_kvm ;;
+    emulator) check_emulator ;;
+    docker) check_docker ;;
+  esac
+done
+if [[ -n "$project" ]]; then
+  check_dagger
+else
+  note "pass --project DIR to check a repository's mise-pinned Dagger CLI"
+fi
+
+if [[ "$failures" -gt 0 ]]; then
+  printf '\nUbuntu devstation is not ready (%s issue(s)). Run ./bin/install-ubuntu-devstation, or see apps/ubuntu-devstation.md.\n' "$failures"
+  exit 1
+fi
+printf '\nUbuntu devstation is ready.\n'

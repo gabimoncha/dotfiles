@@ -18,16 +18,26 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     env:
-      # A runner is not a container, so name the Linux profile.
-      DOTFILES_PROFILE: container
+      DOTFILES_PROFILE: devstation
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # preflight checks the zsh files with zsh -n.
-      - run: sudo apt-get install -y --no-install-recommends zsh
+      - run: sudo apt-get install -y --no-install-recommends ruby zsh jq
       - run: ./bin/install-standalone install mise
+      - run: DOTFILES_PROFILE=container ./bin/repo-mise run --output summary check
       - run: ./bin/repo-mise run --output summary check
+      # The T3 service with lingering, against fake t3, systemctl, loginctl,
+      # and sudo commands. It changes nothing on the runner.
+      - run: ./bin/test-linux-devstation
+      - run: tests/ubuntu-devstation.sh
+      # The dry run plans the T3 service step for a devstation. It runs only
+      # preflight and changes nothing else.
+      - name: setup --dry-run plans the T3 service
+        shell: bash
+        run: |
+          ./bin/setup --dry-run | tee "$RUNNER_TEMP/setup-plan.txt"
+          sed -n '/^Planned$/,/^$/p' "$RUNNER_TEMP/setup-plan.txt" | grep -qx -- '- t3_service: dry run; nothing changed'
