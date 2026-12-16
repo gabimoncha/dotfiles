@@ -234,7 +234,7 @@ description = "Install the missing gh extensions"
 run = '''
 installed="$(gh extension list)" || exit 1
 status=0
-for repo in github/gh-stack github/gh-combine github/gh-actions-lock sudosubin/gh-attach seachicken/gh-poi; do
+for repo in github/gh-stack github/gh-combine github/gh-actions-lock github/gh-pr-artifact sudosubin/gh-attach seachicken/gh-poi; do
   if printf '%s\n' "$installed" | cut -f2 | grep -Fqx "$repo"; then
     printf '%s is already installed\n' "$repo"
   else
