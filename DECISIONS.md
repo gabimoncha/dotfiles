@@ -297,8 +297,8 @@ forces the beta channel, and deletes the old app backup after copying.
 
 ## Linux hosts
 
-`bin/setup` runs a one-phase Linux plan on Debian and Ubuntu: the NAS
-container, and a devstation on its own hardware.
+`bin/setup` runs in one phase on Debian and Ubuntu, both on a native
+devstation and in a Linux container.
 
 - A Linux devstation runs systemd, so T3 runs as the user unit that
   `t3 service install` writes, as on a devstation Mac. The unit must run with

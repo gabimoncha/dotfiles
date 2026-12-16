@@ -388,7 +388,7 @@ telemetry step runs even after a failure.
 ## Set up a Linux host
 
 Setup runs on Debian and Ubuntu. Use your normal account with `sudo` for
-apt, the login shell and, on a devstation, lingering. The [NAS container](apps/remote-development.md)
+apt, the login shell and, on a devstation, lingering. A Linux container
 selects its role automatically. For a fresh native Ubuntu 26.04 devstation,
 run the following from the dotfiles checkout. If your workspace already
 contains this repo, use that copy and skip the clone.
