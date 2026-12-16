@@ -1,0 +1,11 @@
+# Opt-in layer for a native Ubuntu Desktop devstation: USB access to Android
+# phones. No role loads this file. bin/install-ubuntu-devstation android-usb
+# applies it with MISE_ENV=ubuntu-android, and bin/check-ubuntu-devstation
+# reads its status. See apps/ubuntu-devstation.md.
+
+[bootstrap.packages]
+# Google's device guide (developer.android.com/studio/run/device, "Ubuntu
+# Linux") names this package. On Ubuntu 26.04 it is in universe and depends
+# on android-udev-rules, which writes /usr/lib/udev/rules.d/51-android.rules:
+# MODE 0660, GROUP plugdev, and TAG uaccess for known Android vendor IDs.
+"apt:android-sdk-platform-tools-common" = "latest"

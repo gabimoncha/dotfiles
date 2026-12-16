@@ -1,0 +1,40 @@
+# Opt-in layer for a native Ubuntu Desktop devstation: Docker Engine from
+# Docker's apt repository, for local Dagger builds. No role loads this file.
+# bin/install-ubuntu-devstation docker applies it with MISE_ENV=ubuntu-docker,
+# and bin/check-ubuntu-devstation reads its status. See
+# apps/ubuntu-devstation.md.
+#
+# The source, the package set, and the version format follow
+# docs.docker.com/engine/install/ubuntu ("Install using the apt repository",
+# "Install a specific version"), which lists Ubuntu Resolute 26.04 (LTS).
+# mise writes /etc/apt/sources.list.d/mise-docker.sources with the key in its
+# Signed-By field and keeps only the declared fingerprint
+# (mise 2026.12.6, docs/bootstrap/packages/apt.md, "Other repositories").
+
+[bootstrap.apt.sources.docker]
+uris = "https://download.docker.com/linux/ubuntu"
+components = "stable"
+architectures = "amd64"
+key = "https://download.docker.com/linux/ubuntu/gpg"
+fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
+
+[bootstrap.packages]
+# Pinned releases that are at least four days old. Raise them together, from
+# https://download.docker.com/linux/ubuntu/dists/resolute/pool/stable/amd64/:
+# docker-ce and docker-ce-cli 29.10.2 and containerd.io 2.4.3 (2026-12-10),
+# buildx 0.39.1 (2026-11-20), compose 5.8.1 (2026-11-27).
+"apt:docker-ce" = "5:29.10.2-1~ubuntu.26.04~resolute"
+"apt:docker-ce-cli" = "5:29.10.2-1~ubuntu.26.04~resolute"
+"apt:containerd.io" = "2.4.3-1~ubuntu.26.04~resolute"
+"apt:docker-buildx-plugin" = "0.39.1-1~ubuntu.26.04~resolute"
+"apt:docker-compose-plugin" = "5.8.1-1~ubuntu.26.04~resolute"
+
+# docs.docker.com/engine/install/linux-postinstall, "Configure Docker to start
+# on boot with systemd".
+[bootstrap.services.docker]
+state = "running"
+enabled = true
+
+[bootstrap.services.containerd]
+state = "running"
+enabled = true
