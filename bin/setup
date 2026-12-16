@@ -235,6 +235,15 @@ setup_macos_continue() {
   step --optional --always telemetry capture setup_telemetry
 }
 
+# A Linux devstation on its own hardware runs the T3 server as a systemd user
+# service, with lingering so it runs with no login. The container layer has no
+# systemd and runs T3 as a mise daemon (mise.container.toml). The step can ask
+# for the sudo password, so it is sensitive.
+setup_linux_t3_step() {
+  [[ "$DOTFILES_PROFILE" == devstation ]] || return 0
+  step --optional t3_service sensitive setup_t3_service
+}
+
 # Linux has one phase: it has no App Store, permission, or restart checkpoint.
 # DOTFILES_SKIP_GITHUB_AUTH=1 skips the GitHub login, so mise installs tools
 # without a GitHub token. Run ./bin/auth-setup later to log in.
@@ -262,6 +271,9 @@ setup_linux() {
   # Pi needs Node from the mise inventory.
   step --optional standalone_agents capture setup_standalone_agents
   step --optional final_links capture setup_final_links
+  # Before tokenburnmarket: the T3 step turns on lingering, which gives the
+  # tokenburnmarket service its systemd user manager.
+  setup_linux_t3_step
   setup_tokenburnmarket_step
   # Linux gets only the Android SDK. The download runs after the other steps.
   if [[ "${DOTFILES_SKIP_MOBILE_DEV:-0}" == 1 ]]; then

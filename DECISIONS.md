@@ -297,8 +297,14 @@ forces the beta channel, and deletes the old app backup after copying.
 
 ## Linux hosts
 
-`bin/setup` runs a one-phase Linux plan on Debian and Ubuntu. The NAS
-container is the only Linux host.
+`bin/setup` runs a one-phase Linux plan on Debian and Ubuntu: the NAS
+container, and a devstation on its own hardware.
+
+- A Linux devstation runs systemd, so T3 runs as the user unit that
+  `t3 service install` writes, as on a devstation Mac. The unit must run with
+  no login, so `bin/setup-t3-service` first turns on lingering with sudo.
+  mise does not enable lingering (its systemd page says so), and T3 rewrites
+  its own unit on updates, so `[bootstrap.linux.systemd.units]` does not own it.
 
 - Setup diagnostics stay on `/usr/bin/ruby`. Debian's `ruby` package provides
   it, as the Command Line Tools do on macOS. `bin/linux-prerequisites` installs
