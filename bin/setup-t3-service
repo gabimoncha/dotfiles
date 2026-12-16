@@ -3,7 +3,7 @@
 # with no desktop app: a login service on a Mac, such as the Mac mini, and a
 # systemd user service on a Linux host with systemd. bin/install-standalone
 # installs the t3 command first. The T3 app on another machine then updates
-# this server. The NAS container has no service manager and runs T3 as a mise
+# this server. A Linux container has no service manager and runs T3 as a mise
 # daemon instead (mise.container.toml).
 #
 # On Linux, `t3 service install` writes and starts the user unit

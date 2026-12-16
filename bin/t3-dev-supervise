@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The run command of the t3 daemon in mise.container.toml, on a Linux host
-# without systemd, such as the NAS container. It does what the unit from
+# without systemd, such as a container. It does what the unit from
 # `t3 service install` does: it keeps T3's service launcher running. The
 # launcher starts `t3 serve`, so the desktop app can update this server. An
 # update gets a database backup, and a failed update goes back to the old version.
@@ -146,7 +146,7 @@ not_gone() {
   exit 1
 }
 
-# The compose command runs this after `pitchfork supervisor stop`. pitchfork
+# The container's stop command runs this after `pitchfork supervisor stop`. pitchfork
 # signals only the process group of this script, so a launcher whose script
 # died, for example from the out-of-memory killer, would miss its clean stop.
 # Each script stops its own launcher first, so this finds a launcher only

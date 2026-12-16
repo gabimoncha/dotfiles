@@ -35,8 +35,8 @@ into their settings, so mise merges selected keys from `configs/claude/`,
 | Role         | Machines                        | Layers                         |
 | ------------ | ------------------------------- | ------------------------------ |
 | `mainhost`   | the MacBook, a later office Mac | devhost, mainhost              |
-| `devstation` | the Mac mini                    | devhost, devstation            |
-| `container`  | `nasbox`, the NAS container     | devhost, devstation, container |
+| `devstation` | the Mac mini or native Linux    | devhost, devstation            |
+| `container`  | a Linux container, and CI       | devhost, devstation, container |
 | `lightshell` | the MacBook Air                 | lightshell                     |
 
 Save the machine's role in the ignored `.miserc.local.toml`. A Linux
@@ -314,7 +314,7 @@ A devstation gets its fleet folder from a main Mac. After setup and the
 GitHub login (`./bin/auth-setup`), clone fleet into `~/code/personal/fleet`
 on the devstation, add its host folder in fleet on the main Mac, and run
 `mise run fleet:update <host>` there. Until then the devstation has no agent
-rules, and `nasbox` keeps the Codex sandbox on, which fails on its kernel.
+rules.
 
 Run setup as your normal user, not with `sudo`. If Git or setup opens the
 Command Line Tools installer, finish it and retry the command.
@@ -388,8 +388,9 @@ telemetry step runs even after a failure.
 ## Set up a Linux host
 
 Setup runs on Debian and Ubuntu. Use your normal account with `sudo` for
-apt, the login shell and, on a devstation, lingering. The [NAS container](apps/remote-development.md)
-selects its role automatically. For a fresh native Ubuntu 26.04 devstation,
+apt, the login shell and, on a devstation, lingering. A
+[Linux container](apps/remote-development.md#linux-container) selects its
+role automatically. For a fresh native Ubuntu 26.04 devstation,
 run the following from the dotfiles checkout. If your workspace already
 contains this repo, use that copy and skip the clone.
 
@@ -443,10 +444,9 @@ Tools marked `os = "macos"` in `configs/mise/config/config.toml` and
 Entries in `mise.macos.toml` do not load on Linux.
 
 fleet renders the agent rules into `~/.codex/AGENTS.md` and
-`~/.claude/CLAUDE.md` on each development host. On `nasbox`, fleet also turns
-off the Codex sandbox, because its kernel cannot start it. On other hosts,
-`configs/codex/defaults.toml` sets `workspace-write` only when
-`~/.codex/config.toml` has no sandbox value. `./bin/save-settings` does not save
+`~/.claude/CLAUDE.md` on each development host.
+`configs/codex/defaults.toml` sets `workspace-write` only
+when `~/.codex/config.toml` has no sandbox value. `./bin/save-settings` does not save
 the sandbox value.
 
 `DOTFILES_SKIP_GITHUB_AUTH=1 ./bin/setup` defers the GitHub login. mise then

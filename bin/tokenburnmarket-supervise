@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The run command of the tokenburnmarket daemon in mise.container.toml, on a
-# Linux host without systemd, such as the NAS container. It does what the unit
+# Linux host without systemd, such as a container. It does what the unit
 # from `tokenburnmarket daemon install` does: it keeps the daemon running.
 # Each start finds node and the CLI through mise again. Once an hour, the
 # script also restarts the daemon when mise has moved either of them, for

@@ -1,8 +1,8 @@
 # Role: devstation, a development machine that you reach over SSH from a main
-# Mac: the Mac mini, and nasbox with the container layer. It uses mise.toml,
-# the platform file, and mise.devhost.toml as they are, with the apps of the
-# root Brewfile and apps/devhost.Brewfile only. It has no SSH keys to other
-# hosts. What one devstation needs alone is in its fleet host folder.
+# Mac. It runs macOS or Linux. Containers add the container layer. It uses
+# mise.toml, the platform file, and mise.devhost.toml as they are, with the
+# apps of the root Brewfile and apps/devhost.Brewfile only. It has no SSH keys
+# to other hosts. What one devstation needs alone is in its fleet host folder.
 #
 # On a Mac, the T3 server runs as a login service: see the t3 row in
 # apps/standalone.tsv and bin/setup-t3-service. bin/configure-remote-access

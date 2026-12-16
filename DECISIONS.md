@@ -297,7 +297,7 @@ forces the beta channel, and deletes the old app backup after copying.
 
 ## Linux hosts
 
-`bin/setup` runs a one-phase Linux plan on Debian and Ubuntu: the NAS
+`bin/setup` runs a one-phase Linux plan on Debian and Ubuntu: a Linux
 container, and a devstation on its own hardware.
 
 - A Linux devstation runs systemd, so T3 runs as the user unit that
@@ -320,14 +320,11 @@ container, and a devstation on its own hardware.
 - Linux hosts use Git over HTTPS with the GitHub CLI token. Agents there start
   without an SSH agent, so a protected SSH key would block every push, and an
   unprotected key would add a second credential next to the token.
-- Kernel 4.4 on the NAS has no user namespaces, so the agent sandboxes cannot
-  run there. The container is the boundary, so the `nasbox` folder in fleet
-  sets `sandbox_mode = "danger-full-access"`.
 - The container has no systemd, so mise `[daemons]` (experimental) in
   `mise.container.toml` run T3 and the tokenburnmarket sync daemon under
-  pitchfork. The compose command starts and stops them. Each daemon still runs
-  a restart loop script, for two gaps in pitchfork 2.34 ("Automatic retries",
-  checked in its source). It restarts a daemon only after a failed exit, but
+  pitchfork. The container's start and stop commands start and stop them.
+  Each daemon still runs a restart loop script, for two gaps in pitchfork
+  2.34 ("Automatic retries", checked in its source). It restarts a daemon only after a failed exit, but
   the systemd units of both services restart after every exit. Its retry
   count also never resets after a good run, so the wait before a retry grows
   up to one hour. With `exec` on the script, pitchfork also waits for the
@@ -336,9 +333,9 @@ container, and a devstation on its own hardware.
   so each script starts its service with `setsid` and sends the one stop
   signal itself. A service in its own group outlives a script that is
   killed, so each script stops earlier copies and their services at its
-  start. pitchfork has no watchdog of its own, so the compose command starts
-  it again when it dies. The daemons use the fixed namespace `nasbox`, so a
-  second checkout cannot start a second copy. The daemons start
+  start. pitchfork has no watchdog of its own, so the container's start
+  command must start it again when it dies. The daemons use the fixed
+  namespace `container`, so a second checkout cannot start a second copy. The daemons start
   through `bin/container-daemons`, because the supervisor keeps the
   environment of the command that starts it, and `bin/repo-mise` hides the
   global tools.
@@ -366,9 +363,9 @@ checks"). `bin/check-mobile-ready` and the macOS-only
 `[doctor.checks.devtools-security]` check in `mise.devhost.toml` inspect
 `/usr/sbin/DevToolsSecurity -status` read-only.
 
-On Linux, the mobile step installs only the Android SDK, so an agent on the
-NAS can build Android apps and drive a USB phone. Google publishes the Linux
-SDK packages only for x86_64. `ANDROID_HOME` is `~/Android/Sdk`, where the T3
+On Linux, the mobile step installs only the Android SDK, so an agent on a
+Linux host can build Android apps and drive a USB phone. Google publishes the
+Linux SDK packages only for x86_64. `ANDROID_HOME` is `~/Android/Sdk`, where the T3
 device hub and agent-device also look for `adb`. Android Gradle plugin 9
 needs JDK 17 or later.
 
@@ -595,11 +592,9 @@ lazy.nvim writes `lazy-lock.json` in its own format. `hk.pkl` excludes
 
 CLIProxyAPI uses the official image in a separate NAS Compose project. Docker
 owns installation, restarts, and logs. Separate mounts keep provider OAuth
-files outside `nasbox`, where coding agents have passwordless sudo. Proxy
-updates do not require a restart of the development container.
+files on the NAS. Development hosts only need the proxy client settings.
 
-The proxy publishes only on NAS loopback and joins the existing
-development network for `nasbox` clients. The NAS's existing Tailscale Serve
+The proxy publishes only on NAS loopback. The NAS's existing Tailscale Serve
 provides remote HTTPS access. Dotfiles keeps the public provider settings;
 fleet keeps the Compose file. Private client URLs, keys, and the live
 server configuration stay outside Git. Fleet's `extras/shell-secrets` merges
@@ -617,8 +612,8 @@ See [NAS agent proxy](apps/remote-development.md#nas-agent-proxy).
 
 This repository is public and holds roles, not machines. A main Mac
 (`mainhost`, the MacBook) holds the SSH keys to the other hosts and a fleet
-checkout. A devstation (the Mac mini, and `nasbox` with the container layer)
-is a development machine that you reach over SSH. The MacBook Air
+checkout. A devstation runs macOS or Linux and supports remote development.
+The MacBook Air
 (`lightshell`) is not a development machine: it opens a terminal, a browser,
 and Cursor, and reads code, and it has no fleet checkout. The shared Mac lists
 hold what all of them need: the root `Brewfile`, `apps/manifest.tsv`,
@@ -630,8 +625,8 @@ complete list per role would repeat most entries, and the copies would drift.
 The private fleet repo holds what makes one machine different, and all agent
 rules: fan curves, the T3 settings autosave job (only one Mac may save the
 shared settings), the AeroSpace and process log files of the
-development Macs, the `nasbox` Codex sandbox setting, and the NAS Compose
-files. `mise.mainhost.toml` clones fleet with `[bootstrap.repos]`, and
+development Macs, and the NAS proxy's Compose file.
+`mise.mainhost.toml` clones fleet with `[bootstrap.repos]`, and
 `mise run fleet:apply` there applies the machine's folder. Runtime tools and
 app lists stay in the roles: a fleet host folder is a mise project, so its
 `[tools]` work only inside it, and moving apps there would swap Homebrew for

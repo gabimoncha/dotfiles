@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs `mise daemons` for the daemons in mise.container.toml on a Linux host
-# without systemd, such as the NAS container. Use it instead of
+# without systemd, such as a container. Use it instead of
 # ./bin/repo-mise daemons.
 #
 # The pitchfork supervisor keeps the environment of the command that starts
