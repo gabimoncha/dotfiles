@@ -59,6 +59,7 @@ run outside that directory before repeated repair attempts if you need its logs.
 | `defaults`                | `./macos/defaults.sh`                                                                                                                                   |
 | `manifest_apps`           | `./bin/install-apps`                                                                                                                                    |
 | `mise_inventory`          | `./bin/repo-mise --global install`, then `./bin/repo-mise run check:tools`                                                                              |
+| `nvim_plugins`            | `mise run dot:nvim-plugins` after the config links, Neovim, Tree-sitter CLI and build tools are available.                                              |
 | `standalone_agents`       | `./bin/install-standalone` (`--first-only` in the first phase)                                                                                          |
 | `system_packages` (Linux) | `./bin/repo-mise bootstrap --only packages,user --yes`; check with `bootstrap packages status`                                                          |
 | Linux prerequisites       | `./bin/linux-prerequisites` (bin/setup runs it before the runtime starts)                                                                               |

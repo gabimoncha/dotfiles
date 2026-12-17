@@ -624,6 +624,9 @@ setup_mise_inventory() {
 setup_manifest_apps() { "${repo_root}/bin/install-apps"; }
 setup_app_store() { install_mas_apps; }
 setup_editor_extensions() { install_cursor_extensions; }
+setup_nvim_plugins() {
+  DOTFILES_ROOT="$repo_root" "${repo_root}/bin/repo-mise" --global run dot:nvim-plugins
+}
 setup_gh_extensions() {
   # gh needs a login to list and install extensions.
   if [[ "${DOTFILES_SETUP_API_READY:-0}" != 1 ]]; then

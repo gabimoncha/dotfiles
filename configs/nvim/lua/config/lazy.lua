@@ -1,20 +1,28 @@
+local install_lock = vim.g.dotfiles_install_lock
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-  if vim.v.shell_error ~= 0 then
-    vim.api.nvim_echo({
-      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-      { out, "WarningMsg" },
-      { "\nPress any key to exit..." },
-    }, true, {})
-    vim.fn.getchar()
-    os.exit(1)
+  -- Publish the checkout only after Git succeeds so setup can retry a failed clone.
+  vim.fn.mkdir(vim.fs.dirname(lazypath), "p")
+  local stage = assert(vim.uv.fs_mkdtemp(lazypath .. ".XXXXXX"))
+  local ref = install_lock and vim.json.decode(table.concat(vim.fn.readfile(install_lock), "\n"))["lazy.nvim"].commit
+    or "stable"
+  local function git(args)
+    local result = vim.system(args, { timeout = 300000 }):wait()
+    if result.code ~= 0 then
+      vim.fn.delete(stage, "rf")
+      error("Failed to install lazy.nvim: " .. result.stderr)
+    end
   end
+  git({ "git", "clone", "--filter=blob:none", "--no-checkout", lazyrepo, stage })
+  git({ "git", "-C", stage, "checkout", "--detach", ref })
+  assert(vim.uv.fs_rename(stage, lazypath))
 end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
+  lockfile = install_lock,
+  local_spec = not install_lock,
   -- Avoid starving individual checkouts on slower connections.
   concurrency = 4,
   git = { timeout = 300 },
@@ -23,6 +31,8 @@ require("lazy").setup({
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     -- import/override with your plugins
     { import = "plugins" },
+    -- install.lua waits for missing parsers itself. Skip the async update and setup hooks.
+    install_lock and { "nvim-treesitter/nvim-treesitter", build = false, config = function() end } or nil,
   },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
@@ -35,7 +45,7 @@ require("lazy").setup({
   },
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = {
-    enabled = true, -- check for plugin updates periodically
+    enabled = not install_lock, -- check for updates only in the editor
     notify = false, -- notify on update
   }, -- automatically check for plugin updates
   performance = {
