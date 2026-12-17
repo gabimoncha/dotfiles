@@ -62,6 +62,12 @@ public .simlockDeviceHostsEnabled = false
 public .fastWorktreeCheckout = false
 public .agentFeedback.mode = "off"
 
+# Devices. Share access choices and let each host discover its own devices.
+public .enableDeviceSupport = false
+public .enableAgentDeviceAccess = false
+private .deviceHosts
+private .deviceOnboardingCompleted
+
 # Threads, worktrees, and Git
 public .defaultThreadEnvMode
 public .defaultAutoPull
@@ -100,10 +106,7 @@ private .projectSettingsOverrides
 # Private: who can reach this server.
 private .linkedEnvironmentsEnabled
 private .mcpServers
-# Private: settings for the devices and the system of each machine.
-private .enableAgentDeviceAccess
-private .enableDeviceSupport
-private .deviceOnboardingCompleted
+# Private: system settings of each machine.
 private .cursorKeychainUsageEnabled
 private .environmentIcon
 private .speechAcceleration

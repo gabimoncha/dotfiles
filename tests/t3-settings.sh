@@ -12,6 +12,10 @@ save() {
 cat >"$work/live.json" <<'JSON'
 {
   "threadGroupsEnabled": true,
+  "enableDeviceSupport": true,
+  "enableAgentDeviceAccess": true,
+  "deviceOnboardingCompleted": true,
+  "deviceHosts": [{"name": "local"}],
   "defaultModelSelection": {"instanceId":"a","model":"new","options":[{"id":"effort","value":"high"}]},
   "textGenerationModelSelection": {"instanceId":"b","model":"text"},
   "fallbackModelSelection": {"instanceId":"c","model":"fallback"},
@@ -30,6 +34,8 @@ save configs/t3/settings.json
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "missing flags" unless s["threadGroupsEnabled"] && s["guestSharingEnabled"]
+  abort "missing device switches" unless s["enableDeviceSupport"] && s["enableAgentDeviceAccess"]
+  abort "leaked device state" if s.key?("deviceOnboardingCompleted") || s.key?("deviceHosts")
   abort "missing source control settings" unless s["worktreesDirectory"] == "~/devroot/worktrees" && s["removeAgentCreditsOnMerge"]
   abort "leaked folder history" if s.key?("previousWorktreesDirectories")
   live = JSON.parse(File.read(ARGV.last))
@@ -48,6 +54,7 @@ save configs/t3/settings.json
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "partial model" if s.key?("fallbackModelSelection")
+  abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
   abort "bad defaults" unless s["workflowSkippedRunsKept"] == 500 && s["worktreesDirectory"] == "" && s["agentFeedback"] == {"mode" => "off"}
 ' "$work/saved.json"
 echo '{"worktreesDirectory":"/private/path"}' >"$work/live.json"
