@@ -42,14 +42,20 @@
 "~/.codex/rules/secret-guard.rules" = { source = "configs/codex/rules/secret-guard.rules", mode = "symlink", main_checkout = true }
 "~/.cursor/hooks.json" = { source = "configs/cursor/hooks.json", mode = "symlink", main_checkout = true }
 "~/.gemini/config/hooks.json" = { source = "configs/antigravity/hooks.json", mode = "symlink", main_checkout = true }
+# Antigravity scans each folder that skills.json declares, so it lists every
+# skill in ~/.agents/skills, the personal links too. Skills in
+# ~/.gemini/config/skills/ still load and take priority. See DECISIONS.md.
+"~/.gemini/config/skills.json" = { source = "configs/antigravity/skills.json", mode = "symlink", main_checkout = true }
 
 # mise keeps a glob link after its source goes away. This hook removes the
 # broken skill links, the CLI's (../../.agents/skills/<name>) and mise's, and
-# links ~/.gemini/config/hooks.json into T3 Code's isolated Antigravity
-# provider config folders. It runs after each `mise dot apply` and must not
-# fail: a failure makes bin/link-dotfiles undo the apply.
+# links ~/.gemini/config/hooks.json and skills.json into T3 Code's isolated
+# Antigravity provider config folders. It updates a link that points at either
+# file, and leaves a custom link or a real file alone. It runs after each
+# `mise dot apply` and must not fail: a failure makes bin/link-dotfiles undo
+# the apply.
 [bootstrap.hooks.post-dotfiles]
-description = "Clean broken ~/.claude/skills links and link Antigravity hooks into T3 Code"
+description = "Clean broken ~/.claude/skills links and link Antigravity hooks and skills into T3 Code"
 run = """
 for link in "$HOME"/.claude/skills/* "$HOME"/.claude/skills/.[!.]*; do
   [ -L "$link" ] && [ ! -e "$link" ] || continue
@@ -58,26 +64,28 @@ for link in "$HOME"/.claude/skills/* "$HOME"/.claude/skills/.[!.]*; do
       rm -f "$link" && echo "Removed the broken skill link $link" || true ;;
   esac
 done
-if [ -e "$HOME/.gemini/config/hooks.json" ]; then
+for agy_file in hooks.json skills.json; do
+  agy_src="$HOME/.gemini/config/$agy_file"
+  [ -e "$agy_src" ] || continue
   for agy_cfg in "$HOME"/.t3/userdata/providers/antigravity/*/config; do
     [ -d "$agy_cfg" ] || continue
-    target="$agy_cfg/hooks.json"
+    target="$agy_cfg/$agy_file"
     if [ -L "$target" ]; then
       current="$(readlink "$target" || true)"
-      if [ "$current" = "$HOME/.gemini/config/hooks.json" ]; then
+      if [ "$current" = "$agy_src" ]; then
         continue
       fi
       case "$current" in
-        */.gemini/config/hooks.json | */configs/antigravity/hooks.json)
-          ln -sfn "$HOME/.gemini/config/hooks.json" "$target" && echo "Updated $target" || true ;;
+        */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file")
+          ln -sfn "$agy_src" "$target" && echo "Updated $target" || true ;;
         *)
           echo "Left custom link $target -> $current intact" || true ;;
       esac
     elif [ ! -e "$target" ]; then
-      ln -s "$HOME/.gemini/config/hooks.json" "$target" && echo "Linked $target" || true
+      ln -s "$agy_src" "$target" && echo "Linked $target" || true
     fi
   done
-fi
+done
 true
 """
 

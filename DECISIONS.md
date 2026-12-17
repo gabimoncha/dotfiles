@@ -720,6 +720,17 @@ a skills folder. The hook never fails, because `bin/link-dotfiles` undoes the
 apply when mise fails. `symlink-each` mode would make real folders with a link
 for each file, and the CLI deletes those folders when it updates a skill.
 
+Antigravity reads global skills from `~/.gemini/config/skills/` and from the
+folders that `~/.gemini/config/skills.json` declares. That file is a link to
+`configs/antigravity/skills.json`, which declares `~/.agents/skills`, so
+Antigravity lists the shared skills and the personal links there. A link of
+the whole `skills/` folder would also work, but it would need each host's
+existing folder moved aside first, and whatever Antigravity or the CLI later
+writes into it would land in this public repository. With `skills.json`, a
+skill in `~/.gemini/config/skills/` stays local and wins over a declared one
+of the same name. T3 Code runs Antigravity with its own config folder, so the
+post-dotfiles hook links `skills.json` there too, as it does `hooks.json`.
+
 The links put the real path of each skill file in this repository. The Skill
 tool loads `SKILL.md` without a prompt, but Claude Code asks before the Read
 tool opens a skill's reference file from any other project. An allow rule
