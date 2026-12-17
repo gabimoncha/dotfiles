@@ -83,18 +83,14 @@ for agy_file in hooks.json skills.json; do
       elif [ ! -e "$target" ]; then
         case "$current" in
           */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file")
-            # -e is also false when a folder denies access. Count the target
-            # as gone only when its nearest existing folder is searchable.
-            case "$current" in
-              /*) up="$(dirname "$current")" ;;
-              *) up="$(dirname "$agy_cfg/$current")" ;;
-            esac
-            while [ ! -e "$up" ] && [ "$up" != / ] && [ "$up" != . ]; do
-              up="$(dirname "$up")"
-            done
-            if [ -d "$up" ] && [ -x "$up" ]; then
-              ours=yes
-            fi ;;
+            # -e is also false when a folder on the way denies access. The
+            # system reports "No such file or directory" only when a part of
+            # the path, through every link, is gone and each folder before it
+            # was searchable. Any other error keeps the link.
+            open_err="$(LC_ALL=C cat "$target" 2>&1 >/dev/null || true)"
+            case "$open_err" in
+              *"No such file or directory"*) ours=yes ;;
+            esac ;;
         esac
       fi
       if [ "$ours" = yes ]; then
