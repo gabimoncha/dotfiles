@@ -30,6 +30,7 @@
 # These apps rewrite their settings. mise sets only the keys in the sources,
 # and creates a missing file with mode 0600, because it can hold tokens.
 "~/.t3/userdata/settings.json/dotfiles" = { source = "configs/t3/settings.json", merge = true, permissions = "0600" }
+"~/.t3/userdata/client-settings.json/dotfiles" = { source = "configs/t3/client/client-settings.json", merge = true, permissions = "0600" }
 "~/.config/opencode/opencode.json/dotfiles" = { source = "configs/opencode/opencode.json", merge = true, permissions = "0600" }
 "~/.config/opencode/plugins/secret-guard.ts" = { source = "configs/opencode/plugins/secret-guard.ts", mode = "symlink", main_checkout = true }
 "~/.pi/agent/settings.json/dotfiles" = { source = "configs/pi/settings.json", merge = true, permissions = "0600" }

@@ -207,8 +207,8 @@ setting can be a list of records, such as T3 model favorites. A record can
 also gain new fields, so the save checks every key and text in each record.
 On the MacBook, the source of the shared T3 settings, a login job from its
 fleet host folder runs
-`bin/autosave-t3-settings` each minute. It calls `bin/save-settings` only when
-the live T3 file changed, so a change in T3 reaches the repository without a
+`bin/autosave-t3-settings` each minute. It calls `bin/save-settings` when
+either the server or desktop file changes, so a change reaches the repository without a
 manual save. It never commits: the owner reviews each diff before the other
 machines get it. mise LaunchAgents have no file watch, so the job checks on a
 timer. The save keeps its rule that the machine must first merge the current

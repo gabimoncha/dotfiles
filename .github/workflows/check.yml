@@ -34,6 +34,7 @@ jobs:
       # and sudo commands. It changes nothing on the runner.
       - run: ./bin/test-linux-devstation
       - run: tests/ubuntu-devstation.sh
+      - run: bash tests/t3-settings.sh
       # The dry run plans the T3 service step for a devstation. It runs only
       # preflight and changes nothing else.
       - name: setup --dry-run plans the T3 service

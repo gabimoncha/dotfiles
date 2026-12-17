@@ -7,6 +7,8 @@
 # SOURCE_JSON and LIVE_JSON hold it and the live file as JSON. The sync-keys
 # file next to SOURCE has one rule per line: "public PATH", "public-home PATH",
 # or "private PATH", where PATH is a key path such as .model or .env."NAME".
+# A public or public-home path can end in " = JSON" for an omitted default.
+# "managed PATH" keeps the repository value through a save.
 # public-home is a public rule whose value can name a path under $HOME or ~/,
 # such as a file that bin/link-dotfiles deploys. A public rule names
 # one setting: a string, a number, a boolean, or a list. A list can hold
@@ -113,14 +115,30 @@ sync_file = File.join(File.dirname(source_file), 'sync-keys')
 public_rules = []
 home_rules = []
 private_rules = []
+defaults = {}
+managed = []
 File.readlines(sync_file).each_with_index do |line, index|
   line = line.strip
   next if line.empty? || line.start_with?('#')
   kind, text = line.split(/\s+/, 2)
-  fail!("#{sync_file}:#{index + 1} must start with public, public-home, or private") unless %w[public public-home private].include?(kind) && text
+  fail!("#{sync_file}:#{index + 1} invalid rule") unless %w[public public-home managed private].include?(kind) && text
+  literal = nil
+  text, literal = text.split(/\s+=\s+/, 2) if %w[public public-home].include?(kind)
   keys = parse_path(text, sync_file, index + 1)
+  if literal
+    begin
+      value = JSON.parse(literal)
+    rescue JSON::ParserError
+      fail!("#{sync_file}:#{index + 1} invalid default")
+    end
+    unless [TrueClass, FalseClass, Integer, String].include?(value.class) || value == []
+      fail!("#{sync_file}:#{index + 1} expected a scalar or empty list")
+    end
+    defaults[keys] = value
+  end
   (kind == 'private' ? private_rules : public_rules) << keys
   home_rules << keys if kind == 'public-home'
+  managed << keys if kind == 'managed'
 end
 
 saved = read_map(source_json, source_file)
@@ -136,8 +154,19 @@ end
 output = {}
 public_rules.each do |keys|
   next if private_rules.any? { |rule| prefix?(rule, keys) }
-  found, value = lookup(live, keys)
-  next unless found
+  found, value = lookup(managed.include?(keys) ? saved : live, keys)
+  next unless found || defaults.key?(keys)
+  # An optional model can be unset. Never create it with only an options list.
+  next if !found && defaults[keys] == [] && !lookup(live, keys[0...-1]).last.is_a?(Hash)
+  value = defaults.fetch(keys) unless found
+  if defaults.key?(keys)
+    type = defaults[keys].class
+    valid = [TrueClass, FalseClass].include?(type) ? [true, false].include?(value) : value.is_a?(type)
+    unless valid
+      problems << "#{show(keys)} does not match the type of its default in #{sync_file}"
+      next
+    end
+  end
   if value.is_a?(Hash)
     # A section can gain new fields, such as exporter headers.
     problems << "#{show(keys)} is now a section, not one setting. Give its settings their own rules in #{sync_file}, or mark it private"

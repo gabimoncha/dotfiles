@@ -192,18 +192,22 @@ machine has merged the current repository file. A merge never removes a key.
 A key that you delete in an app stays on the other machines, and a later save
 from one of them puts it back. Delete it on every machine, or mark it private.
 
-T3 shares its model and provider choices: favorites, default models, hidden
-models, custom models, and the provider instances. It also shares the thread,
-worktree, Git, and background work settings. Each machine keeps its own proxy
-usage source and management key, project overrides, sharing and linked
-environments, and device and Keychain settings. `configs/t3/sync-keys` lists
-each setting.
+T3 shares model and provider choices, thread, worktree, Git and background
+settings, and all current Labs controls. Server settings use
+`configs/t3/sync-keys`. Desktop Labs controls use `configs/t3/client/sync-keys`.
+When T3 adds a control, list it in the matching file. A rule such as
+`public .workflowsEnabled = false` supplies the value T3 omits on reset
+so the next merge resets it elsewhere too. The worktree folder uses
+`~/devroot/worktrees`, which resolves under each user's home.
+The Guest links and MCP gateway switches travel with Labs. Each machine keeps
+its own connections, server definitions, proxy credentials, project overrides,
+linked environments, device and Keychain settings.
 
 On the MacBook, a login job from its fleet host folder saves T3's public
-settings for you. Each minute, it
-checks `~/.t3/userdata/settings.json`. When the file changed, it runs
-`./bin/save-settings ~/.t3/userdata/settings.json`, which updates
-`configs/t3/settings.json`. The job never commits. Review `git diff configs/t3`
+settings for you. Each minute it checks `settings.json` and
+`client-settings.json` in `~/.t3/userdata/`. When either changes, it runs
+`./bin/save-settings` on the T3 files present. The job never commits.
+Review `git diff configs/t3`
 and commit when you want the other machines to get the change. When a save
 fails, macOS shows a notification, and `.local/settings-sync/t3-autosave.log`
 has the reason. Settings on neither list are only counted in that log. Run
@@ -215,8 +219,9 @@ global Codex provider stays `openai`, so the desktop app can use ChatGPT
 sign-in. Configure each host's private proxy URL and key before starting
 Codex in T3. See [the proxy setup](apps/remote-development.md#nas-agent-proxy).
 
-T3's `launchArgs` is one string. A merge replaces the complete string, so keep
-all shared arguments in it. Apply settings while no one changes them in T3.
+T3's `launchArgs` is one string. Its `managed` rule preserves the repository
+value on save. Edit the shared arguments in `configs/t3/settings.json`.
+Apply settings while no one changes them in T3.
 T3 reloads the file, but existing Codex processes keep their startup arguments.
 Start a fresh provider process to use changed arguments. The merge targets
 the default T3 home; a custom `T3CODE_HOME` needs a matching file entry.

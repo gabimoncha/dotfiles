@@ -5,8 +5,13 @@
 public .favorites
 public .defaultModelSelection.instanceId
 public .defaultModelSelection.model
+public .defaultModelSelection.options = []
 public .textGenerationModelSelection.instanceId
 public .textGenerationModelSelection.model
+public .textGenerationModelSelection.options = []
+public .fallbackModelSelection.instanceId
+public .fallbackModelSelection.model
+public .fallbackModelSelection.options = []
 public .providerModelPreferences.codex.hiddenModels
 public .providerModelPreferences.codex.modelOrder
 public .providerModelPreferences.claudeAgent.hiddenModels
@@ -23,9 +28,10 @@ public .reviewGuidesEnabled
 public .reviewGuideModelSelection.instanceId
 public .reviewGuideModelSelection.model
 public .reviewGuideModelSelection.options
-public .promptSuggestionsEnabled
+public .promptSuggestionsEnabled = true
 public .providerInstances.codex.driver
-public .providerInstances.codex.config.launchArgs
+# One host's launch string can omit the shared proxy override.
+managed .providerInstances.codex.config.launchArgs
 public .providerInstances.codex.config.customModels
 public .providerInstances.claudeAgent.driver
 public .providerInstances.claudeAgent.config.customModels
@@ -44,12 +50,26 @@ private .providerInstances.codex.config.binaryPath
 private .providerInstances.codex.config.homePath
 private .providerInstances.codex.config.shadowHomePath
 
+# Labs. T3 omits defaults, so save them explicitly to reset other hosts.
+# The desktop controls live in client/sync-keys.
+public .threadGroupsEnabled = false
+public .workflowsEnabled = false
+public .workflowSkippedRunsKept = 500
+public .guestSharingEnabled = false
+public .backgroundCompactionEnabled = false
+public .mcpGatewayEnabled = false
+public .simlockDeviceHostsEnabled = false
+public .fastWorktreeCheckout = false
+public .agentFeedback.mode = "off"
+
 # Threads, worktrees, and Git
 public .defaultThreadEnvMode
 public .defaultAutoPull
-public .fastWorktreeCheckout
 public .automaticGitFetchInterval
 public .pullRequestMergeMethod
+public .removeAgentCreditsOnMerge = false
+public-home .worktreesDirectory = ""
+private .previousWorktreesDirectories
 public .sourceControlWritingStyle.mode
 public .storageCleanup.worktreeAfterDays
 public .storageCleanup.worktreeSettledAfterDays
@@ -78,8 +98,8 @@ private .usageLimitSources
 private .projectScriptOverrides
 private .projectSettingsOverrides
 # Private: who can reach this server.
-private .guestSharingEnabled
 private .linkedEnvironmentsEnabled
+private .mcpServers
 # Private: settings for the devices and the system of each machine.
 private .enableAgentDeviceAccess
 private .enableDeviceSupport

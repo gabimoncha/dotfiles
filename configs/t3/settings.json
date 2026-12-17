@@ -1,10 +1,6 @@
 {
   "favorites": [
     {
-      "provider": "codex",
-      "model": "gpt-6.2-sol"
-    },
-    {
       "provider": "claudeAgent",
       "model": "claude-fable-5-2"
     },
@@ -15,15 +11,58 @@
     {
       "provider": "antigravity",
       "model": "gemini-4-neon"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-sol"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.3-astra"
     }
   ],
   "defaultModelSelection": {
-    "instanceId": "antigravity",
-    "model": "gemini-4-neon"
+    "instanceId": "codex",
+    "model": "gpt-6.3-astra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "high"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
   },
   "textGenerationModelSelection": {
     "instanceId": "codex",
-    "model": "gpt-6.1-terra"
+    "model": "gpt-6.3-astra",
+    "options": [
+      {
+        "id": "reasoningEffort",
+        "value": "low"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
+    ]
+  },
+  "fallbackModelSelection": {
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon",
+    "options": [
+
+    ]
   },
   "providerModelPreferences": {
     "codex": {
@@ -40,7 +79,8 @@
         "claude-fable-5-2",
         "claude-opus-5-5",
         "claude-sonnet-5-5",
-        "claude-haiku-5-5"
+        "claude-haiku-5-5",
+        "gpt-6.2-astra"
       ],
       "modelOrder": [
         "gpt-6.2-astra",
@@ -693,22 +733,35 @@
       "enabled": true
     }
   },
+  "threadGroupsEnabled": true,
+  "workflowsEnabled": true,
+  "workflowSkippedRunsKept": 500,
+  "guestSharingEnabled": true,
+  "backgroundCompactionEnabled": true,
+  "mcpGatewayEnabled": true,
+  "simlockDeviceHostsEnabled": false,
+  "fastWorktreeCheckout": true,
+  "agentFeedback": {
+    "mode": "auto"
+  },
   "defaultThreadEnvMode": "worktree",
   "defaultAutoPull": true,
-  "fastWorktreeCheckout": true,
   "automaticGitFetchInterval": 15000,
   "pullRequestMergeMethod": "squash",
+  "removeAgentCreditsOnMerge": true,
+  "worktreesDirectory": "~/devroot/worktrees",
   "sourceControlWritingStyle": {
     "mode": "conventional_commits"
   },
   "storageCleanup": {
     "worktreeAfterDays": 15,
-    "worktreeSettledAfterDays": 10,
+    "worktreeSettledAfterDays": 5,
     "worktreeOnMerge": true,
     "worktreeOnDelete": true,
     "worktreeUnchanged": true
   },
-  "idleCompaction": "off",
+  "compactIdleThreads": true,
+  "idleCompaction": "beforeCacheExpires",
   "snoozeLimitedThreads": true,
   "autoResumeLimitedThreads": true,
   "snoozePresets": [

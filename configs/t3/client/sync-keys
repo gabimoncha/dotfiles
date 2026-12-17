@@ -1,0 +1,6 @@
+# Desktop Labs preferences. Each server has its own separate settings file.
+public .labsWarningAccepted = false
+public .boringSidebarEnabled = false
+public .boringSidebarMultilineRows = false
+public .sidebarThreadGroupTint = false
+public .threadPopoutWindowsEnabled = false
