@@ -51,8 +51,9 @@
 # broken skill links, the CLI's (../../.agents/skills/<name>) and mise's, and
 # links ~/.gemini/config/hooks.json and skills.json into T3 Code's isolated
 # Antigravity provider config folders. It updates a link that resolves to our
-# file, or a broken one that pointed at a managed copy, such as an old
-# checkout. It leaves a working custom link or a real file alone. It runs after each
+# file, or a broken one that pointed at a managed copy that is gone, such as an
+# old checkout. It leaves a working custom link, a link it cannot check, or a
+# real file alone. It runs after each
 # `mise dot apply` and must not fail: a failure makes bin/link-dotfiles undo
 # the apply.
 [bootstrap.hooks.post-dotfiles]
@@ -81,7 +82,19 @@ for agy_file in hooks.json skills.json; do
         ours=yes
       elif [ ! -e "$target" ]; then
         case "$current" in
-          */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file") ours=yes ;;
+          */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file")
+            # -e is also false when a folder denies access. Count the target
+            # as gone only when its nearest existing folder is searchable.
+            case "$current" in
+              /*) up="$(dirname "$current")" ;;
+              *) up="$(dirname "$agy_cfg/$current")" ;;
+            esac
+            while [ ! -e "$up" ] && [ "$up" != / ] && [ "$up" != . ]; do
+              up="$(dirname "$up")"
+            done
+            if [ -d "$up" ] && [ -x "$up" ]; then
+              ours=yes
+            fi ;;
         esac
       fi
       if [ "$ours" = yes ]; then
