@@ -2,7 +2,7 @@
 # The TypeScript Native Preview extension in Cursor and VS Code runs only an
 # executable named tsc or tsgo from the folder that js/ts.tsdk.path names. So
 # this file is named tsgo, and the user settings set that path to the absolute
-# path of ~/.config/tsrs. Neovim runs it too (configs/nvim/lua/plugins/tsrs.lua).
+# path of ~/.config/tsrs.
 #
 # The tsrs command from npm, and the tsdk/tsgo file in the tsrs package, are
 # Node.js launchers that add about 100 ms to each start. This file runs the
