@@ -574,9 +574,16 @@ instead of playing the video.
 ## Neovim config
 
 The Neovim config is in `configs/nvim/`, and `~/.config/nvim` links to that
-folder. Its plugins install at editor startup. The config was a Git submodule
-from `gabimoncha/nvim` until the nvim commit `c68cade`. The submodule caused
-these problems:
+folder. The `nvim_plugins` setup step runs `mise run dot:nvim-plugins` after
+the tool inventory. The task runs Neovim headlessly because mise's
+[`bootstrap.repos`](https://github.com/jdx/mise/blob/v2026.12.6/docs/bootstrap/repos.md)
+can clone repositories but cannot resolve LazyVim's plugin specs, run their
+builds or install parsers. Lazy uses a temporary copy of the pins during
+setup, so a failed clone cannot drop pins from the shared lockfile. Normal
+editor startup can still install missing plugins if setup was skipped.
+
+The config was a Git submodule from `gabimoncha/nvim` until the nvim commit
+`c68cade`. The submodule caused these problems:
 
 - Each plugin change needed two commits: one in nvim, and a commit in dotfiles
   that moved the submodule pointer.

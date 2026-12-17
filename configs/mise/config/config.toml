@@ -245,6 +245,13 @@ done
 exit "$status"
 '''
 
+[tasks."dot:nvim-plugins"]
+description = "Install missing Neovim plugins and Tree-sitter parsers"
+run = '''
+cd "{{vars.dotfiles_root}}/configs/nvim" || exit 1
+GIT_TERMINAL_PROMPT=0 nvim --headless -i NONE -n -l install.lua
+'''
+
 [tasks."dot:backup"]
 description = "Back up portable app state"
 run = '"{{vars.dotfiles_root}}/bin/file-backup"'
