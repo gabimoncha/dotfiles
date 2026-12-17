@@ -175,7 +175,7 @@ url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/720590797"
 [[tools.gh]]
 version = "2.108.0"
 backend = "aqua:cli/cli"
-specifiers = ["2.108.0"]
+specifiers = ["latest"]
 
 [tools.gh."platforms.linux-x64"]
 checksum = "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e"
