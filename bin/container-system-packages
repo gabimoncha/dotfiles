@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Restores the system packages and the login shell in a new NAS container.
-# The container entrypoint starts this as box. A rebuild or a new image makes a
+# Restores the system packages and the login shell in a new Linux container.
+# The container entrypoint starts this as the development user. A rebuild or a new image makes a
 # new container, which loses what apt installed: the setup prerequisites, the
 # packages in [bootstrap.packages], the zsh login shell, and the standalone
 # tools that install outside HOME, such as Rex. The home volume keeps the mise

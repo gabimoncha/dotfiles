@@ -63,41 +63,31 @@ machine-specific host details outside this repository. To undo the config edit,
 restore the indicated backup (or remove only the added block if no config existed);
 review subsequent edits first. Remove the copied key only if nothing else uses it.
 
-## NAS T3 container
+## Linux container
 
-The private fleet repo holds the Compose template of the `nasbox` project and
-its deploy steps (`compose/`). The compose file does not install T3 or
-the agent CLIs; `./bin/setup` installs them in the persistent home (see
-"Dotfiles on the box").
+A Linux container with no systemd uses the `container` layer
+(`mise.container.toml`) on top of the devstation role. Setup selects it when
+`/.dockerenv` or `/run/.containerenv` exists and neither
+`.miserc.local.toml` nor `DOTFILES_PROFILE` names a role. CI runs the
+repository checks with this role. The container's own definition, its
+accounts, and its host rules belong in fleet, not here.
 
 ### Daemons
 
 The container has no systemd. Two mise daemons in `mise.container.toml` run
-T3 and the tokenburnmarket sync daemon as `box`, under the pitchfork
-supervisor. The compose command starts them when the container starts. It
-tries again each minute until a first start succeeds, for example while setup
-still installs mise. Later, within a minute after pitchfork dies or another
-pitchfork replaces it, it starts every daemon again. When the container stops, it runs `pitchfork supervisor stop` before it
-stops sshd. The supervisor refuses new starts, waits for a start in progress,
-and stops every daemon with its own stop timeout, so T3 can stop its server.
-Then `bin/t3-dev-supervise --stop-orphans` stops a T3 launcher whose script
-died, which pitchfork cannot reach. `stop_grace_period: 130s` covers the t3
-daemon's 95 seconds.
-
-To move the NAS to these daemons, first update the checkout in the box:
-`git -C ~/code/personal/dotfiles pull`, then check that
-`~/code/personal/dotfiles/bin/container-daemons` exists. The new command
-starts nothing without it. Then, on a main Mac, run `mise run fleet:compose`
-in fleet. Paste the rendered `compose/nasbox/compose.yaml` into the project in
-DSM, and build it again. Keep the volumes. Do not paste the template
-`compose.yaml.tera`: it still has template syntax.
+T3 and the tokenburnmarket sync daemon under the pitchfork supervisor. The
+container's start command must start them with
+`./bin/container-daemons start --all`, and start pitchfork again when it dies.
+Its stop command should run `pitchfork supervisor stop` and then
+`bin/t3-dev-supervise --stop-orphans`, which stops a T3 launcher whose script
+died. Give the stop at least the t3 daemon's 95 seconds.
 
 Run every daemons command through `./bin/container-daemons`, not
 `./bin/repo-mise daemons`. The supervisor keeps the environment of the command
 that starts it, and `repo-mise` hides the global tools. Run it in the main
-checkout. The daemons use the fixed namespace `nasbox`, so a start from a
+checkout. The daemons use the fixed namespace `container`, so a start from a
 second checkout or a worktree stops with "external configuration conflicts
-with namespace 'nasbox'".
+with namespace 'container'".
 
 ```bash
 ./bin/container-daemons status
@@ -123,15 +113,15 @@ tokenburnmarket updates, so the script sets `TBM_NO_UPDATE_CHECK=1`. The CLI
 cannot update a mise install itself, and its update notice names an npm
 install that mise does not track.
 
-A restart keeps the container and its system packages. A build makes a new
-container from the image, which removes what apt installed. At each start, the
-entrypoint runs `bin/container-system-packages` in the background. In a new
-container, it installs the setup prerequisites and the packages in
+A new container from an image loses what apt installed. Its entrypoint can run
+`bin/container-system-packages` in the background as the development user. In
+a new container, it installs the setup prerequisites and the packages in
 `[bootstrap.packages]`, sets the zsh login shell, and installs the missing
-standalone tools, such as Rex, which apt puts outside the home volume. A marker in
-`/var/lib/dotfiles/` makes a restart skip it, and a failed run tries again at
-the next start. It logs to `~/.local/state/dotfiles/container-system-packages.log`.
-Add a system package to `mise.container.toml`, not with a manual `apt-get`.
+standalone tools, such as Rex, which apt puts outside the home volume. A marker
+in `/var/lib/dotfiles/` makes a restart skip it, and a failed run tries again
+at the next start. It logs to
+`~/.local/state/dotfiles/container-system-packages.log`. Add a system package
+to `mise.container.toml`, not with a manual `apt-get`.
 
 ### T3 install and updates
 
@@ -152,7 +142,7 @@ also deletes `~/.local/bin/t3`. Rerun the install script if that happens.
 The container has no systemd, so `t3 service install` cannot run. The
 supervisor does what its unit does: it runs `t3 __service-launcher`, and the
 launcher starts `t3 serve`. The server then tells the T3 app that it can
-update itself, so update the box from the app. The launcher backs up the
+update itself, so update the container from the app. The launcher backs up the
 database first and returns to the old version when the new one fails to start.
 The launcher runs the version in `~/.t3/runtime/service-state.json`. That
 server must speak the protocol of the launcher. Otherwise the server stops at
@@ -169,48 +159,22 @@ When the app reports that the launcher speaks an older protocol, install the
 CLI version from the error message with the install script. Then stop the
 launcher with `pkill -TERM -f "t3 __service-launcher"`, and the supervisor
 starts the new one. If the error names a protocol higher than
-`launcher_protocol` in `bin/t3-dev-supervise`, change that number first. When
-SSH and the T3 terminal do not work, run the commands as root from a DSM Task
-Scheduler script with `docker exec -u box nasbox`.
+`launcher_protocol` in `bin/t3-dev-supervise`, change that number first.
 
 After a change to `bin/t3-dev-supervise` or to the daemons in
 `mise.container.toml`, pull the checkout and run
 `./bin/container-daemons restart t3`.
 
-The ports, the SSH alias of a main Mac, and the key setup are in fleet.
-`bin/configure-ssh-host` refuses a config with `Match` blocks, such as the
-fleet alias for `nasbox`, so run it before you add that block, or remove the
-block first. Mackup backs up `~/.ssh/config` on a main Mac (see
-[MACKUP.md](../MACKUP.md)). Memory and total RAM+swap
-are both capped at 6 GiB. This is a ceiling, not reserved RAM; on an 8 GiB NAS,
-full container usage leaves roughly 2 GiB for DSM and all other workloads.
-The container has no Docker socket or personal shares.
+Pairing links are credentials: do not store them in Git, logs, screenshots,
+or chat. Use `t3 pair --help` on the server to create a fresh one-time link.
 
-For memory changes, update both Compose limits and rebuild the existing project
-without deleting volumes. Docker also supports live limit updates, but these do
-not update the Compose source. Recreation interrupts processes and connections;
-Claude and Codex credentials in the persistent home volume survive it.
+`harness update` skips T3, so a `mise install` never restarts the server. An
+update from the app restarts it, and running agent tasks stop.
 
-T3 Connect is the main route. The server starts a `cloudflared` tunnel to
-T3's managed relay, and the log reports "T3 Connect is reachable from other
-devices". The direct routes are fallbacks: `http://TAILSCALE_IP:3773` on the
-tailnet and `http://LAN_IP:3773` on the LAN. Keep both in the T3 desktop
-environment. If pairing is requested, use `t3 pair --help` on the server to
-create a fresh one-time link. Pairing links are credentials: do not store them
-in Git, logs, screenshots, or chat. Plain HTTP relies on Tailscale encryption
-for remote transport and is not encrypted on a LAN-only route.
+### Dotfiles in a container
 
-After deployment, verify LAN SSH, the 6 GiB cgroup limits, the T3 Connect log
-line, direct T3 discovery, and remote access from a device on the same tailnet. Successful LAN discovery
-alone does not prove Tailscale routing, authentication, or a working agent task.
-
-The account `box`, its volumes, and its passwordless `sudo` come from the
-Compose file. fleet's `compose/README.md` covers them.
-
-### Dotfiles on the box
-
-The checkout is `~/code/personal/dotfiles`, also a T3 project on the box. Run the
-normal setup there; it detects Linux and runs every step in one run:
+Run the normal setup from the checkout; it detects Linux and runs every step
+in one run:
 
 ```bash
 cd ~/code/personal/dotfiles
@@ -221,27 +185,13 @@ DOTFILES_SKIP_GITHUB_AUTH=1 ./bin/setup   # until you log in to GitHub
 Setup installs Ruby, Git, and curl (`bin/linux-prerequisites`), zsh,
 build-essential, and unzip (`mise.linux.toml`), makes zsh the login shell,
 installs the shared mise tools, and installs the tools in
-`apps/standalone.tsv`: mise, Codex, Claude Code, Cursor Agent, OpenCode,
-Antigravity CLI, Pi, and T3. It links the shared dotfiles and skips the Mac-only ones. The agent
-rules of the box come from its fleet host folder.
+`apps/standalone.tsv`. It links the shared dotfiles and skips the Mac-only
+ones. The agent rules come from the container's fleet host folder.
 
-The apt packages and the login shell live in the container layer. After a
-project rebuild or a container recreate, SSH works with bash again. Rerun
-`./bin/setup` from the checkout; it reinstalls the packages and skips the
-rest. The home volume keeps mise, the tools, the agent CLIs, and their logins.
-
-Log in to GitHub on the box with `./bin/auth-setup`. It runs the GitHub CLI
-login, and Git then uses that token over HTTPS through the credential helper in
-`configs/git/gitconfig`. The box needs no SSH key. Until the login, mise downloads
-tools without a GitHub token.
-
-The Codex CLI sandbox cannot run here: the kernel has no user namespaces and
-the container has no capabilities, so even a setuid `bwrap` fails. The
-container is the boundary, so the `nasbox` folder in fleet sets
-`sandbox_mode = "danger-full-access"` in `~/.codex/config.toml`.
-
-`harness update` skips T3, so a `mise install` never restarts the server. An
-update from the app restarts it, and running agent tasks stop.
+Log in to GitHub with `./bin/auth-setup`. It runs the GitHub CLI login, and
+Git then uses that token over HTTPS through the credential helper in
+`configs/git/gitconfig`. The container needs no SSH key. Until the login, mise
+downloads tools without a GitHub token.
 
 ## NAS agent proxy
 
@@ -250,10 +200,8 @@ Compose file, Tailscale Serve, and account sign-in steps are in fleet
 (`compose/README.md`). Unprefixed requests can use any eligible
 account; priority alone does not prevent fallback.
 
-Configure only Codex and Claude Code after the proxy is reachable:
-
-On Macs, use the private Tailscale HTTPS URL. In `nasbox`, use
-`http://cliproxyapi:8317` through the shared Docker network.
+Configure only Codex and Claude Code after the proxy is reachable. Use the
+private Tailscale HTTPS URL on every client.
 
 | Client      | Private settings on each machine                                                                                                                                                                                                                                 |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -332,7 +280,7 @@ untested on a real Mac mini.
 
 ### T3 server
 
-Setup installs `t3` with the vendor script, as on the NAS container, and
+Setup installs `t3` with the vendor script, as on Linux, and
 `bin/setup-t3-service` runs `t3 service install`. Then run `t3 up` and choose
 how your other devices reach the server. The T3 app on another machine updates
 the server.

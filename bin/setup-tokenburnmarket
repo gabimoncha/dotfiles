@@ -4,7 +4,7 @@
 # install` writes. A connected machine whose service file matches what `daemon
 # install` would write now is left alone. A changed service file, for example
 # after `mise up` moved node or the CLI, is written again without a new sign-in.
-# A Linux host without systemd, such as the NAS container, runs the daemon as
+# A Linux host without systemd, such as a container, runs the daemon as
 # the tokenburnmarket daemon in mise.container.toml instead. Exit 20 means
 # deferred: the step needs a terminal or a user session.
 set -euo pipefail
@@ -120,10 +120,8 @@ if [[ "$mode" == mise-daemon ]]; then
   # The entrypoint of the container starts the daemons after a restart.
   boot_note() {
     tr '\0' ' ' </proc/1/cmdline 2>/dev/null | grep -q 'daemons start' && return 0
-    echo 'The container does not start the mise daemons after a restart. On a main Mac,'
-    echo 'run `mise run fleet:compose` in fleet, paste compose/nasbox/compose.yaml into'
-    echo 'the nasbox project in DSM, then build it again, and keep the volumes. A'
-    echo 'restart keeps the old command.'
+    echo 'The container does not start the mise daemons after a restart. Make its'
+    echo 'start command run ./bin/container-daemons start --all from this checkout.'
   }
   # The CLI reads its sign-in from XDG_CONFIG_HOME when that is an absolute
   # path, and from ~/.config otherwise. pitchfork keeps the environment of the

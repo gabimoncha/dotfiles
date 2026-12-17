@@ -1,7 +1,5 @@
-# Layer: container, a Linux development container with no systemd. nasbox
-# loads it after the devstation role. What nasbox needs alone, such as its
-# agent rules and the Codex sandbox setting for its kernel, is in its fleet
-# host folder.
+# A Linux development container without systemd loads this layer after
+# the devstation role. Host-specific settings belong in fleet.
 
 [bootstrap.packages]
 # bin/dotfiles-update upgrades these container packages.
@@ -19,8 +17,8 @@ dotfiles_bin = "{{ config_root }}/bin"
 experimental = true
 
 # The container has no systemd, so pitchfork, through mise, runs T3 and the
-# tokenburnmarket sync daemon. The compose file starts them when the container
-# starts, and stops them when it stops. Run every daemons command through
+# tokenburnmarket sync daemon. The container's start command starts them, and
+# its stop command stops them. Run every daemons command through
 # ./bin/container-daemons, for example `status` or `logs t3`. It explains why
 # ./bin/repo-mise does not work here.
 #
@@ -38,7 +36,7 @@ experimental = true
 # One set of daemon IDs for the host. A second checkout or a worktree then
 # reaches the same two daemons instead of starting a second copy of each.
 [daemons_settings]
-namespace = "nasbox"
+namespace = "container"
 namespace_per_worktree = false
 
 [daemons.t3]
