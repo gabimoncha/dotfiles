@@ -50,8 +50,9 @@
 # mise keeps a glob link after its source goes away. This hook removes the
 # broken skill links, the CLI's (../../.agents/skills/<name>) and mise's, and
 # links ~/.gemini/config/hooks.json and skills.json into T3 Code's isolated
-# Antigravity provider config folders. It updates a link that points at either
-# file, and leaves a custom link or a real file alone. It runs after each
+# Antigravity provider config folders. It updates a link that resolves to our
+# file, or a broken one that pointed at a managed copy, such as an old
+# checkout. It leaves a working custom link or a real file alone. It runs after each
 # `mise dot apply` and must not fail: a failure makes bin/link-dotfiles undo
 # the apply.
 [bootstrap.hooks.post-dotfiles]
@@ -75,12 +76,19 @@ for agy_file in hooks.json skills.json; do
       if [ "$current" = "$agy_src" ]; then
         continue
       fi
-      case "$current" in
-        */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file")
-          ln -sfn "$agy_src" "$target" && echo "Updated $target" || true ;;
-        *)
-          echo "Left custom link $target -> $current intact" || true ;;
-      esac
+      ours=no
+      if [ "$target" -ef "$agy_src" ]; then
+        ours=yes
+      elif [ ! -e "$target" ]; then
+        case "$current" in
+          */.gemini/config/"$agy_file" | */configs/antigravity/"$agy_file") ours=yes ;;
+        esac
+      fi
+      if [ "$ours" = yes ]; then
+        ln -sfn "$agy_src" "$target" && echo "Updated $target" || true
+      else
+        echo "Left custom link $target -> $current intact" || true
+      fi
     elif [ ! -e "$target" ]; then
       ln -s "$agy_src" "$target" && echo "Linked $target" || true
     fi

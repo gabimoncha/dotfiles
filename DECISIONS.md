@@ -728,8 +728,11 @@ the whole `skills/` folder would also work, but it would need each host's
 existing folder moved aside first, and whatever Antigravity or the CLI later
 writes into it would land in this public repository. With `skills.json`, a
 skill in `~/.gemini/config/skills/` stays local and wins over a declared one
-of the same name. T3 Code runs Antigravity with its own config folder, so the
-post-dotfiles hook links `skills.json` there too, as it does `hooks.json`.
+of the same name. T3 Code runs Antigravity with its own config folder for each
+provider instance, named by a hash, so a `[dotfiles]` entry cannot name it.
+The post-dotfiles hook links `skills.json` into each folder that exists, as it
+does `hooks.json`. A provider folder made later gets the links at the next
+apply.
 
 The links put the real path of each skill file in this repository. The Skill
 tool loads `SKILL.md` without a prompt, but Claude Code asks before the Read
