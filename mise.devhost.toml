@@ -86,8 +86,9 @@ for agy_file in hooks.json skills.json; do
             # -e is also false when a folder on the way denies access. The
             # system reports "No such file or directory" only when a part of
             # the path, through every link, is gone and each folder before it
-            # was searchable. Any other error keeps the link.
-            open_err="$(LC_ALL=C cat "$target" 2>&1 >/dev/null || true)"
+            # was searchable. Any other error keeps the link. cat runs in the
+            # provider folder, so its message names only ./<file>.
+            open_err="$( (cd "$agy_cfg" && LC_ALL=C cat "./$agy_file") 2>&1 >/dev/null || true)"
             case "$open_err" in
               *"No such file or directory"*) ours=yes ;;
             esac ;;
