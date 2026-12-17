@@ -28,13 +28,13 @@ neovim = "latest"
 # Its install script downloads the binary. pnpm, on the MacBook Air, runs the
 # script only with allow_builds.
 "npm:tree-sitter-cli" = { version = "latest", allow_builds = ["tree-sitter-cli"] }
-# TypeScript checks, the language server for Neovim and Cursor
+# TypeScript checks, the language server for Cursor
 # (~/.config/tsrs/tsgo), and the type-aware rules of oxlint 1.93 and later:
 # oxlint --type-aware runs tsrs-lint from node_modules/.bin, else from PATH.
 # The npm latest tag still names 0.25.0-ts7.1.0-beta, so pin the newest
 # release. Return to "latest" when the tag moves to 7.1.0-beta.tsrs2 or later.
 "npm:tsrs" = "7.1.0-beta.tsrs2"
-# Lint and format JavaScript, TypeScript, and Markdown in Neovim, Cursor, and
+# Lint and format JavaScript, TypeScript, and Markdown in Cursor and
 # the repos whose hk.pkl runs them, including this one.
 "npm:oxlint" = "latest"
 "npm:oxfmt" = "latest"
