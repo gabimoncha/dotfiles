@@ -22,21 +22,10 @@
     }
   ],
   "defaultModelSelection": {
-    "instanceId": "codex",
-    "model": "gpt-6.3-astra",
+    "instanceId": "antigravity",
+    "model": "gemini-4-neon",
     "options": [
-      {
-        "id": "reasoningEffort",
-        "value": "high"
-      },
-      {
-        "id": "serviceTier",
-        "value": "default"
-      },
-      {
-        "id": "cyberAccessProgram",
-        "value": "standard"
-      }
+
     ]
   },
   "textGenerationModelSelection": {
@@ -58,10 +47,21 @@
     ]
   },
   "fallbackModelSelection": {
-    "instanceId": "antigravity",
-    "model": "gemini-4-neon",
+    "instanceId": "codex",
+    "model": "gpt-6.3-astra",
     "options": [
-
+      {
+        "id": "reasoningEffort",
+        "value": "medium"
+      },
+      {
+        "id": "serviceTier",
+        "value": "default"
+      },
+      {
+        "id": "cyberAccessProgram",
+        "value": "standard"
+      }
     ]
   },
   "providerModelPreferences": {
@@ -187,7 +187,8 @@
         "gpt-6-sol",
         "gpt-6.1-sol",
         "gpt-6.2-sol",
-        "gemini-4-neon"
+        "gemini-4-neon",
+        "gpt-6.3-astra"
       ],
       "modelOrder": [
 
@@ -651,7 +652,9 @@
         "opencode/seaglass-alpha-free",
         "opencode/subq-savant-1.4-free",
         "opencode/tidepool-alpha-free",
-        "opencode/tinsel-alpha-free"
+        "opencode/tinsel-alpha-free",
+        "opencode/flint-v1.1-free",
+        "opencode/muse-ember-1.1-free"
       ],
       "modelOrder": [
         "opencode/deepseek-v4.1-flash-free",
@@ -744,6 +747,8 @@
   "agentFeedback": {
     "mode": "auto"
   },
+  "enableDeviceSupport": true,
+  "enableAgentDeviceAccess": true,
   "defaultThreadEnvMode": "worktree",
   "defaultAutoPull": true,
   "automaticGitFetchInterval": 15000,

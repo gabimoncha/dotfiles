@@ -199,9 +199,11 @@ When T3 adds a control, list it in the matching file. A rule such as
 `public .workflowsEnabled = false` supplies the value T3 omits on reset
 so the next merge resets it elsewhere too. The worktree folder uses
 `~/devroot/worktrees`, which resolves under each user's home.
-The Guest links and MCP gateway switches travel with Labs. Each machine keeps
-its own connections, server definitions, proxy credentials, project overrides,
-linked environments, device and Keychain settings.
+The Guest links and MCP gateway switches travel with Labs. The Devices and
+Agents can use devices switches also sync. When both are on, new agent sessions
+can control available devices. Each machine keeps its own device hosts,
+onboarding state, connections, server definitions, proxy credentials,
+project overrides, linked environments and Keychain settings.
 
 On the MacBook, a login job from its fleet host folder saves T3's public
 settings for you. Each minute it checks `settings.json` and
