@@ -38,6 +38,8 @@ yamlfmt = "latest"
 "conda:tig" = "latest"
 "conda:tree" = "latest"
 "npm:cf" = "latest"
+# Background profile jobs need the CLI outside any project checkout.
+infisical = "0.45.8"
 # Needs node 22.15 or later. bin/setup-tokenburnmarket signs in and installs
 # the sync daemon, and refreshes it after `mise up` moves node or this tool.
 "npm:tokenburnmarket" = "latest"
@@ -70,7 +72,6 @@ act = { version = "0.2.99", os = "macos" }
 pandoc = { version = "latest", os = "macos" }
 typst = { version = "latest", os = "macos" }
 imagemagick = { version = "latest", os = "macos" }
-infisical = { version = "0.45.8", os = "macos" }
 portless = { version = "latest", os = "macos" }
 vercel = { version = "latest", os = "macos" }
 "npm:agent-desktop" = { version = "latest", os = "macos" }
