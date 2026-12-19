@@ -251,9 +251,9 @@ into `~/.claude/skills/`, because Claude Code does not read `~/.agents/skills`.
 Codex reads `~/.agents/skills`.
 
 For personal skills, clone [gabimoncha/skills](https://github.com/gabimoncha/skills)
-into `~/devroot/skills` and run `mise run link` there once after applying
-dotfiles. Each link points at the checkout, so edits and pulls need no
-reinstall. Git ignores links
+into `~/devroot/skills` and link the selected skills into `~/.agents/skills/`
+and `~/.claude/skills/` (managed by mise in the private fleet repo). Each link
+points at the checkout, so edits and pulls need no reinstall. Git ignores links
 at the top level of the skills folder and still tracks installed directories.
 
 The `skills` CLI from the mise tools writes through these links into the
