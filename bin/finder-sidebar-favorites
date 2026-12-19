@@ -144,8 +144,8 @@ if ! compile_helper; then
   exit 0
 fi
 
-# The checkout folder and its projects. An older ~/code favorite stays until
-# it is removed by hand.
+# The checkout folder and its projects. Older ~/code favorites stay until
+# they are removed by hand.
 add_favorite "devroot" "${HOME}/devroot" || warn "Could not add ~/devroot to Finder favorites"
 add_favorite "projects" "${HOME}/devroot/projects" || warn "Could not add ~/devroot/projects to Finder favorites"
 add_favorite "screenshots" "${HOME}/Screenshots" || warn "Could not add ~/Screenshots to Finder favorites"
