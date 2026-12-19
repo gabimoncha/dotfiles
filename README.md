@@ -101,11 +101,12 @@ Checkouts live in `~/devroot`:
   worktrees/  T3 worktrees
 ```
 
-Setup makes none of these folders. A separate private workspace repository,
-checked out at `~/devroot` itself, sets up that layout. On a main Mac setup
-clones fleet, and the Finder step adds `~/devroot` and `~/devroot/projects` to
-the sidebar. mise trusts the owner's folders in `~/devroot`
-(`trusted_config_paths`), and no folder in the old `~/code` layout.
+A separate private workspace repository, checked out at `~/devroot` itself,
+sets up this layout, and setup has no step of its own for these folders. On a
+main Mac setup clones `~/devroot/fleet`. On a main Mac and a devstation Mac,
+the Finder step makes `~/devroot` and `~/devroot/projects` when they are
+missing and adds them to the sidebar. mise trusts the owner's folders in
+`~/devroot` (`trusted_config_paths`), and no folder in the old `~/code` layout.
 
 This repository goes in `~/devroot/dotfiles`. `~/.config/mise` links
 into the checkout, and the shell and the mise tasks read the checkout's path
