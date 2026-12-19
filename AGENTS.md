@@ -3,7 +3,7 @@
 This repository owns setup, tool inventories, and selected app settings for
 the owner's Macs and for Linux hosts in Docker containers, by role. This repo
 is public. What makes one machine different, and all agent rules, are in the
-private fleet repo (`~/code/personal/fleet` on a main Mac). Read
+private fleet repo (`~/devroot/fleet` on a main Mac). Read
 [README.md](README.md) for the workflow and [DECISIONS.md](DECISIONS.md)
 before changing ownership, bootstrap boundaries, or other design decisions.
 For mise behavior, the source of truth is the mise documentation at

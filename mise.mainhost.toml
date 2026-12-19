@@ -8,7 +8,7 @@
 # fleet is private, so the clone uses SSH. Setup clones it after it uploads
 # this Mac's SSH key to GitHub. Then run `mise run fleet:apply <host>` in it.
 [bootstrap.repos]
-"~/code/personal/fleet" = { url = "git@github.com:gabimoncha/fleet.git" }
+"~/devroot/fleet" = { url = "git@github.com:gabimoncha/fleet.git" }
 
 [dotfiles]
 # Dictation and the Mackup backup, which stores its files in Synology Drive.

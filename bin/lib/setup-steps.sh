@@ -498,7 +498,7 @@ install_shell_framework() {
       when "current" then nil
       else
         warn "!! Leaving #{repo["path"]} as it is: #{repo["state"]} #{repo["reason"]}".strip
-        failed = true if repo["path"].end_with?("/code/personal/fleet")
+        failed = true if repo["path"].end_with?("/devroot/fleet")
       end
     end
     exit 1 if failed
@@ -654,13 +654,6 @@ setup_standalone_agents() {
   fi
 }
 setup_telemetry() { "${repo_root}/bin/configure-telemetry"; }
-# The checkout folders: work projects, personal projects, forks and friends'
-# repositories, and read-only third-party clones. Only a main Mac has client
-# projects.
-setup_code_folders() {
-  mkdir -p "$HOME/code/work" "$HOME/code/personal" "$HOME/code/contrib" "$HOME/code/ref" || return
-  [[ "$DOTFILES_PROFILE" != mainhost ]] || mkdir -p "$HOME/code/client"
-}
 setup_t3_service() { "${repo_root}/bin/setup-t3-service"; }
 setup_remote_access() { "${repo_root}/bin/configure-remote-access"; }
 setup_tokenburnmarket() { "${repo_root}/bin/setup-tokenburnmarket"; }

@@ -153,13 +153,15 @@ restores, so the env line stays the one source.
 
 Two settings keep tools working inside the repository. mise refuses an
 untrusted file with `[dotfiles]` entries, and then every shim in this folder
-fails. The runtime list therefore trusts `~/code/personal`, `~/code/work`,
-and `~/code/client`, which hold the owner's projects, and `~/.t3/worktrees`,
-which holds their T3 worktrees (`trusted_config_paths`). `bin/link-dotfiles`
-trusts the root files for a checkout in another path. The list leaves out
-`~/code/contrib` and `~/code/ref`: a mise config can run commands, and those
-folders hold other people's repositories. A T3 worktree of such a repository
-is still trusted. The root `min_version` is soft for the same reason:
+fails. The runtime list therefore trusts the `fleet`, `dotfiles`, `skills`,
+and `projects` folders of `~/devroot`, which hold the owner's checkouts, and
+`~/devroot/worktrees` and `~/.t3/worktrees`, which hold their T3 worktrees
+(`trusted_config_paths`). `bin/link-dotfiles` trusts the root files for a
+checkout in another path. The list leaves out `~/devroot/contrib` and
+`~/devroot/scratch`: a mise config can run commands, and those folders hold
+other people's repositories. A T3 worktree of such a repository is still
+trusted. The list names no folder in `~/code`, the old checkout folder, so a
+stale config there is not trusted. The root `min_version` is soft for the same reason:
 a hard minimum stops every shim in this folder while an older mise is
 installed. `bin/repo-mise` still requires the pinned release.
 

@@ -73,7 +73,7 @@ server, proxy key, and remote access.
 
 fleet holds what makes one machine different: the agent rules, the AeroSpace
 file, fan curves, and login jobs that only one machine runs.
-On a main Mac, setup clones it into `~/code/personal/fleet`. Its README covers
+On a main Mac, setup clones it into `~/devroot/fleet`. Its README covers
 `mise run fleet:apply`.
 
 The MacBook Air (`lightshell`) is not a development machine, so it does not
@@ -84,25 +84,30 @@ package manager (`configs/mise/config/config.lightshell.toml`), and the
 and Claude Code with their shared settings, but no agent rules or skills. Setup skips the restores,
 tokenburnmarket, and the mobile step on the Air. The Air also keeps its own
 text, mouse, trackpad, and Dock settings, its screenshot folder, its Finder
-sidebar, and its display sleep, and setup makes no `~/code` folders on it.
+sidebar, and its display sleep.
 
 ## Checkout folders
 
-Checkouts live in `~/code`:
+Checkouts live in `~/devroot`:
 
 ```text
-~/code/
-  work/       work projects
-  client/     client and side projects
-  personal/   dotfiles, skills, and other personal projects
+~/devroot/
+  dotfiles/   this repository
+  fleet/      the private fleet repository
+  skills/     agent skill sources
+  projects/   work, client, and personal projects
   contrib/    forks and friends' repositories
-  ref/        read-only third-party clones
+  scratch/    read-only and one-off clones
+  worktrees/  T3 worktrees
 ```
 
-Setup creates `work`, `personal`, `contrib`, and `ref` when they are missing,
-and `client` on a main Mac only. It creates none of them on the MacBook Air.
+Setup makes none of these folders. A separate private workspace repository,
+checked out at `~/devroot` itself, sets up that layout. On a main Mac setup
+clones fleet, and the Finder step adds `~/devroot` and `~/devroot/projects` to
+the sidebar. mise trusts the owner's folders in `~/devroot`
+(`trusted_config_paths`), and no folder in the old `~/code` layout.
 
-This repository goes in `~/code/personal/dotfiles`. `~/.config/mise` links
+This repository goes in `~/devroot/dotfiles`. `~/.config/mise` links
 into the checkout, and the shell and the mise tasks read the checkout's path
 from that link.
 
@@ -311,9 +316,9 @@ appears to be a prerelease. Update in System Settings, restart if needed, and
 retry. On a macOS beta, `--allow-macos-beta` lets one run continue. Setup does not install OS updates or change beta enrollment.
 
 ```bash
-mkdir -p ~/code/personal
-git clone https://github.com/gabimoncha/dotfiles.git ~/code/personal/dotfiles
-cd ~/code/personal/dotfiles
+mkdir -p ~/devroot
+git clone https://github.com/gabimoncha/dotfiles.git ~/devroot/dotfiles
+cd ~/devroot/dotfiles
 printf 'env = ["mainhost"]\n' > .miserc.local.toml
 ./bin/setup
 ```
@@ -322,10 +327,10 @@ On a devstation Mac, save `env = ["devstation"]` instead, and on the MacBook
 Air, `env = ["lightshell"]`. See the
 [devstation guide](apps/remote-development.md#devstation-mac). On a main Mac,
 setup then clones fleet, after it uploads the SSH key to GitHub. Run
-`mise run fleet:apply <host>` in `~/code/personal/fleet` after setup.
+`mise run fleet:apply <host>` in `~/devroot/fleet` after setup.
 
 A devstation gets its fleet folder from a main Mac. After setup and the
-GitHub login (`./bin/auth-setup`), clone fleet into `~/code/personal/fleet`
+GitHub login (`./bin/auth-setup`), clone fleet into `~/devroot/fleet`
 on the devstation, add its host folder in fleet on the main Mac, and run
 `mise run fleet:update <host>` there. Until then the devstation has no agent
 rules.
@@ -409,9 +414,9 @@ run the following from the dotfiles checkout. If your workspace already
 contains this repo, use that copy and skip the clone.
 
 ```bash
-mkdir -p ~/code/personal
-git clone https://github.com/gabimoncha/dotfiles.git ~/code/personal/dotfiles
-cd ~/code/personal/dotfiles
+mkdir -p ~/devroot
+git clone https://github.com/gabimoncha/dotfiles.git ~/devroot/dotfiles
+cd ~/devroot/dotfiles
 test -e .miserc.local.toml || printf 'env = ["devstation"]\n' > .miserc.local.toml
 ./bin/linux-prerequisites --dry-run
 ./bin/linux-prerequisites
@@ -569,7 +574,7 @@ Authentication output is omitted. Review logs before you share them.
 | `./bin/container-daemons status`                        | Linux container: check the T3 and tokenburnmarket daemons. `logs <name>` and `restart <name>` read and restart one.                                                                                                                                   |
 | `./bin/setup-t3-service [--dry-run \| --check]`         | Devstation: install or repair the T3 server as a background service. On Linux, turn on lingering, then run `t3 service install`. `--check` only reads the state.                                                                                      |
 | `./bin/configure-screenshots`                           | Repair the PNG destination at `~/Screenshots`.                                                                                                                                                                                                        |
-| `./bin/finder-sidebar-favorites`                        | Retry the `code`, `work`, `personal`, and `screenshots` favorites.                                                                                                                                                                                    |
+| `./bin/finder-sidebar-favorites`                        | Retry the `devroot`, `projects`, and `screenshots` favorites.                                                                                                                                                                                         |
 | `./bin/setup-tokenburnmarket [--dry-run]`               | Sign in to tokenburnmarket and install its sync daemon. A Linux host without systemd runs it as a mise daemon (`mise.container.toml`). A connected host with a current daemon is not changed. `DOTFILES_SKIP_TOKENBURNMARKET=1` skips the setup step. |
 | `./bin/configure-sudo-touch-id --check`                 | Inspect Touch ID for sudo. `--enable` and `--disable` change it.                                                                                                                                                                                      |
 
