@@ -1,9 +1,9 @@
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 # ~/.config/mise links to configs/mise/config in the dotfiles checkout, so the
-# link gives the checkout's path. The path is ~/code/personal/dotfiles.
+# link gives the checkout's path. The path is ~/devroot/dotfiles.
 if [[ -z "${DOTFILES_ROOT:-}" ]]; then
   DOTFILES_ROOT="${${:-$HOME/.config/mise}:A:h:h:h}"
-  [[ -x "$DOTFILES_ROOT/bin/link-dotfiles" ]] || DOTFILES_ROOT="$HOME/code/personal/dotfiles"
+  [[ -x "$DOTFILES_ROOT/bin/link-dotfiles" ]] || DOTFILES_ROOT="$HOME/devroot/dotfiles"
 fi
 export DOTFILES_ROOT
 # Pin installs like the config above. A process with a fake HOME would otherwise

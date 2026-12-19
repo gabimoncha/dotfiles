@@ -144,9 +144,10 @@ if ! compile_helper; then
   exit 0
 fi
 
-add_favorite "code" "${HOME}/code" || warn "Could not add ~/code to Finder favorites"
-add_favorite "work" "${HOME}/code/work" || warn "Could not add ~/code/work to Finder favorites"
-add_favorite "personal" "${HOME}/code/personal" || warn "Could not add ~/code/personal to Finder favorites"
+# The checkout folder and its projects. Older ~/code favorites stay until
+# they are removed by hand.
+add_favorite "devroot" "${HOME}/devroot" || warn "Could not add ~/devroot to Finder favorites"
+add_favorite "projects" "${HOME}/devroot/projects" || warn "Could not add ~/devroot/projects to Finder favorites"
 add_favorite "screenshots" "${HOME}/Screenshots" || warn "Could not add ~/Screenshots to Finder favorites"
 
 killall sharedfilelistd >/dev/null 2>&1 || true

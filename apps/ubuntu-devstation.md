@@ -21,7 +21,7 @@ That is the system packages, the groups, a system image, and an AVD.
 ./bin/install-ubuntu-devstation                  # every step
 ./bin/install-ubuntu-devstation kvm emulator     # only some steps
 ./bin/check-ubuntu-devstation                    # read-only readiness check
-./bin/check-ubuntu-devstation --project ~/code/app docker   # plus the project's Dagger
+./bin/check-ubuntu-devstation --project ~/devroot/projects/app docker   # plus the project's Dagger
 tests/ubuntu-devstation.sh                       # stub tests; they change nothing
 ```
 

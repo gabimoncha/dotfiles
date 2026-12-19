@@ -177,7 +177,7 @@ Run the normal setup from the checkout; it detects Linux and runs every step
 in one run:
 
 ```bash
-cd ~/code/personal/dotfiles
+cd ~/devroot/dotfiles
 ./bin/setup --dry-run
 DOTFILES_SKIP_GITHUB_AUTH=1 ./bin/setup   # until you log in to GitHub
 ```

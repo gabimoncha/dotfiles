@@ -45,7 +45,7 @@ repos_listed=0
 if repo_list="$("${repo_root}/bin/repo-mise" bootstrap repos status --json |
   /usr/bin/ruby -rjson -e '
     JSON.parse(STDIN.read).fetch("repos").each do |repo|
-      next if repo["path"].end_with?("/code/personal/fleet")
+      next if repo["path"].end_with?("/devroot/fleet")
       puts repo["path"] if repo["state"] == "current" && repo["ref"].nil?
     end
   ')"; then
