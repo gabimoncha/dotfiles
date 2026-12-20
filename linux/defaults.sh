@@ -75,6 +75,7 @@ fi
 
 changed=0
 failed=0
+power_warned=0
 missing_schemas=" "
 
 # set_key SCHEMA KEY VALUE: VALUE is the GVariant text that gsettings get
@@ -183,6 +184,7 @@ apply_power_mode() {
     changed=$((changed + 1))
     return 0
   fi
+  power_warned=1
   warn "Could not set the power mode to performance: ${output##*$'\n'}"
   warn "polkit allows the switch only from the active desktop session. Run ./bin/repo-mise run linux:defaults in a terminal on the desktop, or pick Performance in Settings > Power."
 }
@@ -192,7 +194,9 @@ if [[ "$failed" -gt 0 ]]; then
   warn "${failed} GNOME settings could not be written"
   exit 1
 fi
-if [[ "$changed" -eq 0 ]]; then
+if [[ "$changed" -eq 0 && "$power_warned" == 1 ]]; then
+  log "The GNOME settings already match; the power mode is unchanged"
+elif [[ "$changed" -eq 0 ]]; then
   log "The GNOME defaults already match"
 else
   log "Applied ${changed} GNOME defaults"

@@ -290,6 +290,9 @@ run_world STUB_PPD_SET_RC=1
 expect "a denied switch warns and passes" 0 \
   'Could not set the power mode to performance: GLib.GError: .*Not authorized' \
   'only from the active desktop session' 'Applied 25 GNOME defaults'
+run_world STUB_PPD_SET_RC=1
+expect "a denied switch on a rerun does not claim that all matches" 0 \
+  'The GNOME settings already match; the power mode is unchanged' '!The GNOME defaults already match'
 setup_world
 printf 'performance\n' >"${state}/profile"
 run_world
@@ -306,9 +309,15 @@ expect "a lost write fails the run" 1 'reads .stock. after the write.*Is dconf i
 
 # 11. The session bus: the caller's bus, then the user's bus, then a private
 # bus, then none.
+# bus_log_only LINE: gsettings wrote at least once, and every write saw LINE.
+bus_log_only() {
+  [[ -s "${state}/bus.log" ]] && ! grep -qvx -- "$1" "${state}/bus.log"
+}
+
 setup_world
 run_world
-if grep -qvx 'bus unix:path=/session-bus none' "${state}/bus.log"; then
+expect "with a session bus, every default is written" 0 'Applied 26 GNOME defaults' '!session bus at'
+if ! bus_log_only 'bus unix:path=/session-bus none'; then
   output="$(cat "${state}/bus.log")"
   not_ok "the caller's session bus is used as it is"
 else
@@ -318,10 +327,10 @@ fi
 setup_world
 rmdir "${world}/run"
 ln -s "$sockets" "${world}/run"
-python3 -c 'import socket, sys; socket.socket(socket.AF_UNIX).bind(sys.argv[1])' "${sockets}/bus"
+/usr/bin/ruby -rsocket -e 'UNIXServer.new(ARGV[0]).close' "${sockets}/bus"
 run_world DBUS_SESSION_BUS_ADDRESS=
 expect "without a bus, the user's bus is used" 0 "Using the user's session bus at ${world}/run/bus"
-if grep -qvx "bus unix:path=${world}/run/bus ${world}/run" "${state}/bus.log" || grep -q dbus-run-session "$calls"; then
+if ! bus_log_only "bus unix:path=${world}/run/bus ${world}/run" || grep -q dbus-run-session "$calls"; then
   output="$(cat "${state}/bus.log")"
   not_ok "the writes go to the user's bus, with its runtime folder"
 else
@@ -331,7 +340,7 @@ fi
 setup_world
 run_world DBUS_SESSION_BUS_ADDRESS=
 expect "without any bus, a private bus is used" 0 'writing through a private bus' 'Applied 26 GNOME defaults'
-if [[ "$(head -n 1 "$calls")" == dbus-run-session ]] && ! grep -qvx 'bus unix:path=/private-bus none' "${state}/bus.log"; then
+if [[ "$(head -n 1 "$calls")" == dbus-run-session ]] && bus_log_only 'bus unix:path=/private-bus none'; then
   ok "the writes go through dbus-run-session"
 else
   output="$(cat "${state}/bus.log")"
@@ -342,6 +351,12 @@ setup_world
 run_world DBUS_SESSION_BUS_ADDRESS= DOTFILES_DBUS_RUN_SESSION="${world}/no-dbus-run-session"
 expect "without a bus or dbus-run-session, nothing changes" 0 'no session bus and no dbus-run-session'
 expect_calls "no bus means no set call" ""
+
+# 12. A private bus that sets no address does not start another one.
+setup_world
+run_world DBUS_SESSION_BUS_ADDRESS= DOTFILES_LINUX_DEFAULTS_PRIVATE_BUS=1
+expect "a second private bus is never started" 0 'no session bus and no dbus-run-session'
+expect_calls "the loop guard makes no call" ""
 
 printf '1..%s\n' "$tests"
 if [[ "$failed" -gt 0 ]]; then

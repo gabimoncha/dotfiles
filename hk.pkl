@@ -22,6 +22,7 @@ local shellFiles =
     "linux/*.sh",
     "macos/*.sh",
     "macos/dotfiles-telemetry-env",
+    "tests/*.sh",
   )
 
 local zshFiles = List("configs/zsh/*.zsh", "configs/zsh/zprofile", "configs/zsh/zshenv", "configs/zsh/zshrc")

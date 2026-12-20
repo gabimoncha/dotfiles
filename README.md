@@ -437,12 +437,13 @@ Linux runs every step in one run. It has no App Store or restart step.
    (`apps/standalone.tsv`), then links the shared files.
 4. On a devstation with GNOME, the `desktop_defaults` step runs
    `linux/defaults.sh`: Caps Lock as Ctrl, a fast key repeat, the US layout,
-   dark mode with the orange accent, natural scrolling, hidden files in the
-   file chooser, list view in Files, one workspace, no screen blank, an
-   auto-hiding dock at the bottom, the weekday and date in the clock, and the
-   performance power mode. It writes only the values that differ, and skips
-   what the machine lacks. polkit lets only the active desktop session switch
-   the power mode, so over SSH that part warns; run
+   dark mode with the orange accent, the Big Dipper wallpaper when Ubuntu
+   ships it, natural scrolling, hidden files in the file chooser, list view
+   in Files, one workspace, no screen blank, an auto-hiding dock at the
+   bottom, the weekday and date in the clock, and the performance power mode.
+   It writes only the values that differ, and skips what the machine lacks.
+   polkit lets only the active desktop session switch the power mode, so over
+   SSH that part warns; run
    `./bin/repo-mise run linux:defaults` in a terminal on the desktop for it.
    `DOTFILES_SKIP_LINUX_DEFAULTS=1` skips the step.
 5. On a devstation, the `t3_service` step runs `bin/setup-t3-service`. It
