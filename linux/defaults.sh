@@ -170,6 +170,7 @@ apply_power_mode() {
     return 0
   fi
   if ! profiles="$("$powerprofilesctl_bin" list 2>/dev/null)"; then
+    power_warned=1
     warn "Skipping the power mode: powerprofilesctl cannot reach power-profiles-daemon"
     return 0
   fi

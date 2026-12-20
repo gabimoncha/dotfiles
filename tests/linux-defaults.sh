@@ -123,15 +123,20 @@ esac
 EOF
   cat >"${stubs}/dbus-run-session" <<'EOF'
 #!/bin/bash
+# A second start would be a loop.
+grep -qx dbus-run-session "$STUB_CALLS" && { echo "dbus-run-session started twice" >&2; exit 3; }
 echo "dbus-run-session" >>"$STUB_CALLS"
 [[ "$1" == -- ]] && shift
+# A broken dbus-run-session starts the command without a bus address.
+[[ "${STUB_PRIVATE_BUS_EMPTY:-0}" == 1 ]] && exec "$@"
 DBUS_SESSION_BUS_ADDRESS=unix:path=/private-bus exec "$@"
 EOF
   chmod +x "$stubs"/*
 }
 
 # Runs the script in the world. Extra NAME=value arguments set or override
-# variables. No session bus by default, and the stub user's bus is missing.
+# variables. The caller's session bus is /session-bus by default; pass
+# DBUS_SESSION_BUS_ADDRESS= for none. The stub user's bus is missing.
 in_world() {
   env -i PATH="${stubs}:/usr/bin:/bin" HOME="${world}/home" TMPDIR="${world}" \
     STUB_CALLS="$calls" STUB_STATE="$state" \
@@ -285,6 +290,9 @@ expect "a host without powerprofilesctl is skipped" 0 'powerprofilesctl is not i
 setup_world
 run_world STUB_PPD_LIST_RC=1
 expect "an unreachable daemon warns and passes" 0 'cannot reach power-profiles-daemon'
+run_world STUB_PPD_LIST_RC=1
+expect "an unreachable daemon on a rerun does not claim that all matches" 0 \
+  'the power mode is unchanged' '!The GNOME defaults already match'
 setup_world
 run_world STUB_PPD_SET_RC=1
 expect "a denied switch warns and passes" 0 \
@@ -311,7 +319,7 @@ expect "a lost write fails the run" 1 'reads .stock. after the write.*Is dconf i
 # bus, then none.
 # bus_log_only LINE: gsettings wrote at least once, and every write saw LINE.
 bus_log_only() {
-  [[ -s "${state}/bus.log" ]] && ! grep -qvx -- "$1" "${state}/bus.log"
+  [[ -s "${state}/bus.log" ]] && ! grep -Fqvx -- "$1" "${state}/bus.log"
 }
 
 setup_world
@@ -354,9 +362,9 @@ expect_calls "no bus means no set call" ""
 
 # 12. A private bus that sets no address does not start another one.
 setup_world
-run_world DBUS_SESSION_BUS_ADDRESS= DOTFILES_LINUX_DEFAULTS_PRIVATE_BUS=1
+run_world DBUS_SESSION_BUS_ADDRESS= STUB_PRIVATE_BUS_EMPTY=1
 expect "a second private bus is never started" 0 'no session bus and no dbus-run-session'
-expect_calls "the loop guard makes no call" ""
+expect_calls "dbus-run-session runs once, and nothing is written" "dbus-run-session"
 
 printf '1..%s\n' "$tests"
 if [[ "$failed" -gt 0 ]]; then

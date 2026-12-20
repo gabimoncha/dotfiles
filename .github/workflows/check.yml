@@ -44,5 +44,7 @@ jobs:
           ./bin/setup --dry-run | tee "$RUNNER_TEMP/setup-plan.txt"
           sed -n '/^Planned$/,/^$/p' "$RUNNER_TEMP/setup-plan.txt" | grep -qx -- '- t3_service: dry run; nothing changed'
           sed -n '/^Planned$/,/^$/p' "$RUNNER_TEMP/setup-plan.txt" | grep -qx -- '- desktop_defaults: dry run; nothing changed'
-          DOTFILES_SKIP_LINUX_DEFAULTS=1 ./bin/setup --dry-run | grep -Fxq -- '- desktop_defaults: skipped: DOTFILES_SKIP_LINUX_DEFAULTS=1'
+          # grep reads a file: grep -q on a pipe can stop setup with SIGPIPE under pipefail.
+          DOTFILES_SKIP_LINUX_DEFAULTS=1 ./bin/setup --dry-run >"$RUNNER_TEMP/setup-skip.txt"
+          grep -Fxq -- '- desktop_defaults: skipped: DOTFILES_SKIP_LINUX_DEFAULTS=1' "$RUNNER_TEMP/setup-skip.txt"
           grep -A1 '^- mise_inventory: dry run; nothing changed$' "$RUNNER_TEMP/setup-plan.txt" | grep -Fxq -- '- nvim_plugins: dry run; nothing changed'
