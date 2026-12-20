@@ -707,3 +707,10 @@ the state that must stay out of Git.
 
 Before you commit, run the checks in the Validation section of
 [AGENTS.md](AGENTS.md#validation).
+
+## License
+
+[MITNC-1.0](LICENSE). Third-party material keeps its original license: the
+licenses of the bundled agent skills are in
+[licenses/skills/](licenses/skills/README.md), and `configs/nvim/` keeps its
+Apache-2.0 [license](configs/nvim/LICENSE).
