@@ -442,7 +442,8 @@ Linux runs every step in one run. It has no App Store or restart step.
    in Files, one workspace, no screen blank, an auto-hiding dock at the
    bottom, the weekday and date in the clock, and the performance power mode.
    It writes only the values that differ, and skips what the machine lacks.
-   polkit lets only the active desktop session switch the power mode, so over
+   With no screen blank, GNOME also never locks the screen by itself; lock it
+   with Super+L. polkit lets only the active desktop session switch the power mode, so over
    SSH that part warns; run
    `./bin/repo-mise run linux:defaults` in a terminal on the desktop for it.
    `DOTFILES_SKIP_LINUX_DEFAULTS=1` skips the step.

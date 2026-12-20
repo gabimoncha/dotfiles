@@ -142,11 +142,13 @@ set_key org.gnome.nautilus.preferences default-folder-viewer "'list-view'"
 set_key org.gnome.mutter dynamic-workspaces false
 set_key org.gnome.desktop.wm.preferences num-workspaces 1
 
-# The screen never blanks.
+# The screen never blanks. GNOME locks the screen only after it blanks, so the
+# session also never locks by itself; lock it with Super+L before you leave.
 set_key org.gnome.desktop.session idle-delay 'uint32 0'
 
-# The Ubuntu Dock uses the dash-to-dock schema: a small dock at the bottom
-# that hides until the pointer reaches it.
+# The Ubuntu Dock uses the dash-to-dock schema: a small dock at the bottom.
+# dock-fixed false is the Auto-hide switch of Settings > Ubuntu Desktop. It
+# keeps Ubuntu's intellihide, so the dock hides when a window covers it.
 set_key org.gnome.shell.extensions.dash-to-dock dock-position "'BOTTOM'"
 set_key org.gnome.shell.extensions.dash-to-dock extend-height false
 set_key org.gnome.shell.extensions.dash-to-dock dock-fixed false
