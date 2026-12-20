@@ -240,6 +240,18 @@ setup_linux_t3_step() {
   step --optional t3_service sensitive setup_t3_service
 }
 
+# The GNOME preferences of linux/defaults.sh, on a devstation's own hardware.
+# The container layer has no desktop. bin/dotfiles-update skips this step, as
+# it skips the macOS defaults, so an update keeps a change made in Settings.
+setup_linux_defaults_step() {
+  [[ "$DOTFILES_PROFILE" == devstation ]] || return 0
+  if [[ "${DOTFILES_SKIP_LINUX_DEFAULTS:-0}" == 1 ]]; then
+    skip_step desktop_defaults DOTFILES_SKIP_LINUX_DEFAULTS=1
+  else
+    step --optional desktop_defaults capture setup_linux_defaults
+  fi
+}
+
 # Linux has one phase: it has no App Store, permission, or restart checkpoint.
 # DOTFILES_SKIP_GITHUB_AUTH=1 skips the GitHub login, so mise installs tools
 # without a GitHub token. Run ./bin/auth-setup later to log in.
@@ -267,6 +279,7 @@ setup_linux() {
   # Pi needs Node from the mise inventory.
   step --optional standalone_agents capture setup_standalone_agents
   step --optional final_links capture setup_final_links
+  setup_linux_defaults_step
   # Before tokenburnmarket: the T3 step turns on lingering, which gives the
   # tokenburnmarket service its systemd user manager.
   setup_linux_t3_step

@@ -294,8 +294,9 @@ that moves files, `bin/link-dotfiles` points the old links at the new sources.
 It also moves local files from the old layout, such as
 `home/.config/local/secrets.zsh`, to `local/`.
 `dotfiles-update` pulls, then runs the setup continuation without the general
-macOS defaults. It then fast-forwards the shell checkouts, and on Linux it
-upgrades the apt packages in the mise files.
+macOS defaults and the GNOME defaults, so a change made in Settings stays. It
+then fast-forwards the shell checkouts, and on Linux it upgrades the apt
+packages in the mise files.
 It does not upgrade every installed package. The shell's daily
 background check only reports new commits. `./bin/prepare-sync` compares the
 live inventory with `Brewfile`, `apps/devhost.Brewfile`, the role's
@@ -434,7 +435,19 @@ Linux runs every step in one run. It has no App Store or restart step.
    and makes zsh the login shell.
 3. Setup installs the runtime tools, the agent CLIs, T3, and the Rex server
    (`apps/standalone.tsv`), then links the shared files.
-4. On a devstation, the `t3_service` step runs `bin/setup-t3-service`. It
+4. On a devstation with GNOME, the `desktop_defaults` step runs
+   `linux/defaults.sh`: Caps Lock as Ctrl, a fast key repeat, the US layout,
+   dark mode with the orange accent, the Big Dipper wallpaper when Ubuntu
+   ships it, natural scrolling, hidden files in the file chooser, list view
+   in Files, one workspace, no screen blank, an auto-hiding dock at the
+   bottom, the weekday and date in the clock, and the performance power mode.
+   It writes only the values that differ, and skips what the machine lacks.
+   With no screen blank, GNOME also never locks the screen by itself; lock it
+   with Super+L. polkit lets only the active desktop session switch the power mode, so over
+   SSH that part warns; run
+   `./bin/repo-mise run linux:defaults` in a terminal on the desktop for it.
+   `DOTFILES_SKIP_LINUX_DEFAULTS=1` skips the step.
+5. On a devstation, the `t3_service` step runs `bin/setup-t3-service`. It
    turns on lingering with `sudo loginctl enable-linger`, so systemd starts
    your user manager at boot and keeps it after logout. Then
    `t3 service install` writes and starts the user unit `t3code.service`.
@@ -443,7 +456,7 @@ Linux runs every step in one run. It has no App Store or restart step.
    shields the server from the memory use of agents, is optional and asks for
    `sudo`. The container has no systemd and runs both as mise daemons
    instead.
-5. The mobile step installs the Android SDK packages in
+6. The mobile step installs the Android SDK packages in
    [android-sdk.txt](apps/android-sdk.txt) into `~/Android/Sdk` on x86_64. The
    JDK is Zulu 17, the `java` tool of mise, as on the Mac. `--skip-mobile-dev`
    skips this step.
@@ -557,6 +570,7 @@ Authentication output is omitted. Review logs before you share them.
 | `./bin/link-dotfiles [--status \| --diff \| --dry-run]` | Apply, check, or preview the managed files.                                                                                                                                                                                                           |
 | `./bin/repo-mise bootstrap repos status`                | Check the Oh My Zsh and plugin checkouts.                                                                                                                                                                                                             |
 | `./macos/defaults.sh`                                   | Apply macOS preferences, input sources, the Dock, and display sleep.                                                                                                                                                                                  |
+| `./bin/repo-mise run linux:defaults`                    | Linux devstation: apply the GNOME keyboard, appearance, pointer, Files, workspace, dock, and power mode preferences of `linux/defaults.sh`.                                                                                                           |
 | `./bin/github-bootstrap install-gh`                     | Repair the isolated GitHub CLI install.                                                                                                                                                                                                               |
 | `./bin/auth-setup --api-only`                           | Repair the GitHub API login.                                                                                                                                                                                                                          |
 | `./bin/auth-setup --ssh-only`                           | Repair the Git identity and SSH access.                                                                                                                                                                                                               |

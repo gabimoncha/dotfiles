@@ -34,3 +34,11 @@ depends = "standalone"
 run = "bin/setup-t3-service --check"
 hint = "Run ./bin/setup-t3-service"
 timeout = "30s"
+
+# The GNOME preferences of a Linux devstation. Setup runs the script on the
+# devstation role; this task runs it again, for example after a change in
+# Settings: ./bin/repo-mise run linux:defaults. It changes nothing on a host
+# without GNOME. See "Linux hosts" in DECISIONS.md.
+[tasks."linux:defaults"]
+description = "Apply the GNOME desktop preferences of linux/defaults.sh"
+run = "linux/defaults.sh"

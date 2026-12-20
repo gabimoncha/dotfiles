@@ -34,7 +34,7 @@ else
 fi
 
 log "Running setup"
-DOTFILES_SKIP_MACOS_DEFAULTS=1 "${repo_root}/bin/setup" --continue "$@"
+DOTFILES_SKIP_MACOS_DEFAULTS=1 DOTFILES_SKIP_LINUX_DEFAULTS=1 "${repo_root}/bin/setup" --continue "$@"
 
 # mise bootstrap repos update always fetches tags. Its CLI reference has no
 # option to skip them. Use repos exec to pull each current, unpinned branch.
