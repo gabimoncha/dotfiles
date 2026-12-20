@@ -201,7 +201,7 @@ check_script_syntax() {
     else
       fail "syntax error: ${script}"
     fi
-  done < <(git -C "$repo_root" ls-files -- bin macos configs ':!configs/agents/skills')
+  done < <(git -C "$repo_root" ls-files -- bin linux macos tests configs ':!configs/agents/skills')
 }
 
 # Each `source` or template input in the root mise files names a file that
@@ -288,10 +288,10 @@ check_mise_config() {
           next if key["known"] && !key["deprecated"]
           puts "line #{key["line"]}: #{key["key"]} (#{key["known"] ? "deprecated" : "unknown"})"
         end')" || {
-      fail "mise could not explain ${file}"
-      bad=1
-      continue
-    }
+        fail "mise could not explain ${file}"
+        bad=1
+        continue
+      }
     [[ -z "$findings" ]] && continue
     fail "${file} has keys to fix: ${findings//$'\n'/; }"
     bad=1

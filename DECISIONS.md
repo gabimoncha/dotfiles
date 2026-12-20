@@ -319,6 +319,23 @@ devstation and in a Linux container.
   `configs/mise/config/config.<role>.toml` adds tools for one role.
 - fleet renders `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` from the shared
   rules and the host rules.
+- `linux/defaults.sh` sets the GNOME preferences of a devstation with
+  `gsettings`, and the power mode with `powerprofilesctl`. mise 2026.12.6
+  has no GNOME support: `[bootstrap.settings.<plugin>]` is experimental and
+  needs a Lua settings plugin of our own ("Bootstrap settings plugins" in
+  `docs/bootstrap/settings-plugins.md`, and
+  `docs/settings-plugin-development.md`). Such a plugin only compares and
+  writes declared keys, so it cannot skip the wallpaper when the file is
+  missing or switch the power mode. The script writes only the values that
+  differ and skips a schema or key that the machine lacks, so it needs no
+  stamp, unlike `macos/defaults.sh`, which restarts the Dock and Finder.
+  Setup asserts the values on each run; `bin/dotfiles-update` skips the step,
+  as it skips the macOS defaults, so a change made in Settings stays until
+  the next `./bin/setup`. Over SSH, the script writes through the user's
+  session bus, so the running desktop shows the changes. power-profiles-daemon
+  0.30, the version of Ubuntu 26.04, lets only the active local session
+  switch the profile (polkit `allow_active` only), so from SSH that part warns
+  and never uses sudo.
 - Linux hosts use Git over HTTPS with the GitHub CLI token. Agents there start
   without an SSH agent, so a protected SSH key would block every push, and an
   unprotected key would add a second credential next to the token.

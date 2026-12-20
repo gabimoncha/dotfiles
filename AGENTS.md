@@ -29,6 +29,7 @@ For mise behavior, the source of truth is the mise documentation at
 | Manifest apps                                      | `apps/manifest.tsv` for every Mac; `apps/manifest.devhost.tsv` and `apps/manifest.<role>.tsv` as for the Brewfiles                 |
 | Apt packages                                       | `mise.linux.toml` or the role file                                                                                                 |
 | macOS preferences, Dock apps, and login items      | `[bootstrap.settings.macos]` in `mise.macos.toml`, `mise.devhost.toml`, or the role file, and `macos/defaults.sh`                  |
+| GNOME preferences of a Linux devstation            | `linux/defaults.sh`                                                                                                                |
 | Agent CLIs, mise, and other vendor-installed tools | `apps/standalone.tsv`                                                                                                              |
 | Setup steps                                        | `bin/`                                                                                                                             |
 

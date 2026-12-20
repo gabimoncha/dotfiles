@@ -705,6 +705,9 @@ INSTRUCTIONS
 }
 setup_mobile() { "${repo_root}/bin/install-mobile-dev"; }
 setup_defaults() { apply_macos_defaults_once; }
+# The GNOME preferences of a Linux devstation. The script writes only the
+# values that differ, so it needs no stamp. See "Linux hosts" in DECISIONS.md.
+setup_linux_defaults() { "${repo_root}/linux/defaults.sh"; }
 setup_finder() { "${repo_root}/bin/finder-sidebar-favorites"; }
 
 setup_verify_apps() {
