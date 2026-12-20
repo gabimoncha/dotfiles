@@ -21,5 +21,6 @@ synology-drive	cask	synology-drive	Synology Drive Client	Homebrew cask.
 synology-image-assistant	cask	synology-image-assistant	Synology Image Assistant	Homebrew cask.
 t3-code	cask	t3-code@nightly	T3 Code (Nightly)	Nightly desktop app.
 typeless	cask	typeless	Typeless	Homebrew cask.
+windows-app	cask	windows-app	Windows App	Homebrew cask, chosen over the App Store copy to keep the installed cask managed; RDP client for the Linux devstations.
 yaak	cask	yaak	Yaak	Homebrew cask; GUI companion to @yaakapp/cli in mise.
 zoom	cask	zoom	zoom.us	Homebrew cask.

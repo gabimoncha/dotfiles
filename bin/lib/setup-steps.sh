@@ -140,6 +140,7 @@ cask_app_bundle_name() {
     tailscale-app) printf 'Tailscale' ;;
     the-unarchiver) printf 'The Unarchiver' ;;
     whatsapp) printf 'WhatsApp' ;;
+    windows-app) printf 'Windows App' ;;
     yaak) printf 'Yaak' ;;
     zen) printf 'Zen' ;;
     zoom) printf 'zoom.us' ;;
