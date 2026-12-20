@@ -19,6 +19,7 @@ local shellFiles =
     "configs/npx/npx",
     "configs/tsrs/tsgo",
     "configs/zsh/telemetry.sh",
+    "linux/*.sh",
     "macos/*.sh",
     "macos/dotfiles-telemetry-env",
   )
