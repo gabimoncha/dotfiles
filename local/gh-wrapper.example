@@ -5,7 +5,8 @@
 # local/mise.local.toml.example links ~/bin/gh and ~/bin/dotfiles-gh-real
 # here. The link name selects the managed script in configs/gh to run.
 set -euo pipefail
-case "${0##*/}" in
+name="${0##*/}"
+case "$name" in
   gh | dotfiles-gh-real) ;;
   *)
     printf 'gh-wrapper: run it as ~/bin/gh or ~/bin/dotfiles-gh-real\n' >&2
@@ -13,6 +14,10 @@ case "${0##*/}" in
     ;;
 esac
 # ~/.config/mise links into the dotfiles checkout, wherever it is.
-dotfiles_root="$(cd -P "${HOME}/.config/mise" && cd ../../.. && pwd)"
+dotfiles_root="${DOTFILES_ROOT:-$(cd -P "${HOME}/.config/mise" 2>/dev/null && cd ../../.. && pwd || true)}"
+[[ -x "${dotfiles_root}/configs/gh/${name}" ]] || {
+  printf 'gh-wrapper: no configs/gh/%s; set DOTFILES_ROOT or run ./bin/link-dotfiles\n' "$name" >&2
+  exit 1
+}
 # The helper does its step and then runs its arguments: exec "$@".
-exec "${HOME}/bin/UNLOCK_HELPER" "${dotfiles_root}/configs/gh/${0##*/}" "$@"
+exec "${HOME}/bin/UNLOCK_HELPER" "${dotfiles_root}/configs/gh/${name}" "$@"

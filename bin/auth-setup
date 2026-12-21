@@ -17,8 +17,15 @@ warn() {
   printf '!! %s\n' "$1" >&2
 }
 
+# ~/bin/dotfiles-gh-real can be a host's local wrapper that unlocks a separate
+# keyring first (SHELL.md, "A local gh wrapper"). Before the links exist, use
+# the repository's copy.
 run_gh() {
-  "$repo_root/configs/gh/dotfiles-gh-real" "$@"
+  if [[ -x "${HOME}/bin/dotfiles-gh-real" ]]; then
+    "${HOME}/bin/dotfiles-gh-real" "$@"
+  else
+    "$repo_root/configs/gh/dotfiles-gh-real" "$@"
+  fi
 }
 
 run_mise() {

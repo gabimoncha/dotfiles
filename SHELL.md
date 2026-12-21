@@ -45,14 +45,15 @@ If `mise.local.toml` exists, add the two entries to it instead. mise lets a
 local file replace an entry with the same target, so setup,
 `./bin/link-dotfiles`, and `mise run dot:apply` keep the links. A host without
 the file keeps the links to `configs/gh`. The wrapper runs `configs/gh/gh` or
-`configs/gh/dotfiles-gh-real` after its step, so routing and the token lookup
-of mise work as before.
+`configs/gh/dotfiles-gh-real` after its step, so routing, the token lookup of
+mise, and `bin/auth-setup` work as before.
 
-mise tasks and `mise exec` put mise's own gh ahead of `~/bin` on `PATH`. To
-send them through the wrapper too, add a
-[wrapper](https://mise.jdx.dev/dev-tools/shims.html) to the ignored
-`configs/mise/config/config.local.toml` of the main checkout, then run
-`mise reshim`:
+mise tasks and `mise exec` put mise's own gh ahead of `~/bin` on `PATH`, so
+they skip the wrapper. Setup's `gh_extensions` step runs such a task. Send
+them through the wrapper with a
+[command wrapper](https://mise.jdx.dev/dev-tools/shims.html#command-wrappers)
+in the ignored `configs/mise/config/config.local.toml` of the main checkout,
+then run `mise reshim`:
 
 ```toml
 [wrappers]
