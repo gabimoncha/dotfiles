@@ -81,7 +81,7 @@ EOF
   cat >"${stubs}/mise" <<'EOF'
 #!/bin/bash
 case "$*" in
-  --version) echo "2026.12.6 linux-x64 (2026-12-10)" ;;
+  --version) echo "2026.12.10 linux-x64 (2026-12-16)" ;;
   "which dagger") echo "${STUB_DIR}/dagger" ;;
   "ls --current --no-global --json dagger")
     printf '[{"requested_version":"%s","version":"0.21.12","installed":true,"active":true}]\n' "${STUB_PIN:-0.21.12}"

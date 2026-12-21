@@ -585,7 +585,11 @@ setup_sudo() {
   sudo -v
 }
 setup_linux_sudo() { sudo -v; }
-# apt packages and the zsh login shell. mise uses sudo for both.
+# apt packages and the zsh login shell. mise installs the packages with sudo,
+# and runs `sudo -n chsh` while the sudo step's timestamp lasts. When sudo
+# refuses, mise runs the user's own chsh, which asks for the password and
+# fails in a captured step (mise 2026.12.10, docs/bootstrap/shell.md, "Set
+# your login shell"). Releases before 2026.12.10 never use sudo for chsh.
 setup_linux_system() {
   "${repo_root}/bin/repo-mise" bootstrap --only packages,user --yes
 }
