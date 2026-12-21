@@ -34,6 +34,8 @@ cat >"$work/live.json" <<'JSON'
   "environmentName": "local",
   "secretProviders": {"local": {}},
   "observability": {"local": "private"},
+  "disabledSkills": ["private"],
+  "speechModelId": "local",
   "mcpServers": {"local": {}},
   "usageLimitSources": ["private"]
 }
@@ -60,7 +62,7 @@ grep -q "under .agentFeedback are on neither list" "$work/warnings"
   abort "private data" if s.key?("mcpServers") || s.key?("usageLimitSources")
   abort "missing server settings" unless s["autoUpdateProviders"] && s["requireConnectDeviceApproval"] && s["githubStarPromptDismissed"]
   abort "missing usage access" unless s.dig("providerInstances", "codex", "usageAccess") == "allowed"
-  abort "leaked server state" if %w[providerDisplayNamesMigrated projectSettingsFolded environmentName secretProviders observability].any? { |key| s.key?(key) }
+  abort "leaked server state" if %w[providerDisplayNamesMigrated projectSettingsFolded environmentName secretProviders observability disabledSkills speechModelId].any? { |key| s.key?(key) }
 ' "$work/saved.json" "$work/live.json"
 
 echo '{}' >"$work/live.json"
@@ -70,6 +72,7 @@ save configs/t3/settings.json
   abort "partial model" if s.key?("fallbackModelSelection")
   abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
   abort "missing server resets" unless s["autoUpdateProviders"] == false && s["requireConnectDeviceApproval"] == false
+  abort "missing default resets" unless s["enableProviderUpdateChecks"] == true && s["defaultRuntimeMode"] == "full-access" && s.dig("storageCleanup", "worktreeKeepWhen") == "uncommitted-changes"
   abort "missing switch resets" unless s["reviewGuidesEnabled"] == false && s.dig("storageCleanup", "worktreeOnMerge") == false
   abort "created an instance" if s.fetch("providerInstances", {}).any? { |_, i| i.key?("driver") || i.key?("usageAccess") }
   abort "bad defaults" unless s["workflowSkippedRunsKept"] == 500 && s["worktreesDirectory"] == "" && s["agentFeedback"] == {"mode" => "off"}

@@ -756,15 +756,23 @@
   "enableDeviceSupport": true,
   "enableAgentDeviceAccess": true,
   "defaultThreadEnvMode": "worktree",
+  "defaultRuntimeMode": "full-access",
+  "responseStreamingMode": "paragraph",
+  "newWorktreesStartFromOrigin": true,
+  "ghqCloneLayout": false,
+  "branchNamingMode": "static",
+  "branchNamePrefix": "t3",
   "defaultAutoPull": true,
   "automaticGitFetchInterval": 15000,
   "pullRequestMergeMethod": "squash",
   "removeAgentCreditsOnMerge": true,
   "worktreesDirectory": "~/devroot/worktrees",
   "sourceControlWritingStyle": {
-    "mode": "conventional_commits"
+    "mode": "conventional_commits",
+    "followChangeRequestTemplates": true
   },
   "storageCleanup": {
+    "worktreeKeepWhen": "uncommitted-changes",
     "worktreeAfterDays": 15,
     "worktreeSettledAfterDays": 5,
     "worktreeOnMerge": true,
@@ -810,6 +818,8 @@
   ],
   "sidebarAutoSettleAfterDays": 28,
   "sidebarAutoSettleKeepPullRequests": true,
+  "sidebarAutoSettleOnMerge": true,
+  "hideTaggedThreads": false,
   "backgroundActivity": {
     "schemaVersion": 1,
     "profile": "performance"
@@ -817,6 +827,11 @@
   "backgroundActivityProfile": "performance",
   "providerHealthRefreshInterval": 60000,
   "autoUpdateProviders": true,
+  "enableProviderUpdateChecks": true,
+  "continueThreadsAfterServerUpdate": true,
+  "keepAwakeWhileAgentsWork": true,
+  "enableAgentBrowserAccess": true,
+  "enablePreviewTunnel": true,
   "requireConnectDeviceApproval": true,
   "githubStarPromptDismissed": true
 }

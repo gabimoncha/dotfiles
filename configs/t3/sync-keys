@@ -81,13 +81,21 @@ private .simlockDeviceHosts
 
 # Threads, worktrees, and Git
 public .defaultThreadEnvMode
+public .defaultRuntimeMode = "full-access"
+public .responseStreamingMode = "paragraph"
+public .newWorktreesStartFromOrigin = true
+public .ghqCloneLayout = false
+public .branchNamingMode = "static"
+public .branchNamePrefix = "t3"
 public .defaultAutoPull = false
 public .automaticGitFetchInterval
 public .pullRequestMergeMethod
 public .removeAgentCreditsOnMerge = false
 public-home .worktreesDirectory = ""
 private .previousWorktreesDirectories
-public .sourceControlWritingStyle.mode
+public .sourceControlWritingStyle.mode = "repo_conventions"
+public .sourceControlWritingStyle.followChangeRequestTemplates = true
+public .storageCleanup.worktreeKeepWhen = "uncommitted-changes"
 public .storageCleanup.worktreeAfterDays
 public .storageCleanup.worktreeSettledAfterDays
 public .storageCleanup.worktreeOnMerge = false
@@ -100,16 +108,25 @@ public .autoResumeLimitedThreads = false
 public .snoozePresets
 public .sidebarAutoSettleAfterDays
 public .sidebarAutoSettleKeepPullRequests = false
+public .sidebarAutoSettleOnMerge = true
+public .hideTaggedThreads = false
+# Private: tag names can name private work.
+private .hiddenThreadTags
 
 # Background work
-public .backgroundActivity.schemaVersion
-public .backgroundActivity.profile
-public .backgroundActivityProfile
+public .backgroundActivity.schemaVersion = 1
+public .backgroundActivity.profile = "balanced"
+public .backgroundActivityProfile = "balanced"
 public .providerHealthRefreshInterval
 private .backgroundActivity.overrides
 
 # Server. T3 omits defaults, so save them explicitly to reset other hosts.
 public .autoUpdateProviders = false
+public .enableProviderUpdateChecks = true
+public .continueThreadsAfterServerUpdate = true
+public .keepAwakeWhileAgentsWork = true
+public .enableAgentBrowserAccess = true
+public .enablePreviewTunnel = true
 public .requireConnectDeviceApproval = false
 # A dismissed prompt stays dismissed on every host.
 public .githubStarPromptDismissed
@@ -124,10 +141,16 @@ private .projectScriptOverrides
 private .projectSettingsOverrides
 private .projectAgentBrowserAccessOverrides
 private .projectAutoPullOverrides
+# Private: script commands can name local paths.
+private .defaultProjectScripts
 private .codexMcpToolApprovals
 # Private: who can reach this server.
 private .linkedEnvironmentsEnabled
 private .mcpServers
+# Private: skill and MCP server names can name private work.
+private .disabledSkills
+private .disabledAgentMcpServers
+private .dismissedMcpSignIns
 # Private: credentials and the source control accounts of each machine.
 private .cloudSpeechCredentials
 private .secretProviders
@@ -138,5 +161,11 @@ private .textGenerators
 private .cursorKeychainUsageEnabled
 private .environmentIcon
 private .environmentName
+private .offeredSourceControlProviders
 private .addProjectBaseDirectory
+# Private: speech runs on each machine's own hardware and words.
 private .speechAcceleration
+private .speechModelId
+private .speechModelUnloadTimeout
+private .speechProjectCustomWords
+private .speechPostProcessingModelSelection
