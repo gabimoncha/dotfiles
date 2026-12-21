@@ -100,7 +100,6 @@ public .autoResumeLimitedThreads = false
 public .snoozePresets
 public .sidebarAutoSettleAfterDays
 public .sidebarAutoSettleKeepPullRequests = false
-public .projectSettingsFolded = false
 
 # Background work
 public .backgroundActivity.schemaVersion
@@ -114,8 +113,9 @@ public .autoUpdateProviders = false
 public .requireConnectDeviceApproval = false
 # A dismissed prompt stays dismissed on every host.
 public .githubStarPromptDismissed
-# Private: each server runs its own one-time migration.
+# Private: each server runs its own one-time migrations.
 private .providerDisplayNamesMigrated
+private .projectSettingsFolded
 
 # Private: the proxy URL and its management key.
 private .usageLimitSources
@@ -124,6 +124,7 @@ private .projectScriptOverrides
 private .projectSettingsOverrides
 private .projectAgentBrowserAccessOverrides
 private .projectAutoPullOverrides
+private .codexMcpToolApprovals
 # Private: who can reach this server.
 private .linkedEnvironmentsEnabled
 private .mcpServers
@@ -132,6 +133,7 @@ private .cloudSpeechCredentials
 private .secretProviders
 private .sourceControlHosts
 private .observability
+private .textGenerators
 # Private: system settings of each machine.
 private .cursorKeychainUsageEnabled
 private .environmentIcon

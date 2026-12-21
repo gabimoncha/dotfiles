@@ -810,7 +810,6 @@
   ],
   "sidebarAutoSettleAfterDays": 28,
   "sidebarAutoSettleKeepPullRequests": true,
-  "projectSettingsFolded": true,
   "backgroundActivity": {
     "schemaVersion": 1,
     "profile": "performance"

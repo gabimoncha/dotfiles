@@ -30,6 +30,7 @@ cat >"$work/live.json" <<'JSON'
   "requireConnectDeviceApproval": true,
   "githubStarPromptDismissed": true,
   "providerDisplayNamesMigrated": true,
+  "projectSettingsFolded": true,
   "environmentName": "local",
   "secretProviders": {"local": {}},
   "observability": {"local": "private"},
@@ -59,7 +60,7 @@ grep -q "under .agentFeedback are on neither list" "$work/warnings"
   abort "private data" if s.key?("mcpServers") || s.key?("usageLimitSources")
   abort "missing server settings" unless s["autoUpdateProviders"] && s["requireConnectDeviceApproval"] && s["githubStarPromptDismissed"]
   abort "missing usage access" unless s.dig("providerInstances", "codex", "usageAccess") == "allowed"
-  abort "leaked server state" if %w[providerDisplayNamesMigrated environmentName secretProviders observability].any? { |key| s.key?(key) }
+  abort "leaked server state" if %w[providerDisplayNamesMigrated projectSettingsFolded environmentName secretProviders observability].any? { |key| s.key?(key) }
 ' "$work/saved.json" "$work/live.json"
 
 echo '{}' >"$work/live.json"
