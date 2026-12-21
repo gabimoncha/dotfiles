@@ -31,11 +31,16 @@ cat >"$work/live.json" <<'JSON'
   "githubStarPromptDismissed": true,
   "providerDisplayNamesMigrated": true,
   "environmentName": "local",
+  "secretProviders": {"local": {}},
+  "observability": {"local": "private"},
   "mcpServers": {"local": {}},
   "usageLimitSources": ["private"]
 }
 JSON
-save configs/t3/settings.json
+save configs/t3/settings.json 2>"$work/warnings"
+# Only the unknown agentFeedback field is on neither list.
+[[ "$(grep -c "on neither list and were not saved" "$work/warnings")" == 1 ]]
+grep -q "under .agentFeedback are on neither list" "$work/warnings"
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "missing flags" unless s["threadGroupsEnabled"] && s["guestSharingEnabled"]
@@ -54,7 +59,7 @@ save configs/t3/settings.json
   abort "private data" if s.key?("mcpServers") || s.key?("usageLimitSources")
   abort "missing server settings" unless s["autoUpdateProviders"] && s["requireConnectDeviceApproval"] && s["githubStarPromptDismissed"]
   abort "missing usage access" unless s.dig("providerInstances", "codex", "usageAccess") == "allowed"
-  abort "leaked server state" if s.key?("providerDisplayNamesMigrated") || s.key?("environmentName")
+  abort "leaked server state" if %w[providerDisplayNamesMigrated environmentName secretProviders observability].any? { |key| s.key?(key) }
 ' "$work/saved.json" "$work/live.json"
 
 echo '{}' >"$work/live.json"
@@ -64,6 +69,7 @@ save configs/t3/settings.json
   abort "partial model" if s.key?("fallbackModelSelection")
   abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
   abort "missing server resets" unless s["autoUpdateProviders"] == false && s["requireConnectDeviceApproval"] == false
+  abort "missing switch resets" unless s["reviewGuidesEnabled"] == false && s.dig("storageCleanup", "worktreeOnMerge") == false
   abort "created an instance" if s.fetch("providerInstances", {}).any? { |_, i| i.key?("driver") || i.key?("usageAccess") }
   abort "bad defaults" unless s["workflowSkippedRunsKept"] == 500 && s["worktreesDirectory"] == "" && s["agentFeedback"] == {"mode" => "off"}
 ' "$work/saved.json"

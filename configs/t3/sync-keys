@@ -24,13 +24,14 @@ public .providerModelPreferences.opencode.hiddenModels
 public .providerModelPreferences.opencode.modelOrder
 public .providerModelPreferences.antigravity.hiddenModels
 public .providerModelPreferences.antigravity.modelOrder
-public .reviewGuidesEnabled
+public .reviewGuidesEnabled = false
 public .reviewGuideModelSelection.instanceId
 public .reviewGuideModelSelection.model
 public .reviewGuideModelSelection.options
 public .promptSuggestionsEnabled = true
-# usageAccess lets T3 read a provider's usage. It has no default: on a host
-# without the instance, a default would create one with no driver.
+# usageAccess lets T3 read a provider's usage. T3 writes "denied" too, so it
+# needs no default; on a host without the instance, a default would create
+# one with no driver.
 public .providerInstances.codex.driver
 public .providerInstances.codex.usageAccess
 # One host's launch string can omit the shared proxy override.
@@ -75,10 +76,12 @@ public .enableDeviceSupport = false
 public .enableAgentDeviceAccess = false
 private .deviceHosts
 private .deviceOnboardingCompleted
+private .easDeviceHosts
+private .simlockDeviceHosts
 
 # Threads, worktrees, and Git
 public .defaultThreadEnvMode
-public .defaultAutoPull
+public .defaultAutoPull = false
 public .automaticGitFetchInterval
 public .pullRequestMergeMethod
 public .removeAgentCreditsOnMerge = false
@@ -87,17 +90,17 @@ private .previousWorktreesDirectories
 public .sourceControlWritingStyle.mode
 public .storageCleanup.worktreeAfterDays
 public .storageCleanup.worktreeSettledAfterDays
-public .storageCleanup.worktreeOnMerge
-public .storageCleanup.worktreeOnDelete
-public .storageCleanup.worktreeUnchanged
+public .storageCleanup.worktreeOnMerge = false
+public .storageCleanup.worktreeOnDelete = false
+public .storageCleanup.worktreeUnchanged = false
 public .compactIdleThreads
 public .idleCompaction
-public .snoozeLimitedThreads
-public .autoResumeLimitedThreads
+public .snoozeLimitedThreads = false
+public .autoResumeLimitedThreads = false
 public .snoozePresets
 public .sidebarAutoSettleAfterDays
-public .sidebarAutoSettleKeepPullRequests
-public .projectSettingsFolded
+public .sidebarAutoSettleKeepPullRequests = false
+public .projectSettingsFolded = false
 
 # Background work
 public .backgroundActivity.schemaVersion
@@ -119,11 +122,19 @@ private .usageLimitSources
 # Private: project IDs and commands differ on each machine.
 private .projectScriptOverrides
 private .projectSettingsOverrides
+private .projectAgentBrowserAccessOverrides
+private .projectAutoPullOverrides
 # Private: who can reach this server.
 private .linkedEnvironmentsEnabled
 private .mcpServers
+# Private: credentials and the source control accounts of each machine.
+private .cloudSpeechCredentials
+private .secretProviders
+private .sourceControlHosts
+private .observability
 # Private: system settings of each machine.
 private .cursorKeychainUsageEnabled
 private .environmentIcon
 private .environmentName
+private .addProjectBaseDirectory
 private .speechAcceleration
