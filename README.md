@@ -206,8 +206,9 @@ machine has merged the current repository file. A merge never removes a key.
 A key that you delete in an app stays on the other machines, and a later save
 from one of them puts it back. Delete it on every machine, or mark it private.
 
-T3 shares model and provider choices, thread, worktree, Git and background
-settings, and all current Labs controls. Server settings use
+T3 shares model and provider choices, provider usage access and CLI
+auto-updates, device approval for T3 Connect, thread, worktree, Git and
+background settings, and all current Labs controls. Server settings use
 `configs/t3/sync-keys`. Desktop Labs controls use `configs/t3/client/sync-keys`.
 When T3 adds a control, list it in the matching file. A rule such as
 `public .workflowsEnabled = false` supplies the value T3 omits on reset
@@ -217,7 +218,8 @@ The Guest links and MCP gateway switches travel with Labs. The Devices and
 Agents can use devices switches also sync. When both are on, new agent sessions
 can control available devices. Each machine keeps its own device hosts,
 onboarding state, connections, server definitions, proxy credentials,
-project overrides, linked environments and Keychain settings.
+project overrides, linked environments, Keychain settings, environment name
+and one-time migration state.
 
 On the MacBook, a login job from its fleet host folder saves T3's public
 settings for you. Each minute it checks `settings.json` and

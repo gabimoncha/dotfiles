@@ -29,22 +29,30 @@ public .reviewGuideModelSelection.instanceId
 public .reviewGuideModelSelection.model
 public .reviewGuideModelSelection.options
 public .promptSuggestionsEnabled = true
+# usageAccess lets T3 read a provider's usage. It has no default: on a host
+# without the instance, a default would create one with no driver.
 public .providerInstances.codex.driver
+public .providerInstances.codex.usageAccess
 # One host's launch string can omit the shared proxy override.
 managed .providerInstances.codex.config.launchArgs
 public .providerInstances.codex.config.customModels
 public .providerInstances.claudeAgent.driver
+public .providerInstances.claudeAgent.usageAccess
 public .providerInstances.claudeAgent.config.customModels
 public .providerInstances.cursor.driver
+public .providerInstances.cursor.usageAccess
 public .providerInstances.cursor.displayName
 public .providerInstances.cursor.enabled
 public .providerInstances.pi.driver
+public .providerInstances.pi.usageAccess
 public .providerInstances.pi.displayName
 public .providerInstances.pi.enabled
 public .providerInstances.opencode.driver
+public .providerInstances.opencode.usageAccess
 public .providerInstances.opencode.displayName
 public .providerInstances.opencode.enabled
 public .providerInstances.antigravity.driver
+public .providerInstances.antigravity.usageAccess
 public .providerInstances.antigravity.enabled
 private .providerInstances.codex.config.binaryPath
 private .providerInstances.codex.config.homePath
@@ -98,6 +106,14 @@ public .backgroundActivityProfile
 public .providerHealthRefreshInterval
 private .backgroundActivity.overrides
 
+# Server. T3 omits defaults, so save them explicitly to reset other hosts.
+public .autoUpdateProviders = false
+public .requireConnectDeviceApproval = false
+# A dismissed prompt stays dismissed on every host.
+public .githubStarPromptDismissed
+# Private: each server runs its own one-time migration.
+private .providerDisplayNamesMigrated
+
 # Private: the proxy URL and its management key.
 private .usageLimitSources
 # Private: project IDs and commands differ on each machine.
@@ -109,4 +125,5 @@ private .mcpServers
 # Private: system settings of each machine.
 private .cursorKeychainUsageEnabled
 private .environmentIcon
+private .environmentName
 private .speechAcceleration

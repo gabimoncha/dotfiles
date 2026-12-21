@@ -25,7 +25,12 @@ cat >"$work/live.json" <<'JSON'
   "guestSharingEnabled": true,
   "workflowSkippedRunsKept": 0,
   "agentFeedback": {"mode": "auto", "local": "private"},
-  "providerInstances": {"codex": {"config": {"launchArgs": "local"}}},
+  "providerInstances": {"codex": {"usageAccess": "allowed", "config": {"launchArgs": "local"}}},
+  "autoUpdateProviders": true,
+  "requireConnectDeviceApproval": true,
+  "githubStarPromptDismissed": true,
+  "providerDisplayNamesMigrated": true,
+  "environmentName": "local",
   "mcpServers": {"local": {}},
   "usageLimitSources": ["private"]
 }
@@ -47,6 +52,9 @@ save configs/t3/settings.json
   abort "wrong feedback" unless s["agentFeedback"] == {"mode" => "auto"}
   abort "lost provider" unless s.dig("providerInstances", "codex", "config", "launchArgs").to_s.include?("cliproxyapi")
   abort "private data" if s.key?("mcpServers") || s.key?("usageLimitSources")
+  abort "missing server settings" unless s["autoUpdateProviders"] && s["requireConnectDeviceApproval"] && s["githubStarPromptDismissed"]
+  abort "missing usage access" unless s.dig("providerInstances", "codex", "usageAccess") == "allowed"
+  abort "leaked server state" if s.key?("providerDisplayNamesMigrated") || s.key?("environmentName")
 ' "$work/saved.json" "$work/live.json"
 
 echo '{}' >"$work/live.json"
@@ -55,6 +63,8 @@ save configs/t3/settings.json
   s = JSON.parse(File.read(ARGV.first))
   abort "partial model" if s.key?("fallbackModelSelection")
   abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
+  abort "missing server resets" unless s["autoUpdateProviders"] == false && s["requireConnectDeviceApproval"] == false
+  abort "created an instance" if s.fetch("providerInstances", {}).any? { |_, i| i.key?("driver") || i.key?("usageAccess") }
   abort "bad defaults" unless s["workflowSkippedRunsKept"] == 500 && s["worktreesDirectory"] == "" && s["agentFeedback"] == {"mode" => "off"}
 ' "$work/saved.json"
 echo '{"worktreesDirectory":"/private/path"}' >"$work/live.json"
