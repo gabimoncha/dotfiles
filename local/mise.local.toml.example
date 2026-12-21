@@ -1,0 +1,8 @@
+# Machine-local overrides of the root mise files. Copy this file to
+# mise.local.toml at the repository root, or add its entries to the one that
+# is there. Git ignores mise.local.toml. A local file replaces an entry with
+# the same target, so ./bin/link-dotfiles and `mise run dot:apply` keep these
+# links. See SHELL.md, "A local gh wrapper".
+[dotfiles]
+"~/bin/gh" = { source = "local/gh-wrapper", mode = "symlink", main_checkout = true }
+"~/bin/dotfiles-gh-real" = { source = "local/gh-wrapper", mode = "symlink", main_checkout = true }
