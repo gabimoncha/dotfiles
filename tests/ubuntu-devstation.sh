@@ -75,8 +75,11 @@ EOF
   # ffmpeg lists libx264 once the emulator layer is installed, as Ubuntu's does.
   cat >"${stubs}/ffmpeg" <<'EOF'
 #!/bin/bash
-[[ -f "${STUB_STATE}/ready-ubuntu-emulator" && -z "${STUB_NO_X264:-}" ]] || exit 0
-echo " V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)"
+[[ -f "${STUB_STATE}/ready-ubuntu-emulator" ]] || exit 0
+if [[ -z "${STUB_NO_X264:-}" ]]; then
+  echo " V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)"
+fi
+echo " V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)"
 EOF
   cat >"${stubs}/dagger" <<'EOF'
 #!/bin/bash
@@ -352,13 +355,17 @@ chmod +x "${world}/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
 run_world "${ready_env[@]}" STUB_LDD_MISSING=1 bash "$check_bin" emulator
 expect "check names missing emulator libraries" 1 'the emulator cannot load: libfake.so.1'
 
-# 16b. check: ffmpeg without libx264 fails, so T3 cannot stream the emulator.
+# 16b. check: ffmpeg with only libx264rgb fails, so T3 cannot stream the
+# emulator; so does a missing layer.
 setup_world
 make_ready
 run_world "${ready_env[@]}" STUB_NO_X264=1 bash "$check_bin" emulator
 expect "check needs ffmpeg with libx264" 1 "ffmpeg with the libx264 encoder is missing"
 run_world "${ready_env[@]}" bash "$check_bin" emulator
 expect "check passes ffmpeg with libx264" 0 "ffmpeg has the libx264 encoder"
+rm "${world}/state/ready-ubuntu-emulator"
+run_world "${ready_env[@]}" bash "$check_bin" emulator
+expect "check names the missing emulator layer" 1 "mise.ubuntu-emulator.toml packages are missing"
 
 # 17. check --project: the mise-pinned Dagger CLI, no analytics, no Cloud.
 setup_world

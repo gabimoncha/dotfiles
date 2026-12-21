@@ -72,6 +72,7 @@ save configs/t3/settings.json
   abort "partial model" if s.key?("fallbackModelSelection")
   abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
   abort "missing server resets" unless s["autoUpdateProviders"] == false && s["requireConnectDeviceApproval"] == false
+  abort "missing interval resets" unless s["automaticGitFetchInterval"] == 30000 && s["providerHealthRefreshInterval"] == 300000 && s.dig("backgroundActivity", "profile") == "balanced"
   abort "missing default resets" unless s["enableProviderUpdateChecks"] == true && s["defaultRuntimeMode"] == "full-access" && s.dig("storageCleanup", "worktreeKeepWhen") == "uncommitted-changes"
   abort "missing switch resets" unless s["reviewGuidesEnabled"] == false && s.dig("storageCleanup", "worktreeOnMerge") == false
   abort "created an instance" if s.fetch("providerInstances", {}).any? { |_, i| i.key?("driver") || i.key?("usageAccess") }

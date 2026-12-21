@@ -88,7 +88,7 @@ public .ghqCloneLayout = false
 public .branchNamingMode = "static"
 public .branchNamePrefix = "t3"
 public .defaultAutoPull = false
-public .automaticGitFetchInterval
+public .automaticGitFetchInterval = 30000
 public .pullRequestMergeMethod
 public .removeAgentCreditsOnMerge = false
 public-home .worktreesDirectory = ""
@@ -114,10 +114,12 @@ public .hideTaggedThreads = false
 private .hiddenThreadTags
 
 # Background work
+# The profile and its two intervals reset together: T3 reads a balanced
+# profile with other intervals as a custom one.
 public .backgroundActivity.schemaVersion = 1
 public .backgroundActivity.profile = "balanced"
 public .backgroundActivityProfile = "balanced"
-public .providerHealthRefreshInterval
+public .providerHealthRefreshInterval = 300000
 private .backgroundActivity.overrides
 
 # Server. T3 omits defaults, so save them explicitly to reset other hosts.
