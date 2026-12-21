@@ -7,7 +7,7 @@
 # On systemd, `daemon install` starts a stopped unit but leaves a running one
 # on the old node or CLI. So this script restarts a unit that ran before the
 # install. It reloads, enables, and restarts a unit that is not enabled,
-# loaded, and running the mise node and CLI.
+# loaded, and running the mise node and CLI since the file was written.
 # A Linux host without systemd, such as a container, runs the daemon as
 # the tokenburnmarket daemon in mise.container.toml instead. Exit 20 means
 # deferred: the step needs a terminal or a user session.
@@ -252,10 +252,15 @@ unit_active() { systemctl --user is-active --quiet tokenburnmarket 2>/dev/null; 
 # failed reload, enable, or restart after the file was written, leaves an old
 # daemon or none.
 unit_current() {
-  local pid arg want_cli
+  local pid arg want_cli started
   systemctl --user is-enabled --quiet tokenburnmarket 2>/dev/null || return 1
   [[ "$(systemctl --user show -p NeedDaemonReload --value tokenburnmarket 2>/dev/null)" != yes ]] || return 1
   unit_active || return 1
+  # A process that started before the file was written keeps the old settings,
+  # such as a changed environment, when a run stopped before its restart.
+  started="$(systemctl --user show --timestamp=unix -p ExecMainStartTimestamp --value tokenburnmarket 2>/dev/null)" || return 1
+  started="${started#@}"
+  [[ "$started" =~ ^[0-9]+$ && "$started" -ge "$(stat -c %Y "$service")" ]] || return 1
   pid="$(systemctl --user show -p MainPID --value tokenburnmarket 2>/dev/null)" || return 1
   [[ -n "$pid" && "$pid" != 0 ]] || return 1
   [[ "$(readlink -f "/proc/$pid/exe" 2>/dev/null)" == "$(readlink -f "$node")" ]] || return 1
@@ -301,6 +306,10 @@ if [[ "$dry_run" == 1 ]]; then
 fi
 
 connect_if_needed
+# During the browser sign-in, Restart=always can start a unit that was between
+# restarts on the old definition. Check again, because `daemon install` leaves
+# a running unit as it is.
+if [[ "$connected" == 0 && "$systemd" == 1 && "$current" != "$expected" ]] && unit_active; then restart_unit=1; fi
 if [[ "$current" != "$expected" ]]; then
   tbm daemon install
 elif [[ "$stale_unit" == 1 ]]; then
