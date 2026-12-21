@@ -25,12 +25,25 @@ cat >"$work/live.json" <<'JSON'
   "guestSharingEnabled": true,
   "workflowSkippedRunsKept": 0,
   "agentFeedback": {"mode": "auto", "local": "private"},
-  "providerInstances": {"codex": {"config": {"launchArgs": "local"}}},
+  "providerInstances": {"codex": {"usageAccess": "allowed", "config": {"launchArgs": "local"}}},
+  "autoUpdateProviders": true,
+  "requireConnectDeviceApproval": true,
+  "githubStarPromptDismissed": true,
+  "providerDisplayNamesMigrated": true,
+  "projectSettingsFolded": true,
+  "environmentName": "local",
+  "secretProviders": {"local": {}},
+  "observability": {"local": "private"},
+  "disabledSkills": ["private"],
+  "speechModelId": "local",
   "mcpServers": {"local": {}},
   "usageLimitSources": ["private"]
 }
 JSON
-save configs/t3/settings.json
+save configs/t3/settings.json 2>"$work/warnings"
+# Only the unknown agentFeedback field is on neither list.
+[[ "$(grep -c "on neither list and were not saved" "$work/warnings")" == 1 ]]
+grep -q "under .agentFeedback are on neither list" "$work/warnings"
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "missing flags" unless s["threadGroupsEnabled"] && s["guestSharingEnabled"]
@@ -47,6 +60,9 @@ save configs/t3/settings.json
   abort "wrong feedback" unless s["agentFeedback"] == {"mode" => "auto"}
   abort "lost provider" unless s.dig("providerInstances", "codex", "config", "launchArgs").to_s.include?("cliproxyapi")
   abort "private data" if s.key?("mcpServers") || s.key?("usageLimitSources")
+  abort "missing server settings" unless s["autoUpdateProviders"] && s["requireConnectDeviceApproval"] && s["githubStarPromptDismissed"]
+  abort "missing usage access" unless s.dig("providerInstances", "codex", "usageAccess") == "allowed"
+  abort "leaked server state" if %w[providerDisplayNamesMigrated projectSettingsFolded environmentName secretProviders observability disabledSkills speechModelId].any? { |key| s.key?(key) }
 ' "$work/saved.json" "$work/live.json"
 
 echo '{}' >"$work/live.json"
@@ -55,6 +71,11 @@ save configs/t3/settings.json
   s = JSON.parse(File.read(ARGV.first))
   abort "partial model" if s.key?("fallbackModelSelection")
   abort "missing device resets" unless s["enableDeviceSupport"] == false && s["enableAgentDeviceAccess"] == false
+  abort "missing server resets" unless s["autoUpdateProviders"] == false && s["requireConnectDeviceApproval"] == false
+  abort "missing interval resets" unless s["automaticGitFetchInterval"] == 30000 && s["providerHealthRefreshInterval"] == 300000 && s.dig("backgroundActivity", "profile") == "balanced"
+  abort "missing default resets" unless s["enableProviderUpdateChecks"] == true && s["defaultRuntimeMode"] == "full-access" && s.dig("storageCleanup", "worktreeKeepWhen") == "uncommitted-changes"
+  abort "missing switch resets" unless s["reviewGuidesEnabled"] == false && s.dig("storageCleanup", "worktreeOnMerge") == false
+  abort "created an instance" if s.fetch("providerInstances", {}).any? { |_, i| i.key?("driver") || i.key?("usageAccess") }
   abort "bad defaults" unless s["workflowSkippedRunsKept"] == 500 && s["worktreesDirectory"] == "" && s["agentFeedback"] == {"mode" => "off"}
 ' "$work/saved.json"
 echo '{"worktreesDirectory":"/private/path"}' >"$work/live.json"

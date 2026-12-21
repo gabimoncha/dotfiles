@@ -38,15 +38,15 @@ its own.
 
 ## Steps
 
-| Step          | What changes                                                                                                                                                                                      | Owner                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `android-usb` | Installs `android-sdk-platform-tools-common`, which adds the udev rules (`51-android.rules`). Reloads udev when the rules are new. Adds you to `plugdev`.                                         | `mise.ubuntu-android.toml`, then the script for the group                            |
-| `kvm`         | Checks for VT-x or AMD-V and `/dev/kvm`. Ensures the account belongs to `kvm` so access survives desktop logout.                                                                                  | the script                                                                           |
-| `emulator`    | Installs `system-images;android-37.0;google_apis;x86_64` into `ANDROID_HOME`. Creates the `devstation-api37` AVD.                                                                                 | the script, through `sdkmanager` and `avdmanager`, as `install-mobile-dev` uses them |
-| `docker`      | Adds Docker's apt repository with a pinned key fingerprint. Installs pinned Docker Engine packages. Starts and enables `docker` and `containerd`. Adds no group unless you pass `--docker-group`. | `mise.ubuntu-docker.toml`                                                            |
+| Step          | What changes                                                                                                                                                                                      | Owner                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `android-usb` | Installs `android-sdk-platform-tools-common`, which adds the udev rules (`51-android.rules`). Reloads udev when the rules are new. Adds you to `plugdev`.                                         | `mise.ubuntu-android.toml`, then the script for the group                                                              |
+| `kvm`         | Checks for VT-x or AMD-V and `/dev/kvm`. Ensures the account belongs to `kvm` so access survives desktop logout.                                                                                  | the script                                                                                                             |
+| `emulator`    | Installs `ffmpeg`, whose libx264 encoder T3 uses to stream the emulator. Installs `system-images;android-37.0;google_apis;x86_64` into `ANDROID_HOME`. Creates the `devstation-api37` AVD.        | `mise.ubuntu-emulator.toml`, then the script, through `sdkmanager` and `avdmanager`, as `install-mobile-dev` uses them |
+| `docker`      | Adds Docker's apt repository with a pinned key fingerprint. Installs pinned Docker Engine packages. Starts and enables `docker` and `containerd`. Adds no group unless you pass `--docker-group`. | `mise.ubuntu-docker.toml`                                                                                              |
 
-mise applies the two opt-in layers with `MISE_ENV=ubuntu-android` or
-`MISE_ENV=ubuntu-docker` and `mise bootstrap --only packages,services`. The
+mise applies the three opt-in layers with `MISE_ENV=ubuntu-android`,
+`MISE_ENV=ubuntu-emulator`, or `MISE_ENV=ubuntu-docker` and `mise bootstrap --only packages,services`. The
 layer is the only env that mise loads, so no role file loads with it. mise
 also loads `mise.toml` and `mise.linux.toml`; setup has already installed
 their packages. `./bin/repo-mise bootstrap status` does not show these layers.

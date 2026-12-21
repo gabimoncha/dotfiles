@@ -1,0 +1,11 @@
+# Opt-in layer for a native Ubuntu Desktop devstation: what the Android
+# emulator needs besides the SDK. No role loads this file.
+# bin/install-ubuntu-devstation emulator applies it with
+# MISE_ENV=ubuntu-emulator, and bin/check-ubuntu-devstation reads its status.
+# See apps/ubuntu-devstation.md.
+
+[bootstrap.packages]
+# T3 streams the emulator's screen with ffmpeg's libx264 encoder. Without it,
+# opening the emulator in T3 fails with "Android emulator video needs working
+# ffmpeg with the libx264 encoder". Ubuntu 26.04's ffmpeg has libx264.
+"apt:ffmpeg" = "latest"

@@ -701,6 +701,7 @@
   "providerInstances": {
     "codex": {
       "driver": "codex",
+      "usageAccess": "allowed",
       "config": {
         "launchArgs": "-c thread_unload_delay_secs=60 -c 'model_provider=\"cliproxyapi\"'",
         "customModels": [
@@ -710,6 +711,7 @@
     },
     "claudeAgent": {
       "driver": "claudeAgent",
+      "usageAccess": "allowed",
       "config": {
         "customModels": [
 
@@ -718,21 +720,25 @@
     },
     "cursor": {
       "driver": "cursor",
+      "usageAccess": "allowed",
       "displayName": "Grok Build",
       "enabled": true
     },
     "pi": {
       "driver": "pi",
+      "usageAccess": "allowed",
       "displayName": "Pi",
       "enabled": true
     },
     "opencode": {
       "driver": "opencode",
+      "usageAccess": "allowed",
       "displayName": "OpenCode",
       "enabled": true
     },
     "antigravity": {
       "driver": "antigravity",
+      "usageAccess": "allowed",
       "enabled": true
     }
   },
@@ -750,15 +756,23 @@
   "enableDeviceSupport": true,
   "enableAgentDeviceAccess": true,
   "defaultThreadEnvMode": "worktree",
+  "defaultRuntimeMode": "full-access",
+  "responseStreamingMode": "paragraph",
+  "newWorktreesStartFromOrigin": true,
+  "ghqCloneLayout": false,
+  "branchNamingMode": "static",
+  "branchNamePrefix": "t3",
   "defaultAutoPull": true,
   "automaticGitFetchInterval": 15000,
   "pullRequestMergeMethod": "squash",
   "removeAgentCreditsOnMerge": true,
   "worktreesDirectory": "~/devroot/worktrees",
   "sourceControlWritingStyle": {
-    "mode": "conventional_commits"
+    "mode": "conventional_commits",
+    "followChangeRequestTemplates": true
   },
   "storageCleanup": {
+    "worktreeKeepWhen": "uncommitted-changes",
     "worktreeAfterDays": 15,
     "worktreeSettledAfterDays": 5,
     "worktreeOnMerge": true,
@@ -804,11 +818,20 @@
   ],
   "sidebarAutoSettleAfterDays": 28,
   "sidebarAutoSettleKeepPullRequests": true,
-  "projectSettingsFolded": true,
+  "sidebarAutoSettleOnMerge": true,
+  "hideTaggedThreads": false,
   "backgroundActivity": {
     "schemaVersion": 1,
     "profile": "performance"
   },
   "backgroundActivityProfile": "performance",
-  "providerHealthRefreshInterval": 60000
+  "providerHealthRefreshInterval": 60000,
+  "autoUpdateProviders": true,
+  "enableProviderUpdateChecks": true,
+  "continueThreadsAfterServerUpdate": true,
+  "keepAwakeWhileAgentsWork": true,
+  "enableAgentBrowserAccess": true,
+  "enablePreviewTunnel": true,
+  "requireConnectDeviceApproval": true,
+  "githubStarPromptDismissed": true
 }

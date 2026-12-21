@@ -24,27 +24,36 @@ public .providerModelPreferences.opencode.hiddenModels
 public .providerModelPreferences.opencode.modelOrder
 public .providerModelPreferences.antigravity.hiddenModels
 public .providerModelPreferences.antigravity.modelOrder
-public .reviewGuidesEnabled
+public .reviewGuidesEnabled = false
 public .reviewGuideModelSelection.instanceId
 public .reviewGuideModelSelection.model
 public .reviewGuideModelSelection.options
 public .promptSuggestionsEnabled = true
+# usageAccess lets T3 read a provider's usage. T3 writes "denied" too, so it
+# needs no default; on a host without the instance, a default would create
+# one with no driver.
 public .providerInstances.codex.driver
+public .providerInstances.codex.usageAccess
 # One host's launch string can omit the shared proxy override.
 managed .providerInstances.codex.config.launchArgs
 public .providerInstances.codex.config.customModels
 public .providerInstances.claudeAgent.driver
+public .providerInstances.claudeAgent.usageAccess
 public .providerInstances.claudeAgent.config.customModels
 public .providerInstances.cursor.driver
+public .providerInstances.cursor.usageAccess
 public .providerInstances.cursor.displayName
 public .providerInstances.cursor.enabled
 public .providerInstances.pi.driver
+public .providerInstances.pi.usageAccess
 public .providerInstances.pi.displayName
 public .providerInstances.pi.enabled
 public .providerInstances.opencode.driver
+public .providerInstances.opencode.usageAccess
 public .providerInstances.opencode.displayName
 public .providerInstances.opencode.enabled
 public .providerInstances.antigravity.driver
+public .providerInstances.antigravity.usageAccess
 public .providerInstances.antigravity.enabled
 private .providerInstances.codex.config.binaryPath
 private .providerInstances.codex.config.homePath
@@ -67,46 +76,98 @@ public .enableDeviceSupport = false
 public .enableAgentDeviceAccess = false
 private .deviceHosts
 private .deviceOnboardingCompleted
+private .easDeviceHosts
+private .simlockDeviceHosts
 
 # Threads, worktrees, and Git
 public .defaultThreadEnvMode
-public .defaultAutoPull
-public .automaticGitFetchInterval
+public .defaultRuntimeMode = "full-access"
+public .responseStreamingMode = "paragraph"
+public .newWorktreesStartFromOrigin = true
+public .ghqCloneLayout = false
+public .branchNamingMode = "static"
+public .branchNamePrefix = "t3"
+public .defaultAutoPull = false
+public .automaticGitFetchInterval = 30000
 public .pullRequestMergeMethod
 public .removeAgentCreditsOnMerge = false
 public-home .worktreesDirectory = ""
 private .previousWorktreesDirectories
-public .sourceControlWritingStyle.mode
+public .sourceControlWritingStyle.mode = "repo_conventions"
+public .sourceControlWritingStyle.followChangeRequestTemplates = true
+public .storageCleanup.worktreeKeepWhen = "uncommitted-changes"
 public .storageCleanup.worktreeAfterDays
 public .storageCleanup.worktreeSettledAfterDays
-public .storageCleanup.worktreeOnMerge
-public .storageCleanup.worktreeOnDelete
-public .storageCleanup.worktreeUnchanged
+public .storageCleanup.worktreeOnMerge = false
+public .storageCleanup.worktreeOnDelete = false
+public .storageCleanup.worktreeUnchanged = false
 public .compactIdleThreads
 public .idleCompaction
-public .snoozeLimitedThreads
-public .autoResumeLimitedThreads
+public .snoozeLimitedThreads = false
+public .autoResumeLimitedThreads = false
 public .snoozePresets
 public .sidebarAutoSettleAfterDays
-public .sidebarAutoSettleKeepPullRequests
-public .projectSettingsFolded
+public .sidebarAutoSettleKeepPullRequests = false
+public .sidebarAutoSettleOnMerge = true
+public .hideTaggedThreads = false
+# Private: tag names can name private work.
+private .hiddenThreadTags
 
 # Background work
-public .backgroundActivity.schemaVersion
-public .backgroundActivity.profile
-public .backgroundActivityProfile
-public .providerHealthRefreshInterval
+# The profile and its two intervals reset together: T3 reads a balanced
+# profile with other intervals as a custom one.
+public .backgroundActivity.schemaVersion = 1
+public .backgroundActivity.profile = "balanced"
+public .backgroundActivityProfile = "balanced"
+public .providerHealthRefreshInterval = 300000
 private .backgroundActivity.overrides
+
+# Server. T3 omits defaults, so save them explicitly to reset other hosts.
+public .autoUpdateProviders = false
+public .enableProviderUpdateChecks = true
+public .continueThreadsAfterServerUpdate = true
+public .keepAwakeWhileAgentsWork = true
+public .enableAgentBrowserAccess = true
+public .enablePreviewTunnel = true
+public .requireConnectDeviceApproval = false
+# A dismissed prompt stays dismissed on every host.
+public .githubStarPromptDismissed
+# Private: each server runs its own one-time migrations.
+private .providerDisplayNamesMigrated
+private .projectSettingsFolded
 
 # Private: the proxy URL and its management key.
 private .usageLimitSources
 # Private: project IDs and commands differ on each machine.
 private .projectScriptOverrides
 private .projectSettingsOverrides
+private .projectAgentBrowserAccessOverrides
+private .projectAutoPullOverrides
+# Private: script commands can name local paths.
+private .defaultProjectScripts
+private .codexMcpToolApprovals
 # Private: who can reach this server.
 private .linkedEnvironmentsEnabled
 private .mcpServers
+# Private: skill and MCP server names can name private work.
+private .disabledSkills
+private .disabledAgentMcpServers
+private .dismissedMcpSignIns
+# Private: credentials and the source control accounts of each machine.
+private .cloudSpeechCredentials
+private .secretProviders
+private .sourceControlHosts
+private .observability
+private .textGenerators
 # Private: system settings of each machine.
 private .cursorKeychainUsageEnabled
 private .environmentIcon
+private .environmentName
+private .offeredSourceControlProviders
+private .addProjectBaseDirectory
+# Private: speech runs on each machine's own hardware and words.
 private .speechAcceleration
+private .speechModelId
+private .speechModelUnloadTimeout
+private .speechProjectCustomWords
+private .speechPostProcessingModelSelection

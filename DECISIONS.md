@@ -640,7 +640,8 @@ server configuration stay outside Git. Fleet's `extras/shell-secrets` merges
 `~/bin/codex` wrapper is needed.
 T3's shared launch arguments select the proxy. The global Codex provider stays
 `openai` so the desktop app can use ChatGPT sign-in. T3 shares only the default
-Codex instance's driver and launch arguments; its other state stays local.
+Codex instance's driver, launch arguments, custom models, and usage access;
+its other state stays local.
 Claude uses private native `env` settings.
 See [NAS agent proxy](apps/remote-development.md#nas-agent-proxy).
 
