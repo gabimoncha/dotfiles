@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# A machine-local step before the GitHub CLI, such as a helper that unlocks a
+# separate keyring on a headless Linux devstation. Copy this file to
+# local/gh-wrapper, replace UNLOCK_HELPER, and run chmod 700 on the copy.
+# local/mise.local.toml.example links ~/bin/gh and ~/bin/dotfiles-gh-real
+# here. The link name selects the managed script in configs/gh to run.
+set -euo pipefail
+name="${0##*/}"
+case "$name" in
+  gh | dotfiles-gh-real) ;;
+  *)
+    printf 'gh-wrapper: run it as ~/bin/gh or ~/bin/dotfiles-gh-real\n' >&2
+    exit 64
+    ;;
+esac
+# ~/.config/mise links into the dotfiles checkout, wherever it is.
+dotfiles_root="${DOTFILES_ROOT:-$(cd -P "${HOME}/.config/mise" 2>/dev/null && cd ../../.. && pwd || true)}"
+[[ -x "${dotfiles_root}/configs/gh/${name}" ]] || {
+  printf 'gh-wrapper: no configs/gh/%s; set DOTFILES_ROOT or run ./bin/link-dotfiles\n' "$name" >&2
+  exit 1
+}
+# The helper does its step and then runs its arguments: exec "$@".
+exec "${HOME}/bin/UNLOCK_HELPER" "${dotfiles_root}/configs/gh/${name}" "$@"

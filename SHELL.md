@@ -27,6 +27,39 @@ Edit the copy with tab-separated values. `default` selects the usual account;
 the shared Git directory. `gh auth` and explicit `GH_TOKEN`/`GITHUB_TOKEN`
 bypass routing. Git push/pull use SSH configuration independently.
 
+### A local gh wrapper
+
+A host can run its own step before the GitHub CLI, for example a headless
+Linux devstation that unlocks a separate keyring. Put the wrapper in `local/`
+and link both `~/bin/gh` and `~/bin/dotfiles-gh-real` to it from the ignored
+`mise.local.toml` at the repository root:
+
+```bash
+cp local/gh-wrapper.example local/gh-wrapper
+chmod 700 local/gh-wrapper
+cp local/mise.local.toml.example mise.local.toml
+./bin/link-dotfiles --dry-run
+```
+
+If `mise.local.toml` exists, add the two entries to it instead. mise lets a
+local file replace an entry with the same target, so setup,
+`./bin/link-dotfiles`, and `mise run dot:apply` keep the links. A host without
+the file keeps the links to `configs/gh`. The wrapper runs `configs/gh/gh` or
+`configs/gh/dotfiles-gh-real` after its step, so routing, the token lookup of
+mise, and `bin/auth-setup` work as before.
+
+mise tasks and `mise exec` put mise's own gh ahead of `~/bin` on `PATH`, so
+they skip the wrapper. Setup's `gh_extensions` step runs such a task. Send
+them through the wrapper with a
+[command wrapper](https://mise.jdx.dev/dev-tools/shims.html#command-wrappers)
+in the ignored `configs/mise/config/config.local.toml` of the main checkout,
+then run `mise reshim`:
+
+```toml
+[wrappers]
+gh = "{{ env.HOME }}/bin/gh"
+```
+
 ## Command helpers
 
 Run `use-my-mac` (or `help`) for the searchable command menu. It copies commands

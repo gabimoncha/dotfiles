@@ -437,6 +437,16 @@ mise install. SSH readiness is a separate check.
 
 Git identity, SSH identity, and API account routing stay separate and local.
 
+A host that needs a step before gh, such as a headless Linux devstation that
+unlocks a separate keyring, links `~/bin/gh` and `~/bin/dotfiles-gh-real` to
+its own wrapper in `local/` from the ignored `mise.local.toml`. A more local
+mise file replaces a `[dotfiles]` entry with the same target (mise
+`docs/dotfiles.md`, "Where to declare dotfiles", and `docs/configuration.md`,
+"Config file locations", at the pinned tag), so `link-dotfiles` keeps the
+override and other hosts keep the links to `configs/gh`. A hook in
+`configs/gh/gh` would put one host's step in a script that every host runs, and
+`dotfiles-gh-real` would need the same hook. See SHELL.md.
+
 ### Commit signing
 
 Every Mac signs its commits with SSH, from `configs/git/macos.gitconfig`. The
