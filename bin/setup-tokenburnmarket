@@ -4,6 +4,8 @@
 # install` writes. A connected machine whose service file matches what `daemon
 # install` would write now is left alone. A changed service file, for example
 # after `mise up` moved node or the CLI, is written again without a new sign-in.
+# On systemd, `daemon install` starts a stopped unit but leaves a running one
+# on the old node or CLI, so this script restarts the unit after it.
 # A Linux host without systemd, such as a container, runs the daemon as
 # the tokenburnmarket daemon in mise.container.toml instead. Exit 20 means
 # deferred: the step needs a terminal or a user session.
@@ -247,6 +249,7 @@ if [[ "$dry_run" == 1 ]]; then
     printf 'Would install the daemon service: %s\n' "$service"
   elif [[ "$current" != "$expected" ]]; then
     printf 'Would rewrite the daemon service, which differs from the current definition: %s\n' "$service"
+    [[ "$(uname -s)" == Darwin ]] || echo 'Would restart the tokenburnmarket systemd unit.'
   fi
   exit 0
 fi
@@ -254,4 +257,11 @@ fi
 connect_if_needed
 if [[ "$current" != "$expected" ]]; then
   tbm daemon install
+  # On macOS, `daemon install` unloads and loads the LaunchAgent, which starts
+  # the new definition. On systemd it runs daemon-reload and enable --now,
+  # which leave a running unit on the old node or CLI until a restart.
+  if [[ "$(uname -s)" != Darwin ]]; then
+    systemctl --user restart tokenburnmarket
+    echo 'Restarted the tokenburnmarket systemd unit.'
+  fi
 fi

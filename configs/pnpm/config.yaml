@@ -13,6 +13,9 @@ minimumReleaseAgeExclude:
   - "@types/bun"
   - fallow
   - react-doctor
+  # tokenburnmarket runs an exact ccusage release with npx, which can be newer
+  # than the delay.
+  - ccusage
   # The tools' binary packages. pnpm checks the packages of every platform,
   # not only this one, and stops on a blocked one.
   - "@tsrs/*"
@@ -20,6 +23,7 @@ minimumReleaseAgeExclude:
   - "@oxfmt/binding-*"
   - "@fallow-cli/*"
   - "@agent-browser/*"
+  - "@ccusage/*"
   # eas-cli adds new @expo packages in its releases.
   - eas-cli
   - "@expo/*"
