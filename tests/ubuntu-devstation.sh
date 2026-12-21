@@ -72,6 +72,12 @@ EOF
 #!/bin/bash
 echo "	libfake.so.1 => ${STUB_LDD_MISSING:+not found}"
 EOF
+  # ffmpeg lists libx264 once the emulator layer is installed, as Ubuntu's does.
+  cat >"${stubs}/ffmpeg" <<'EOF'
+#!/bin/bash
+[[ -f "${STUB_STATE}/ready-ubuntu-emulator" && -z "${STUB_NO_X264:-}" ]] || exit 0
+echo " V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)"
+EOF
   cat >"${stubs}/dagger" <<'EOF'
 #!/bin/bash
 echo "dagger v0.21.12"
@@ -133,6 +139,7 @@ in_world() {
 # Marks everything as installed, so the check passes.
 make_ready() {
   : >"${world}/state/ready-ubuntu-android"
+  : >"${world}/state/ready-ubuntu-emulator"
   : >"${world}/state/ready-ubuntu-docker"
   : >"${world}/51-android.rules"
   chmod 600 "${world}/kvm"
@@ -225,6 +232,7 @@ expect "dry run plans every step" 0 \
   'Applying mise.ubuntu-android.toml: mise bootstrap --only packages,services --dry-run' \
   'dry-run: would run: sudo usermod -aG plugdev tester' \
   'dry-run: would run: sudo usermod -aG kvm tester' \
+  'Applying mise.ubuntu-emulator.toml: mise bootstrap --only packages,services --dry-run' \
   'dry-run: would install system-images;android-37.0;google_apis;x86_64' \
   'dry-run: would create AVD devstation-api37' \
   'Applying mise.ubuntu-docker.toml: mise bootstrap --only packages,services --dry-run' \
@@ -304,6 +312,12 @@ else
   output="$(calls_text)"
   not_ok "emulator runs sdkmanager and avdmanager"
 fi
+if grep -qx "mise MISE_ENV=ubuntu-emulator bootstrap --only packages,services" "$calls"; then
+  ok "emulator applies the ffmpeg layer"
+else
+  output="$(calls_text)"
+  not_ok "emulator applies the ffmpeg layer"
+fi
 
 # 13. emulator without the SDK from setup stops.
 setup_world
@@ -337,6 +351,14 @@ printf '#!/bin/bash\n' >"${world}/sdk/emulator/qemu/linux-x86_64/qemu-system-x86
 chmod +x "${world}/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64"
 run_world "${ready_env[@]}" STUB_LDD_MISSING=1 bash "$check_bin" emulator
 expect "check names missing emulator libraries" 1 'the emulator cannot load: libfake.so.1'
+
+# 16b. check: ffmpeg without libx264 fails, so T3 cannot stream the emulator.
+setup_world
+make_ready
+run_world "${ready_env[@]}" STUB_NO_X264=1 bash "$check_bin" emulator
+expect "check needs ffmpeg with libx264" 1 "ffmpeg with the libx264 encoder is missing"
+run_world "${ready_env[@]}" bash "$check_bin" emulator
+expect "check passes ffmpeg with libx264" 0 "ffmpeg has the libx264 encoder"
 
 # 17. check --project: the mise-pinned Dagger CLI, no analytics, no Cloud.
 setup_world

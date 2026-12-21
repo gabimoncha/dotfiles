@@ -5,9 +5,10 @@
 # rerun continues after a failure. Run it as your normal user; it uses sudo
 # only for the system changes. Guide: apps/ubuntu-devstation.md.
 #
-# mise owns the system packages and services: mise.ubuntu-android.toml and
-# mise.ubuntu-docker.toml, applied with `mise bootstrap --only
-# packages,services`. Two needs have no mise feature, so this script does them:
+# mise owns the system packages and services: mise.ubuntu-android.toml,
+# mise.ubuntu-emulator.toml, and mise.ubuntu-docker.toml, applied with
+# `mise bootstrap --only packages,services`. Two needs have no mise feature,
+# so this script does them:
 # - Group membership of the current user. [bootstrap.users.<name>] takes a
 #   literal account name (mise 2026.12.6, docs/bootstrap/accounts.md), and
 #   this public repository names no accounts. [bootstrap.user] sets only the
@@ -39,7 +40,7 @@ Usage: ./bin/install-ubuntu-devstation [--dry-run] [--yes] [--docker-group] [ste
 Steps, in order (default: all): ${ubuntu_steps}
   android-usb   udev rules for Android phones, and the plugdev group
   kvm           the kvm group, so the emulator can use /dev/kvm
-  emulator      the ${ubuntu_system_image} image and the ${ubuntu_avd_name} AVD
+  emulator      ffmpeg for T3, the ${ubuntu_system_image} image, and the ${ubuntu_avd_name} AVD
   docker        Docker Engine from Docker's apt repository, at pinned versions
 
   --dry-run       show what would change; change nothing
@@ -146,6 +147,7 @@ step_emulator() {
     warn "Your ~/.androidrc does not turn off Android CLI metrics. Run ./bin/link-dotfiles first."
     return 1
   fi
+  apply_layer ubuntu-emulator || return 1
   if mobile_android_package_installed "$ubuntu_system_image"; then
     log "Android system image ${ubuntu_system_image} is installed"
   elif [[ "$dry_run" -eq 1 ]]; then

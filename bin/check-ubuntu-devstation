@@ -99,6 +99,16 @@ check_emulator() {
   else
     fail "the emulator cannot load: ${libs//$'\n'/ } (find the apt package with: dpkg -S <library>, or apt-file search)"
   fi
+  if ubuntu_layer_ready ubuntu-emulator; then
+    pass "mise.ubuntu-emulator.toml packages are installed"
+  else
+    fail "mise.ubuntu-emulator.toml packages are missing; run ./bin/install-ubuntu-devstation emulator"
+  fi
+  if ubuntu_ffmpeg_has_x264; then
+    pass "ffmpeg has the libx264 encoder that T3 uses for emulator video"
+  else
+    fail "ffmpeg with the libx264 encoder is missing; T3 cannot stream the emulator"
+  fi
   if ubuntu_emulator_accel_ok; then
     pass "emulator -accel-check: KVM is installed and usable"
   else

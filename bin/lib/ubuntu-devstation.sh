@@ -130,6 +130,15 @@ ubuntu_emulator_missing_libs() {
     awk '/=> not found/ { print $1 }' | sort -u
 }
 
+# T3 streams the emulator screen with ffmpeg's libx264 encoder.
+# The list is read whole first: with pipefail, grep -q could end the pipe early.
+ubuntu_ffmpeg_has_x264() {
+  local encoders
+  command -v ffmpeg >/dev/null 2>&1 || return 1
+  encoders="$(ffmpeg -hide_banner -encoders 2>/dev/null)" || return 1
+  grep -q "[[:space:]]libx264[[:space:]]" <<<"$encoders"
+}
+
 # emulator -accel-check prints "KVM (version N) is installed and usable."
 ubuntu_emulator_accel_ok() {
   local emulator
