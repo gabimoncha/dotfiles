@@ -6,7 +6,8 @@
 # after `mise up` moved node or the CLI, is written again without a new sign-in.
 # On systemd, `daemon install` starts a stopped unit but leaves a running one
 # on the old node or CLI. So this script restarts a unit that ran before the
-# install, and a unit whose process does not run the mise node and CLI.
+# install. It reloads, enables, and restarts a unit that is not enabled,
+# loaded, and running the mise node and CLI.
 # A Linux host without systemd, such as a container, runs the daemon as
 # the tokenburnmarket daemon in mise.container.toml instead. Exit 20 means
 # deferred: the step needs a terminal or a user session.
@@ -245,11 +246,15 @@ fi
 systemd=0
 [[ "$(uname -s)" == Darwin ]] || systemd=1
 unit_active() { systemctl --user is-active --quiet tokenburnmarket 2>/dev/null; }
-# True when the systemd unit runs, and its main process is node running the
-# mise CLI. `daemon install` does not restart a running unit, so a unit that
-# ran an old node or CLI, or a restart that failed, leaves an old daemon.
+# True when the systemd unit is enabled, loaded from the file on disk, and
+# runs, and its main process is node running the mise CLI. `daemon install`
+# does not restart a running unit. So a unit that ran an old node or CLI, or a
+# failed reload, enable, or restart after the file was written, leaves an old
+# daemon or none.
 unit_current() {
   local pid arg want_cli
+  systemctl --user is-enabled --quiet tokenburnmarket 2>/dev/null || return 1
+  [[ "$(systemctl --user show -p NeedDaemonReload --value tokenburnmarket 2>/dev/null)" != yes ]] || return 1
   unit_active || return 1
   pid="$(systemctl --user show -p MainPID --value tokenburnmarket 2>/dev/null)" || return 1
   [[ -n "$pid" && "$pid" != 0 ]] || return 1
@@ -272,28 +277,37 @@ if [[ "$connected" == 1 && "$current" == "$expected" && "$stale_unit" == 0 ]]; t
   exit 0
 fi
 
+# On macOS, `daemon install` unloads and loads the LaunchAgent, which starts
+# the new definition. On systemd it runs daemon-reload and enable --now: that
+# starts a stopped unit, and leaves a running one on the old node or CLI. A
+# unit that it starts runs a first sync at once, so of the units that it
+# installs, only one that ran before gets a restart.
+restart_unit="$stale_unit"
+if [[ "$systemd" == 1 && "$current" != "$expected" ]] && unit_active; then restart_unit=1; fi
+
 if [[ "$dry_run" == 1 ]]; then
   [[ "$connected" == 1 ]] || echo 'Would run tokenburnmarket connect (browser sign-in).'
   if [[ -z "$current" ]]; then
     printf 'Would install the daemon service: %s\n' "$service"
   elif [[ "$current" != "$expected" ]]; then
     printf 'Would rewrite the daemon service, which differs from the current definition: %s\n' "$service"
-    [[ "$systemd" == 0 ]] || ! unit_active || echo 'Would restart the tokenburnmarket systemd unit.'
   fi
-  [[ "$stale_unit" == 0 ]] || echo 'Would restart the tokenburnmarket systemd unit, which does not run the mise node and CLI.'
+  if [[ "$stale_unit" == 1 ]]; then
+    echo 'Would reload, enable, and restart the tokenburnmarket systemd unit: it is not enabled, loaded, and running the mise node and CLI.'
+  elif [[ "$restart_unit" == 1 ]]; then
+    echo 'Would restart the tokenburnmarket systemd unit.'
+  fi
   exit 0
 fi
 
 connect_if_needed
-restart_unit="$stale_unit"
 if [[ "$current" != "$expected" ]]; then
-  # On macOS, `daemon install` unloads and loads the LaunchAgent, which starts
-  # the new definition. On systemd it runs daemon-reload and enable --now:
-  # that starts a stopped unit, and leaves a running one on the old node or
-  # CLI. A unit that it starts runs a first sync at once, so only a unit that
-  # ran before gets a restart.
-  if [[ "$systemd" == 1 ]] && unit_active; then restart_unit=1; fi
   tbm daemon install
+elif [[ "$stale_unit" == 1 ]]; then
+  # The steps of `daemon install` after it writes the file, without a start,
+  # which the restart does.
+  systemctl --user daemon-reload
+  systemctl --user enable tokenburnmarket
 fi
 if [[ "$restart_unit" == 1 ]]; then
   systemctl --user restart tokenburnmarket
