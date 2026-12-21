@@ -11,6 +11,10 @@ minimumReleaseAge = 345600
 # installs as optional dependencies. bun skips a blocked optional package with
 # no error, and the tool then fails to start. The list has the packages for
 # macos-arm64 and linux-x64, the lockfile_platforms in config.toml.
+# ccusage is no mise tool, so only this list and configs/pnpm/config.yaml have
+# it. tokenburnmarket runs an exact release with `npx -y ccusage@<version>`, and
+# npx is bunx in shells (configs/npx/npx). Each tokenburnmarket release can
+# pin a ccusage that is newer than the delay, and its sync then fails.
 minimumReleaseAgeExcludes = [
   "cf",
   "workerd",
@@ -21,6 +25,9 @@ minimumReleaseAgeExcludes = [
   "agent-desktop",
   "agent-device",
   "tokenburnmarket",
+  "ccusage",
+  "@ccusage/ccusage-darwin-arm64",
+  "@ccusage/ccusage-linux-x64",
   "oxlint",
   "oxfmt",
   "tsrs",
