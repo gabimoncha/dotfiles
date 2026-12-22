@@ -76,12 +76,15 @@ run = '[ -z "$MISE_WATCH_FILES_GIT_REWRITTEN" ] || echo "The file entries change
 [settings.task]
 logs = true
 
+# lock --check fails when a lock misses a tool or a platform. It needs both
+# --global flags: without the second one, mise finds no tools to lock, and passes.
 [tasks.check]
 description = "Run the repository checks"
 run = [
   "git diff --check",
   "./bin/repo-mise --global tasks validate --errors-only",
   "./bin/repo-mise tasks validate --errors-only",
+  "./bin/repo-mise --global lock --global --check",
   "./bin/preflight",
 ]
 
