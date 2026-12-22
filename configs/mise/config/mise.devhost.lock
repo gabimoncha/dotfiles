@@ -550,10 +550,6 @@ checksum = "sha256:d57f7b2cf2860a2a848e3dd43cc4f5488e60050a7d62af1834da3ee43911d
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/openexr-3.5.5-h4ad5a54_0.conda"
 checksum = "sha256:e2500ae5c84a4a3c1c39180c0491312fb73155714718fa3c83ea5923e08dba49"
 
-[conda-packages.macos-arm64."openjdk-27.0.1.1-h2da27d0_1@c1b73878875fcef502c3d18f6926f84c"]
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/openjdk-27.0.1.1-h2da27d0_1.conda"
-checksum = "sha256:457509a2d322b37b45896f2e135cd46f965f2e69ab217396fd62c58972419f85"
-
 [conda-packages.macos-arm64."openjpeg-2.5.4-h4d1e80c_2@c1b73878875fcef502c3d18f6926f84c"]
 url = "https://conda.anaconda.org/conda-forge/osx-arm64/openjpeg-2.5.4-h4d1e80c_2.conda"
 checksum = "sha256:e71bd04b5d0e39f39a3c039d021d3b76cd65bee3032e7f859ab7082f0ace8be5"
@@ -823,22 +819,6 @@ conda_deps = [
     "ca-certificates-2026.11.20-hbd8a1cb_0@18d15a582b33db35de5b9b2165de46b2",
 ]
 
-[[tools."conda:bfg"]]
-version = "1.15.0"
-backend = "conda:bfg"
-specifiers = ["latest"]
-
-[tools."conda:bfg".options]
-channel = "conda-forge"
-
-[tools."conda:bfg"."platforms.macos-arm64"]
-checksum = "sha256:8c275da972576a72fcbae68d45985554b17077820e1d8ed5852e391475deae70"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/bfg-1.15.0-he2b1230_1.conda"
-conda_deps = [
-    "openjdk-27.0.1.1-h2da27d0_1@c1b73878875fcef502c3d18f6926f84c",
-    "libzlib-1.3.2-h8088a28_3@c1b73878875fcef502c3d18f6926f84c",
-]
-
 [[tools."conda:sox"]]
 version = "14.4.2"
 backend = "conda:sox"
@@ -957,21 +937,6 @@ checksum = "sha256:7caea447564405b3eb50cce2a89d314df07d1b7a67090dc4cc7c82eba7014
 url = "https://github.com/uutils/coreutils/releases/download/0.12.0/coreutils-0.12.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/uutils/coreutils/releases/assets/569200817"
 
-[[tools.direnv]]
-version = "2.38.2"
-backend = "aqua:direnv/direnv"
-specifiers = ["latest"]
-
-[tools.direnv."platforms.linux-x64"]
-checksum = "sha256:148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247"
-url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64"
-url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455476"
-
-[tools.direnv."platforms.macos-arm64"]
-checksum = "sha256:30443c413e74614a53deb90234e9c97661b1041a0f4aca601ceb482a578ae8b6"
-url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64"
-url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
-
 [[tools.exiftool]]
 version = "13.69"
 backend = "conda:exiftool"
@@ -998,16 +963,6 @@ url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1
 version = "2.243.0"
 backend = "gem:fastlane"
 specifiers = ["latest"]
-
-[[tools."github:OpenVPN/easy-rsa"]]
-version = "3.2.7"
-backend = "github:OpenVPN/easy-rsa"
-specifiers = ["latest"]
-
-[tools."github:OpenVPN/easy-rsa"."platforms.macos-arm64"]
-checksum = "sha256:308743bc9fe871b902d47dbe98d749daff3a05b27531684f02625ce7208d4598"
-url = "https://github.com/OpenVPN/easy-rsa/releases/download/v3.2.7/EasyRSA-3.2.7.tgz"
-url_api = "https://api.github.com/repos/OpenVPN/easy-rsa/releases/assets/574769291"
 
 [[tools."github:boyter/scc"]]
 version = "4.1.0"
@@ -1238,6 +1193,9 @@ version = "1.4.1"
 backend = "npm:agent-desktop"
 specifiers = ["latest"]
 
+[tools."npm:agent-desktop".options]
+allow_builds = '["agent-desktop"]'
+
 [[tools."npm:cf"]]
 version = "1.3.0"
 backend = "npm:cf"
@@ -1373,12 +1331,6 @@ uv = { path = "locks/mise.devhost/pypi-httpie/3.2.4~fc0fd710", digest = "sha256:
 
 [tools."pypi:httpie".options]
 python = "3.15"
-
-[[tools."pypi:tldr"]]
-version = "3.4.4"
-backend = "pypi:tldr"
-specifiers = ["latest"]
-uv = { path = "locks/mise.devhost/pypi-tldr/3.4.4", digest = "sha256:dd160aa916ddd49c28b59a57965d8c65b1eef78f6439b47e2e31a5e2c8ae203a" }
 
 [[tools.python]]
 version = "3.15.3"

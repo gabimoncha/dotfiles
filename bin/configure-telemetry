@@ -55,15 +55,71 @@ telemetry_command() {
   else printf 'Configured %s telemetry\n' "$name"; fi
 }
 
-# Cursor's files are JSON with comments. mise can merge those since 2026.10.22
-# (format = "jsonc"), but this script still edits them with Ruby.
+# Set the keys of SOURCE in TARGET, a JSON file with comments, with a mise merge
+# entry (format = "jsonc"). The entry is not in mise.macos.toml, because
+# bin/link-dotfiles runs before the app is installed, and one broken Cursor
+# file would stop it. A mise merge writes in place, refuses a link, and keeps no
+# backup ("Set keys in a config file" and "Conflicts and removal" in
+# docs/dotfiles/edits.md). So mise edits a copy in a private folder, and this
+# function backs up the old file and renames the result over it.
+# Runs in a subshell, so the cleanup trap stays here.
+telemetry_merge() (
+  target="$1" source="$2"
+  mise_bin="${MISE_INSTALL_PATH:-$HOME/.local/bin/mise}"
+  if ! mise_at_pin "$mise_bin"; then
+    printf '%s is missing or older than mise %s. Run ./bin/install-standalone mise.\n' "$mise_bin" "$pinned_mise_version" >&2
+    exit 1
+  fi
+  if [[ -L "$target" ]]; then target="$(standalone_realpath "$target")" || exit; fi
+  work="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-telemetry.XXXXXX")" || exit
+  new=""
+  trap 'rm -rf "$work"; [[ -z "$new" ]] || rm -f "$new"' EXIT
+  work="$(CDPATH='' cd -- "$work" && pwd -P)" || exit
+  cat "$source" >"$work/source" || exit
+  if [[ -e "$target" ]]; then
+    cat "$target" >"$work/before" && cat "$work/before" >"$work/settings" || exit
+  fi
+  printf '[dotfiles]\n"~/settings/telemetry" = { source = "source", merge = true, format = "jsonc" }\n' \
+    >"$work/mise.toml" || exit
+  # mise sees only this folder: `env -i` drops the caller's MISE_ variables, such
+  # as a log file, and the ceiling stops the search for configs in the folders
+  # above. The history that mise keeps goes away with the folder.
+  isolated=(env -i HOME="$work" PATH="$PATH" TMPDIR="$work" MISE_CEILING_PATHS="$(dirname "$work")"
+    MISE_TRUSTED_CONFIG_PATHS="$work" MISE_SYSTEM_CONFIG_DIR=/dev/null MISE_SELF_UPDATE_AUTO=0 MISE_OFFLINE=1
+    "$mise_bin")
+  if ! (
+    cd "$work" && standalone_probe "${isolated[@]}" dot apply --yes &&
+      standalone_probe "${isolated[@]}" dot status --json | grep -E '"state": *"applied"'
+  ) >/dev/null 2>&1; then
+    # A parse error from mise can quote the settings, so do not show it.
+    printf 'mise could not merge the keys. Check that the file is valid JSON with comments.\n' >&2
+    exit 1
+  fi
+  mode=600
+  if [[ -e "$work/before" ]]; then
+    ! cmp -s "$work/before" "$work/settings" || exit 0
+    case "$(uname -s)" in
+      Darwin) mode="$(/usr/bin/stat -f %Lp "$target")" || exit ;;
+      *) mode="$(stat -c %a "$target")" || exit ;;
+    esac
+    mkdir -p "$HOME/.dotfiles-backups" || exit
+    backup="$(mktemp -d "$HOME/.dotfiles-backups/telemetry-$(date +%Y%m%d-%H%M%S)-XXXXXX")" || exit
+    mkdir -p "$backup$(dirname "$target")" && cat "$work/before" >"$backup$target" &&
+      chmod 600 "$backup$target" || exit
+  fi
+  # A rename in the target's folder is atomic: a failed write keeps the old file.
+  mkdir -p "$(dirname "$target")" || exit
+  new="$(mktemp "$(dirname "$target")/.telemetry-XXXXXX")" || exit
+  cat "$work/settings" >"$new" && chmod "$mode" "$new" && mv -f "$new" "$target"
+)
+
 telemetry_file() {
   local name="$1" target="$2" source="$3"
   if [[ "$DOTFILES_RUN_MODE" == dry-run ]]; then
     printf 'Would configure %s telemetry in %s\n' "$name" "$target"
     return 0
   fi
-  if /usr/bin/ruby "$repo_root/bin/lib/telemetry-config.rb" jsonc "$target" "$source"; then
+  if telemetry_merge "$target" "$source"; then
     printf 'Configured %s telemetry in %s\n' "$name" "${target##*/}"
   else
     printf 'Could not configure %s telemetry in %s; existing settings were preserved.\n' "$name" "$target" >&2

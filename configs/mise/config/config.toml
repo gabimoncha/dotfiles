@@ -198,6 +198,15 @@ description = "Report installed apps and tools that differ from the Brewfiles an
 run = '"{{vars.dotfiles_root}}/bin/prepare-sync"'
 raw_args = true
 
+# Not in `check` or CI: it fails on any advisory, also one with no fix. It sends
+# the tool names and versions to OSV.dev. It runs from /, so the tools of a
+# project stay out.
+[tasks."dot:audit"]
+description = "Check the tool versions in use for known vulnerabilities (sends names and versions to OSV.dev)"
+run = "mise audit"
+dir = "/"
+raw_args = true
+
 [tasks."dot:setup"]
 description = "Run setup"
 run = '"{{vars.dotfiles_root}}/bin/setup"'

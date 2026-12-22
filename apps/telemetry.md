@@ -8,7 +8,7 @@ T3 Code is also out of scope, because the owner allows its product usage data. D
 
 Setup exports the supported environment controls before installers run. It applies saved preferences after foundation installation, and again at the end of continuation after restores. A failed setter makes the step fail; other installed tools are still configured.
 
-Run `./bin/configure-telemetry --dry-run` to preview the changes. Run it without that option to retry. Existing configuration is merged and backed up. Claude Code and Codex get their saved opt-outs from the settings that `./bin/link-dotfiles` merges: [configs/claude/settings.json](../configs/claude/settings.json) and [configs/codex/config.toml](../configs/codex/config.toml). Cursor's files are JSON with comments, which mise cannot merge, so `./bin/configure-telemetry` sets its two keys.
+Run `./bin/configure-telemetry --dry-run` to preview the changes. Run it without that option to retry. Existing configuration is merged and backed up. Claude Code and Codex get their saved opt-outs from the settings that `./bin/link-dotfiles` merges: [configs/claude/settings.json](../configs/claude/settings.json) and [configs/codex/config.toml](../configs/codex/config.toml). Cursor's files are JSON with comments. `./bin/configure-telemetry` sets its two keys with a separate mise merge, only when the app is installed, so a broken Cursor file cannot stop `./bin/link-dotfiles`.
 
 Start a new shell and reopen apps after setup. A user LaunchAgent applies the managed privacy environment to GUI launches at login. An app already running, or started before the login job, can retain its old environment. Explicit flags, managed policy, local project configuration, remote servers, and extensions can have separate behavior.
 
