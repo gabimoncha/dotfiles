@@ -246,7 +246,11 @@ a hook that another app puts in the same position stays untrusted. The key holds
 the hook's position, and mise replaces a whole list when it merges, so our hooks
 keep the positions of the source. That also removes another app's hook from
 an event that we use. The merge leaves `enabled` alone, so a hook that you turn
-off in `/hooks` stays off. Codex's app server can also report the hashes, but setup
+off in `/hooks` stays off. Codex stores that choice by position too, so add a
+new hook at the end of its event's list. A merge never removes a key: when a
+hook leaves the source, or this change is reverted, the hook and its approval
+stay on each machine. To retire a hook everywhere, keep its event in the source
+as an empty list. Codex's app server can also report the hashes, but setup
 links files before it installs Codex. If a Codex release changes the hash, Codex
 asks for approval again and runs nothing new;
 `tests/codex-hook-trust.sh` finds this on a machine with Codex.
