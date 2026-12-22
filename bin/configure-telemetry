@@ -62,7 +62,7 @@ telemetry_command() {
 # backup ("Set keys in a config file" and "Conflicts and removal" in
 # docs/dotfiles/edits.md). So mise edits a copy in a private folder, and this
 # function backs up the old file and renames the result over it.
-# Runs in a subshell, so the mise settings and the cleanup trap stay here.
+# Runs in a subshell, so the cleanup trap stays here.
 telemetry_merge() (
   target="$1" source="$2"
   mise_bin="${MISE_INSTALL_PATH:-$HOME/.local/bin/mise}"
@@ -74,21 +74,22 @@ telemetry_merge() (
   work="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-telemetry.XXXXXX")" || exit
   new=""
   trap 'rm -rf "$work"; [[ -z "$new" ]] || rm -f "$new"' EXIT
+  work="$(cd "$work" && pwd -P)" || exit
   cat "$source" >"$work/source" || exit
   if [[ -e "$target" ]]; then
     cat "$target" >"$work/before" && cat "$work/before" >"$work/settings" || exit
   fi
   printf '[dotfiles]\n"~/settings/telemetry" = { source = "source", merge = true, format = "jsonc" }\n' \
     >"$work/mise.toml" || exit
-  # mise sees only this folder: its config, its HOME, and its history. The
-  # history then holds no copy of the settings after the run.
+  # mise sees only this folder: `env -i` drops the caller's MISE_ variables, such
+  # as a log file, and the ceiling stops the search for configs in the folders
+  # above. The history that mise keeps goes away with the folder.
+  isolated=(env -i HOME="$work" PATH="$PATH" TMPDIR="$work" MISE_CEILING_PATHS="$(dirname "$work")"
+    MISE_TRUSTED_CONFIG_PATHS="$work" MISE_SYSTEM_CONFIG_DIR=/dev/null MISE_SELF_UPDATE_AUTO=0 MISE_OFFLINE=1
+    "$mise_bin")
   if ! (
-    standalone_mise_isolate && cd "$work" || exit
-    export HOME="$work" MISE_GLOBAL_CONFIG_ROOT="$work" MISE_CONFIG_DIR="$work/config"
-    export MISE_DATA_DIR="$work/data" MISE_STATE_DIR="$work/state" MISE_CACHE_DIR="$work/cache"
-    export MISE_TRUSTED_CONFIG_PATHS="$work" MISE_AUTO_ENV=0
-    standalone_probe "$mise_bin" dot apply --yes &&
-      standalone_probe "$mise_bin" dot status --json | grep -E '"state": *"applied"'
+    cd "$work" && standalone_probe "${isolated[@]}" dot apply --yes &&
+      standalone_probe "${isolated[@]}" dot status --json | grep -E '"state": *"applied"'
   ) >/dev/null 2>&1; then
     # A parse error from mise can quote the settings, so do not show it.
     printf 'mise could not merge the keys. Check that the file is valid JSON with comments.\n' >&2
@@ -103,7 +104,8 @@ telemetry_merge() (
     esac
     mkdir -p "$HOME/.dotfiles-backups" || exit
     backup="$(mktemp -d "$HOME/.dotfiles-backups/telemetry-$(date +%Y%m%d-%H%M%S)-XXXXXX")" || exit
-    mkdir -p "$backup$(dirname "$target")" && cat "$work/before" >"$backup$target" || exit
+    mkdir -p "$backup$(dirname "$target")" && cat "$work/before" >"$backup$target" &&
+      chmod 600 "$backup$target" || exit
   fi
   # A rename in the target's folder is atomic: a failed write keeps the old file.
   mkdir -p "$(dirname "$target")" || exit

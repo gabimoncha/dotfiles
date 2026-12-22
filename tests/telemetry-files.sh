@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tests for the Cursor settings that bin/configure-telemetry edits with mise.
 # They run on macOS or Linux with the real mise. HOME, the app folder, and the
-# logs are temporary folders with nothing linked into them, and `env -i` with a
-# system PATH hides the installed tools, so no real setting changes.
+# logs are temporary folders with nothing linked into them. `env -i` and stubs
+# for the other tools that the script configures keep every real setting as it is.
 #
 # Usage: tests/telemetry-files.sh
 
@@ -14,6 +14,9 @@ tmp="$(mktemp -d "${TMPDIR:-/tmp}/telemetry-files-test.XXXXXX")"
 trap 'chmod -R u+rwX "$tmp"; rm -rf "$tmp"' EXIT
 tests=0
 failed=0
+extra=()
+mkdir "${tmp}/bin"
+for tool in brew vercel gcloud eas turbo; do ln -s /usr/bin/true "${tmp}/bin/${tool}"; done
 
 # One fresh home per test.
 setup_world() {
@@ -28,8 +31,9 @@ setup_world() {
 }
 
 run() {
-  env -i HOME="$home" PATH=/usr/bin:/bin TMPDIR="${world}/tmp" MISE_INSTALL_PATH="$mise_bin" \
+  env -i HOME="$home" PATH="${tmp}/bin:/usr/bin:/bin" TMPDIR="${world}/tmp" MISE_INSTALL_PATH="$mise_bin" \
     DOTFILES_APPLICATIONS_DIR="${world}/apps" DOTFILES_SETUP_RUN_ROOT="${world}/logs" \
+    ${extra[@]+"${extra[@]}"} \
     "${repo_root}/bin/configure-telemetry" "$@" >"${world}/out" 2>&1
   code=$?
 }
@@ -152,6 +156,20 @@ else
   expect_text "$settings" '{ "a": 1 }'
   expect_clean
 fi
+
+setup_world 'ignores the mise configs above the temporary folder and the MISE_ variables of the caller'
+printf '{ "a": 1 }\n' >"$settings"
+for config in mise.toml mise.other.toml; do
+  printf '[dotfiles]\n"%s/escaped" = { content = "x" }\n' "$world" >"${world}/tmp/${config}"
+done
+extra=(MISE_PROFILE=other MISE_LOG_FILE="${world}/mise.log" MISE_LOG_FILE_LEVEL=trace)
+run
+extra=()
+expect_code 0
+grep -q '"telemetry.telemetryLevel": "off"' "$settings" || bad 'did not change the file'
+[[ ! -e "${world}/escaped" ]] || bad 'applied a config from outside the temporary folder'
+if grep -qs dotfiles-telemetry "${world}/mise.log"; then bad 'logged the merge to the file of the caller'; fi
+expect_clean
 
 setup_world 'a dry run changes nothing'
 printf '{ "a": 1 }\n' >"$settings"
