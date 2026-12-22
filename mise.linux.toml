@@ -1,5 +1,11 @@
 # Linux only. mise loads this file on every Linux host.
 
+[dotfiles]
+# Gives systemd user services, such as the T3 server, the telemetry opt-out.
+# A running user manager reads it at `systemctl --user daemon-reload`, and a
+# running service gets it at its next restart.
+"~/.config/environment.d/telemetry.conf" = { source = "configs/systemd/telemetry.conf", mode = "symlink", main_checkout = true }
+
 [bootstrap.packages]
 # bin/linux-prerequisites installs these four before mise exists. The entries
 # keep them in bootstrap status and in the upgrade of bin/dotfiles-update.

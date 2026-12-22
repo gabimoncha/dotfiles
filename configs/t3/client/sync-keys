@@ -1,3 +1,6 @@
+# Notifications. T3 omits defaults, so save them explicitly to reset other hosts.
+public .notificationsOnlyWhenNeeded = false
+
 # Desktop Labs preferences. Each server has its own separate settings file.
 public .labsWarningAccepted = false
 public .boringSidebarEnabled = false

@@ -1,4 +1,5 @@
 {
+  "notificationsOnlyWhenNeeded": true,
   "labsWarningAccepted": true,
   "boringSidebarEnabled": false,
   "boringSidebarMultilineRows": false,

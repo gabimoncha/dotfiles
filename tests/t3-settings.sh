@@ -90,9 +90,12 @@ save configs/t3/client/client-settings.json
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "missing desktop flag" unless s["threadPopoutWindowsEnabled"]
-  abort "missing desktop reset" unless s["sidebarThreadGroupTint"] == false
+  abort "missing desktop reset" unless s["sidebarThreadGroupTint"] == false && s["notificationsOnlyWhenNeeded"] == false
   abort "unexpected desktop data" if s.key?("local") || s.key?("workflowsEnabled")
 ' "$work/saved.json"
+echo '{"notificationsOnlyWhenNeeded":true}' >"$work/live.json"
+save configs/t3/client/client-settings.json
+grep -q '"notificationsOnlyWhenNeeded": true' "$work/saved.json"
 
 # Run the timer against a temporary T3 home. Record only its target filenames.
 mkdir -p "$work/bin" "$work/.t3/userdata"
