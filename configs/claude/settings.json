@@ -2,11 +2,6 @@
   "theme": "dark",
   "editorMode": "vim",
   "tui": "fullscreen",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
   "autoUpdatesChannel": "latest",
   "autoCompactEnabled": true,
   "promptCacheTtl": "1h",

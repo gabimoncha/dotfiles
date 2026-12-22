@@ -9,7 +9,6 @@ tap "nikitabobko/tap", trusted: true
 brew "apktool"
 brew "borders"
 brew "gcc"
-brew "ghostscript"
 brew "grpc"
 brew "homebrew-zathura/zathura/zathura-cb"
 brew "homebrew-zathura/zathura/zathura-pdf-mupdf"
