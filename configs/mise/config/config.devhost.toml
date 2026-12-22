@@ -9,7 +9,6 @@
 rust = "latest"
 cargo-binstall = "latest"
 sccache = "latest"
-direnv = "latest"
 # Bun installs every npm: tool. The minor-version pin keeps `mise up` in 1.4,
 # so a new minor version is a change that you make and test.
 bun = "1.4"
@@ -80,9 +79,6 @@ vercel = { version = "latest", os = "macos" }
 "npm:@yaakapp/cli" = { version = "latest", os = "macos" }
 "github:coollabsio/coolify-cli" = { version = "latest", os = "macos" }
 "gem:fastlane" = { version = "latest", install_env = { GEMRC = "{{ config_source | dirname }}/gemrc" }, os = "macos" }
-"github:OpenVPN/easy-rsa" = { version = "latest", os = "macos" }
-"pypi:tldr" = { version = "latest", os = "macos" }
-"conda:bfg" = { version = "latest", os = "macos" }
 # ffmpeg and yt-dlp stay in the Brewfile: other apps look for them in
 # /opt/homebrew/bin.
 exiftool = { version = "latest", os = "macos" }
