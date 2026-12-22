@@ -150,7 +150,8 @@ link || fail 'link-dotfiles failed in a used home'
 [[ "$(file_mode "$config")" == 600 ]] || fail 'the merge changed the mode of config.toml'
 # Each old line stays, in its order. The merge only adds lines and replaces
 # the old hash.
-if diff "$tmp/kept" "$config" | grep '^<'; then fail 'the merge changed other settings'; fi
+diff "$tmp/kept" "$config" >"$tmp/changes" || true
+if grep -q '^<' "$tmp/changes"; then fail 'the merge changed other settings'; fi
 expect_codex 'post_tool_use:0:0 untrusted
 pre_tool_use:0:0 trusted
 pre_tool_use:0:1 trusted
