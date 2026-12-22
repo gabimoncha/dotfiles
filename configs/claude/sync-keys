@@ -6,7 +6,6 @@
 public .theme
 public .editorMode
 public .tui
-public .modelSettings."claude-opus-5-5".effortLevel
 public .autoUpdatesChannel
 public .autoCompactEnabled
 public .promptCacheTtl
