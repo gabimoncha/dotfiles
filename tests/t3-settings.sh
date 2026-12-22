@@ -90,7 +90,7 @@ save configs/t3/client/client-settings.json
 /usr/bin/ruby -rjson -e '
   s = JSON.parse(File.read(ARGV.first))
   abort "missing desktop flag" unless s["threadPopoutWindowsEnabled"]
-  abort "missing desktop reset" unless s["sidebarThreadGroupTint"] == false
+  abort "missing desktop reset" unless s["sidebarThreadGroupTint"] == false && s["notificationsOnlyWhenNeeded"] == false
   abort "unexpected desktop data" if s.key?("local") || s.key?("workflowsEnabled")
 ' "$work/saved.json"
 
