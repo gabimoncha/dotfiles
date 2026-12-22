@@ -35,6 +35,8 @@ jobs:
       - run: ./bin/test-linux-devstation
       - run: tests/ubuntu-devstation.sh
       - run: bash tests/t3-settings.sh
+      # The Cursor files that configure-telemetry edits, in temporary homes.
+      - run: tests/telemetry-files.sh
       # The GNOME defaults, against fake gsettings and powerprofilesctl.
       - run: tests/linux-defaults.sh
       # The dry run runs only preflight and prints the planned steps.
