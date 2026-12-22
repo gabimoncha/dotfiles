@@ -6,7 +6,7 @@
 # the container layer mise.container.toml.
 # bin/repo-mise requires the pinned mise. A soft minimum only warns, so tools
 # in this folder keep working while an older mise is installed.
-min_version = { soft = "2026.12.10" }
+min_version = { soft = "2026.12.11" }
 
 [dotfiles]
 "~/.zshenv" = { source = "configs/zsh/zshenv", mode = "symlink", main_checkout = true }
@@ -76,12 +76,15 @@ run = '[ -z "$MISE_WATCH_FILES_GIT_REWRITTEN" ] || echo "The file entries change
 [settings.task]
 logs = true
 
+# lock --check fails when a lock misses a tool or a platform. It needs both
+# --global flags: without the second one, mise finds no tools to lock, and passes.
 [tasks.check]
 description = "Run the repository checks"
 run = [
   "git diff --check",
   "./bin/repo-mise --global tasks validate --errors-only",
   "./bin/repo-mise tasks validate --errors-only",
+  "./bin/repo-mise --global lock --global --check",
   "./bin/preflight",
 ]
 

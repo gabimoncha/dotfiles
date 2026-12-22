@@ -55,7 +55,8 @@ telemetry_command() {
   else printf 'Configured %s telemetry\n' "$name"; fi
 }
 
-# Cursor's files are JSON with comments, which mise cannot merge.
+# Cursor's files are JSON with comments. mise can merge those since 2026.10.22
+# (format = "jsonc"), but this script still edits them with Ruby.
 telemetry_file() {
   local name="$1" target="$2" source="$3"
   if [[ "$DOTFILES_RUN_MODE" == dry-run ]]; then

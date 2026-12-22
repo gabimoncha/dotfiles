@@ -10,8 +10,8 @@
 # The macOS files need 2026.11.8, the first release that reads
 # [bootstrap.settings.macos]. Linux setup needs 2026.12.10, the first release
 # that sets [bootstrap.user].login_shell with `sudo -n chsh`.
-pinned_mise_version=2026.12.10
-pinned_installer_sha256=dac3788540f05e56641b724c87c2e4ef85c716012fb04f86251205ab886829d5
+pinned_mise_version=2026.12.11
+pinned_installer_sha256=b2d974a8afff3c6ff5cb6033d1055efc45b4d9978fa6c6acfdfc79cd050ce6ac
 
 # An older mise can refuse the current global config, so read only its version.
 mise_installed_version() {

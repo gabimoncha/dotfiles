@@ -216,11 +216,13 @@ Direct the user to System Settings, restart if needed, and rerun setup.
 ## Validation
 
 The repo has no test suite. Run `./bin/repo-mise run --output summary check`.
-It runs `git diff --check`, the mise task checks, and `./bin/preflight`, which
-checks the shell syntax, the mise keys, and the lock sidecars. It prints one
-line when the checks pass, and the full output when they fail.
+It runs `git diff --check`, the mise task checks, `mise lock --check` on the
+global locks of the active role, and `./bin/preflight`, which checks the shell
+syntax, the mise keys, and the lock sidecars. It prints one line when the
+checks pass, and the full output when they fail.
 `./bin/repo-mise tasks log check` prints the output of the last run. CI runs
-the same task on Linux for each pull request. For a tool or lock
+the same task on Linux for each pull request, as a devstation and a container,
+so it does not check `mise.mainhost.lock`. For a tool or lock
 change, also run `./bin/repo-mise --global install --locked --dry-run`. For
 a `[bootstrap]` or `[dotfiles]` change, also run
 `./bin/repo-mise bootstrap status` and read the rows that you changed. For

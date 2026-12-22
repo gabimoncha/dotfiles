@@ -1,6 +1,6 @@
 # An older mise cannot parse self_update.minimum_release_age. With this floor it
 # stops with an upgrade message. Run ./bin/install-standalone mise to install the pin.
-min_version = "2026.12.10"
+min_version = "2026.12.11"
 
 [tools]
 # Tools for every host, the MacBook Air too. The development machines add
@@ -9,11 +9,9 @@ min_version = "2026.12.10"
 # Mac and Linux. Node.js 26 ships no Corepack, and mise enables Corepack only
 # with node.corepack, so the pnpm and npm entries own those commands.
 pnpm = "latest"
-npm = "12.2.2"
+npm = "latest"
 node = "latest"
-# Security exception to the four-day delay: 3.8.1 fixes CVE-2026-105802,
-# CVE-2026-105803, CVE-2026-69260, and CVE-2026-69261.
-git-lfs = "3.8.1"
+git-lfs = "latest"
 fzf = "latest"
 ripgrep = "latest"
 fd = "latest"
@@ -21,19 +19,17 @@ lazygit = "latest"
 jq = "latest"
 gh = "latest"
 bat = "latest"
-eza = "0.23.5"
+eza = "latest"
 zoxide = "latest"
 neovim = "latest"
 # Builds the parsers for nvim-treesitter in the Neovim config (configs/nvim).
-# Its install script downloads the binary. pnpm, on the MacBook Air, runs the
-# script only with allow_builds.
+# Its install script downloads the binary. mise 2026.12.11 and later run the
+# script only with allow_builds, with Bun and with pnpm (the MacBook Air).
 "npm:tree-sitter-cli" = { version = "latest", allow_builds = ["tree-sitter-cli"] }
 # TypeScript checks, the language server for Cursor
 # (~/.config/tsrs/tsgo), and the type-aware rules of oxlint 1.93 and later:
 # oxlint --type-aware runs tsrs-lint from node_modules/.bin, else from PATH.
-# The npm latest tag still names 0.25.0-ts7.1.0-beta, so pin the newest
-# release. Return to "latest" when the tag moves to 7.1.0-beta.tsrs2 or later.
-"npm:tsrs" = "7.1.0-beta.tsrs2"
+"npm:tsrs" = "latest"
 # Lint and format JavaScript, TypeScript, and Markdown in Cursor and
 # the repos whose hk.pkl runs them, including this one.
 "npm:oxlint" = "latest"
@@ -44,8 +40,6 @@ ast-grep = "latest"
 "npm:agent-device" = "latest"
 "npm:sfw" = "latest"
 age = "latest"
-# Security exception to the four-day delay: the lock selects 4.54.3 for
-# GHSA-c3cc-5w96-mw9r, GHSA-9fvq-9qj8-6qhx, and GHSA-h2cv-65fq-jgrp.
 yq = "latest"
 # Git hooks for repos with an hk.pkl, including this one.
 hk = "latest"
@@ -111,7 +105,6 @@ minimum_release_age_excludes = [
   "npm:tokenburnmarket",
   "npm:oh-my-t3",
   "npm:omt3",
-  "npm:t3",
   "github:flowcopilot/aether",
   # Code checks run the newest release, so a project and the editor agree.
   "npm:oxlint",

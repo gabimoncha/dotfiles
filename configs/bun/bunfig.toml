@@ -18,7 +18,6 @@ minimumReleaseAge = 345600
 minimumReleaseAgeExcludes = [
   "cf",
   "workerd",
-  "t3",
   "omt3",
   "oh-my-t3",
   "agent-browser",
