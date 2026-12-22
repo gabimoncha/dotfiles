@@ -74,7 +74,7 @@ telemetry_merge() (
   work="$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-telemetry.XXXXXX")" || exit
   new=""
   trap 'rm -rf "$work"; [[ -z "$new" ]] || rm -f "$new"' EXIT
-  work="$(cd "$work" && pwd -P)" || exit
+  work="$(CDPATH='' cd -- "$work" && pwd -P)" || exit
   cat "$source" >"$work/source" || exit
   if [[ -e "$target" ]]; then
     cat "$target" >"$work/before" && cat "$work/before" >"$work/settings" || exit

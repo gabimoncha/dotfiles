@@ -11,6 +11,7 @@ set -uo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mise_bin="${MISE_INSTALL_PATH:-$HOME/.local/bin/mise}"
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/telemetry-files-test.XXXXXX")"
+tmp="$(CDPATH='' cd -- "$tmp" && pwd -P)" || exit
 trap 'chmod -R u+rwX "$tmp"; rm -rf "$tmp"' EXIT
 tests=0
 failed=0
