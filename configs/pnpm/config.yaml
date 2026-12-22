@@ -1,6 +1,5 @@
 minimumReleaseAge: 5760
 minimumReleaseAgeExclude:
-  - t3
   - omt3
   - oh-my-t3
   - agent-browser

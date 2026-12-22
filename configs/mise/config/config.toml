@@ -105,7 +105,6 @@ minimum_release_age_excludes = [
   "npm:tokenburnmarket",
   "npm:oh-my-t3",
   "npm:omt3",
-  "npm:t3",
   "github:flowcopilot/aether",
   # Code checks run the newest release, so a project and the editor agree.
   "npm:oxlint",

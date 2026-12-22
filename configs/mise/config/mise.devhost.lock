@@ -1068,29 +1068,6 @@ checksum = "sha256:7cd174e923087b030770ca74ac6bbc4232ae4ffe51d0a567366f8f6bee100
 url = "https://github.com/flowcopilot/aether/releases/download/v0.2.0/aether-0.2.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/flowcopilot/aether/releases/assets/865143106"
 
-[[tools."github:ryanoasis/nerd-fonts"]]
-version = "3.5.1"
-backend = "github:ryanoasis/nerd-fonts"
-specifiers = ["latest"]
-
-[tools."github:ryanoasis/nerd-fonts".options]
-asset_pattern = "Hack.zip"
-
-[tools."github:ryanoasis/nerd-fonts"."platforms.macos-arm64"]
-checksum = "sha256:fa24da7de7cefe7766614d27762570b20453c852fc1d5b657111666df9a5e449"
-url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Hack.zip"
-url_api = "https://api.github.com/repos/ryanoasis/nerd-fonts/releases/assets/523429472"
-
-[[tools.hub]]
-version = "2.14.2"
-backend = "aqua:mislav/hub"
-specifiers = ["latest"]
-
-[tools.hub."platforms.macos-arm64"]
-checksum = "sha256:7f4a8a739968fbeb77deca29b2b85e1fe9f4a8993cda85d3139fa36a2a6deaa7"
-url = "https://github.com/mislav/hub/releases/download/v2.14.2/hub-darwin-amd64-2.14.2.tgz"
-url_api = "https://api.github.com/repos/mislav/hub/releases/assets/18499942"
-
 [[tools.imagemagick]]
 version = "7.1.2_31"
 backend = "conda:imagemagick"
@@ -1269,11 +1246,6 @@ specifiers = ["latest"]
 [[tools."npm:ctx7"]]
 version = "0.13.5"
 backend = "npm:ctx7"
-specifiers = ["latest"]
-
-[[tools."npm:ios-deploy"]]
-version = "1.12.2"
-backend = "npm:ios-deploy"
 specifiers = ["latest"]
 
 [[tools."npm:oh-my-t3"]]
