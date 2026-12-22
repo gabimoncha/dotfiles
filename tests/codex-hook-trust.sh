@@ -30,12 +30,12 @@ mkdir "$repo"
 link() {
   env -i HOME="$home" PATH=/usr/bin:/bin TMPDIR="$tmp" MISE_INSTALL_PATH="$mise_bin" \
     DOTFILES_PROFILE=devstation DOTFILES_SETUP_RUN_ROOT="$tmp/logs" \
-    "$repo/bin/link-dotfiles" '~/.codex/hooks.json' '~/.codex/config.toml' >"$tmp/out" 2>&1
+    "$repo/bin/link-dotfiles" "$@" '~/.codex/hooks.json' '~/.codex/config.toml' >"$tmp/out" 2>&1
 }
 new_home() {
   home="$tmp/$1"
   config="$home/.codex/config.toml"
-  mkdir -p "$home/.codex"
+  mkdir -p "$home"
 }
 file_mode() {
   if [[ "$(uname -s)" == Darwin ]]; then /usr/bin/stat -f %Lp "$1"; else stat -c %a "$1"; fi
@@ -43,7 +43,7 @@ file_mode() {
 # Prints "<event>:<group>:<hook> <hash>" for each trusted hook of the live file.
 trusted() {
   HOOKS="$home/.codex/hooks.json" /usr/bin/ruby -ne '
-    $key = $1 if /\A\[hooks\.state\."(.*)"\]/
+    $key = $_[/\A\[hooks\.state\."(.*)"\]/, 1].to_s if /\A\[/
     puts "#{$key.delete_prefix(ENV["HOOKS"] + ":")} #{$1}" if /\Atrusted_hash = "(.*)"/ && $key.start_with?(ENV["HOOKS"] + ":")
   ' "$config" | sort
 }
@@ -87,7 +87,7 @@ shipped="$(/usr/bin/ruby -rjson -e '
   puts JSON.parse(File.read(ARGV[0]))["hooks"].values.flatten.sum { |group| group["hooks"].size }
 ' "$repo/configs/codex/hooks.json")"
 [[ "$(trusted | wc -l | tr -d ' ')" == "$shipped" ]] || fail 'not every shipped hook is trusted'
-[[ -z "$codex_bin" || "$(codex_status | grep -c ' trusted$')" == "$shipped" ]] || fail 'Codex does not trust the shipped hooks'
+[[ -z "$codex_bin" || "$(codex_status | grep -c ' trusted$' || true)" == "$shipped" ]] || fail 'Codex does not trust the shipped hooks'
 # bin/save-settings saves config.toml only when the record matches its source.
 [[ "$(cat "$repo/.local/settings-sync/.codex_config.toml.sha256")" == "$(/usr/bin/ruby -rdigest -e 'print Digest::SHA256.file(ARGV[0]).hexdigest' "$repo/configs/codex/config.toml")" ]] ||
   fail 'the merge record is not for configs/codex/config.toml'
@@ -104,7 +104,8 @@ cat >"$repo/configs/codex/hooks.json" <<'JSON'
       {"hooks": [{"type": "command", "command": "third", "timeout": 7, "statusMessage": "Say \"hi\" / ok"}]}
     ],
     "SubagentStop": [
-      {"matcher": "", "hooks": [{"type": "command", "command": "fourth", "timeout": 1, "async": false}]}
+      {"matcher": "", "hooks": [{"type": "command", "command": "fourth", "timeout": 1, "async": false}]},
+      {"matcher": null, "hooks": [{"type": "command", "command": "fifth", "timeout": 5, "statusMessage": null}]}
     ]
   }
 }
@@ -112,11 +113,13 @@ JSON
 expected='pre_tool_use:0:0 sha256:01d2ea90a80e34efcb13a34e48f50dec5b66c48e65e61ab778f5606399f39927
 pre_tool_use:0:1 sha256:0498b4be691caf0bce7dbaa75a74f62f6fce62b98458465a2df85954074dc4c0
 pre_tool_use:1:0 sha256:8862a2de6cf8c555b3ecad7ab540d67a265880f424dfd77b034f21ecf36641f3
-subagent_stop:0:0 sha256:d12503b7cd89953dc4d80df90d3fb193ae58c5e16bca1f7a5cf213a8b3d7471a'
+subagent_stop:0:0 sha256:d12503b7cd89953dc4d80df90d3fb193ae58c5e16bca1f7a5cf213a8b3d7471a
+subagent_stop:1:0 sha256:50a44d939546612405c671677fb18442fcb3ab2fd86bff26f8c9ba9f589602c3'
 
 # A used home: another app's hooks, one of them ahead of ours, an old hash, a
 # hook that the user turned off, a repository's hook, and private settings.
 new_home used
+mkdir "$home/.codex"
 cat >"$home/.codex/hooks.json" <<'JSON'
 {"hooks": {
   "PreToolUse": [{"hooks": [{"type": "command", "command": "other-app", "timeout": 5}]}],
@@ -152,7 +155,8 @@ expect_codex 'post_tool_use:0:0 untrusted
 pre_tool_use:0:0 trusted
 pre_tool_use:0:1 trusted
 pre_tool_use:1:0 trusted
-subagent_stop:0:0 trusted'
+subagent_stop:0:0 trusted
+subagent_stop:1:0 trusted'
 
 # A second run changes nothing.
 cp "$config" "$tmp/before"
@@ -180,7 +184,9 @@ for change in '["PreToolUse"][0]["hooks"][0]["onFailure"] = "block"' \
     eval("hooks" + ARGV[1])
     File.write(ARGV[0], JSON.generate(data))
   ' "$repo/configs/codex/hooks.json" "$change"
+  if link --dry-run; then fail "the dry run accepted $change"; fi
   if link; then fail "link-dotfiles accepted $change"; fi
+  grep -q 'Nothing changed' "$tmp/out" || fail "link-dotfiles found the problem too late: $change"
   cmp -s "$tmp/before" "$config" || fail "a refused run changed config.toml: $change"
   cp "$tmp/hooks.json" "$repo/configs/codex/hooks.json"
 done

@@ -22,11 +22,11 @@
 {% for field, value in hook -%}
 {% if field not in fields %}{{ throw(message="hook-trust: unsupported field " ~ field) }}{% endif -%}
 {% endfor -%}
-{% if hook.type != "command" or not hook.timeout %}{{ throw(message="hook-trust: a hook needs type command and a timeout") }}{% endif -%}
+{% if hook.type != "command" or hook.timeout is not integer or hook.timeout < 1 %}{{ throw(message="hook-trust: a hook needs type command and a timeout of 1 or more") }}{% endif -%}
 {% set status = "" -%}
-{% if hook.statusMessage is defined %}{% set status = ',"statusMessage":' ~ (hook.statusMessage | json_encode) %}{% endif -%}
+{% if hook.statusMessage is string %}{% set status = ',"statusMessage":' ~ (hook.statusMessage | json_encode) %}{% endif -%}
 {% set matcher = "" -%}
-{% if group.matcher is defined %}{% set matcher = ',"matcher":' ~ (group.matcher | json_encode) %}{% endif -%}
+{% if group.matcher is string %}{% set matcher = ',"matcher":' ~ (group.matcher | json_encode) %}{% endif -%}
 {% set name = event | snakecase -%}
 {% set identity = '{"event_name":' ~ (name | json_encode) ~ ',"hooks":[{"async":' ~ (hook.async | default(value=false)) ~ ',"command":' ~ (hook.command | json_encode) ~ status ~ ',"timeout":' ~ hook.timeout ~ ',"type":"command"}]' ~ matcher ~ '}' -%}
 [hooks.state.{{ (env.HOME ~ "/.codex/hooks.json:" ~ name ~ ":" ~ group_index ~ ":" ~ loop.index0) | json_encode }}]
