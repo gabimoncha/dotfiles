@@ -75,7 +75,10 @@ typst = { version = "latest", os = "macos" }
 imagemagick = { version = "latest", os = "macos" }
 portless = { version = "latest", os = "macos" }
 vercel = { version = "latest", os = "macos" }
-"npm:agent-desktop" = { version = "latest", os = "macos" }
+# The install script puts the native binary in place of a Node launcher, and runs
+# `agent-desktop version` once, which can end leftover helper processes of older
+# versions. allow_builds covers later versions of the package too.
+"npm:agent-desktop" = { version = "latest", allow_builds = ["agent-desktop"], os = "macos" }
 "npm:@yaakapp/cli" = { version = "latest", os = "macos" }
 "github:coollabsio/coolify-cli" = { version = "latest", os = "macos" }
 "gem:fastlane" = { version = "latest", install_env = { GEMRC = "{{ config_source | dirname }}/gemrc" }, os = "macos" }
