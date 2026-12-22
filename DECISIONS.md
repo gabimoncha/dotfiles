@@ -234,6 +234,23 @@ run the sandbox. `bin/save-settings` never saves a `/defaults` source, and the
 sandbox key is private, so one host's value cannot reach the others. The Codex target remains
 `~/.codex/config.toml`, independent of `CODEX_HOME`.
 
+Codex runs a hook only after its hash is in `hooks.state` of
+`~/.codex/config.toml`. `/hooks` writes that hash, so each new or changed shared
+hook needed a manual approval on each machine. `configs/codex/hook-trust.toml.tmpl`
+now computes the hashes, and `bin/link-dotfiles` merges them. It trusts only the
+hooks in `configs/codex/hooks.json`: it never reads the live
+`~/.codex/hooks.json`, where other apps add hooks, or a repository's
+`.codex/hooks.json`. Review a change to `configs/codex/hooks.json` as code that
+runs without a prompt on each development machine. A hash covers one exact hook, so
+a hook that another app puts in the same position stays untrusted. The key holds
+the hook's position, and mise replaces a whole list when it merges, so our hooks
+keep the positions of the source. That also removes another app's hook from
+an event that we use. The merge leaves `enabled` alone, so a hook that you turn
+off in `/hooks` stays off. Codex's app server can also report the hashes, but setup
+links files before it installs Codex. If a Codex release changes the hash, Codex
+asks for approval again and runs nothing new;
+`tests/codex-hook-trust.sh` finds this on a machine with Codex.
+
 The shell checkout declarations are in `mise.toml`. Setup clones only the missing paths.
 `bin/dotfiles-update` uses `mise bootstrap repos exec` to fetch only the tip of
 each clean, unpinned branch from `origin` and fast-forward to it. The

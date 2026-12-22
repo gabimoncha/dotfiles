@@ -1,0 +1,36 @@
+{# Trusts the hooks in hooks.json, as /hooks in Codex does. Codex runs a hook
+   only when hooks.state."<hooks.json path>:<event>:<group>:<hook>" holds its
+   SHA-256 (hook_hash in codex-rs/hooks/src/engine/discovery.rs and
+   version_for_toml in codex-rs/config/src/fingerprint.rs, 0.179.0). The input
+   is compact JSON with sorted keys and Codex's defaults filled in.
+
+   A hash trusts one exact hook, so another hook at the same position stays
+   untrusted. The positions match because mise replaces a whole event list when
+   it merges hooks.json. Never read the live hooks.json here: that would trust
+   hooks from other apps.
+
+   Codex changes the hash input for the cases that throw. Read hook_hash
+   before you add one. -#}
+{% set events = ["PreToolUse", "PermissionRequest", "PostToolUse", "PreCompact", "PostCompact", "SessionStart", "SubagentStart", "SubagentStop"] -%}
+{% set fields = ["type", "command", "timeout", "async", "statusMessage"] -%}
+{% set source = read_json(path="configs/codex/hooks.json") -%}
+{% for event, groups in source.hooks -%}
+{% if event not in events %}{{ throw(message="hook-trust: unsupported event " ~ event) }}{% endif -%}
+{% for group in groups -%}
+{% set group_index = loop.index0 -%}
+{% for hook in group.hooks -%}
+{% for field, value in hook -%}
+{% if field not in fields %}{{ throw(message="hook-trust: unsupported field " ~ field) }}{% endif -%}
+{% endfor -%}
+{% if hook.type != "command" or not hook.timeout %}{{ throw(message="hook-trust: a hook needs type command and a timeout") }}{% endif -%}
+{% set status = "" -%}
+{% if hook.statusMessage is defined %}{% set status = ',"statusMessage":' ~ (hook.statusMessage | json_encode) %}{% endif -%}
+{% set matcher = "" -%}
+{% if group.matcher is defined %}{% set matcher = ',"matcher":' ~ (group.matcher | json_encode) %}{% endif -%}
+{% set name = event | snakecase -%}
+{% set identity = '{"event_name":' ~ (name | json_encode) ~ ',"hooks":[{"async":' ~ (hook.async | default(value=false)) ~ ',"command":' ~ (hook.command | json_encode) ~ status ~ ',"timeout":' ~ hook.timeout ~ ',"type":"command"}]' ~ matcher ~ '}' -%}
+[hooks.state.{{ (env.HOME ~ "/.codex/hooks.json:" ~ name ~ ":" ~ group_index ~ ":" ~ loop.index0) | json_encode }}]
+trusted_hash = "sha256:{{ identity | hash }}"
+{% endfor -%}
+{% endfor -%}
+{% endfor -%}
