@@ -657,7 +657,7 @@ checksum = "sha256:b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a
 [[tools.act]]
 version = "0.2.99"
 backend = "aqua:nektos/act"
-specifiers = ["0.2.99"]
+specifiers = ["latest"]
 
 [tools.act."platforms.macos-arm64"]
 checksum = "sha256:53e650238211e6af86458c252e896dac30497eb16fecf08dd7fef4d9ce6eec5b"
@@ -666,13 +666,13 @@ url_api = "https://api.github.com/repos/nektos/act/releases/assets/802523672"
 provenance = "github-attestations"
 
 [[tools.awscli]]
-version = "2.38.4"
+version = "2.44.3"
 backend = "aqua:aws/aws-cli"
-specifiers = ["2.38.4"]
+specifiers = ["2.44.3"]
 
 [tools.awscli."platforms.macos-arm64"]
-checksum = "sha256:c50979dda2bdf5257d463ee5bb0f26a63f546b86857203153f67c17a5b273965"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.38.4.pkg"
+checksum = "sha256:c7ca3948c42874f2e9b53c5169b9762a2d1015e438fc1e70ff84756fda604512"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.3.pkg"
 
 [[tools.btop]]
 version = "1.4.8"
@@ -687,7 +687,7 @@ url_api = "https://api.github.com/repos/aristocratos/btop/releases/assets/674452
 [[tools.bun]]
 version = "1.4.5"
 backend = "core:bun"
-specifiers = ["1.4.5"]
+specifiers = ["1.4"]
 
 [tools.bun."platforms.linux-x64"]
 checksum = "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
@@ -710,20 +710,20 @@ checksum = "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609c
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
 
 [[tools.cargo-binstall]]
-version = "1.27.0"
+version = "1.30.0"
 backend = "aqua:cargo-bins/cargo-binstall"
-specifiers = ["1.27.0"]
+specifiers = ["latest"]
 
 [tools.cargo-binstall."platforms.linux-x64"]
-checksum = "sha256:4121a0e8c7a97997cb0662859b258f34f3c5cca0d55ebc57d935e3cfcabdc413"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.27.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/734981484"
+checksum = "sha256:e469056e76921e9b09201e170a84970a62f2bac91cdb6e58db722f5d478cb9fe"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-x86_64-unknown-linux-gnu.tgz"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870829442"
 provenance = "github-attestations"
 
 [tools.cargo-binstall."platforms.macos-arm64"]
-checksum = "sha256:69cfe1156ad39e91f4e6802db1ce1e2f02ac926452d6c20fd14a328c68f676c8"
-url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.27.0/cargo-binstall-aarch64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/734983777"
+checksum = "sha256:8314c340c0fa8c14e86cc3f7201dbb06b6be9a6a734a40b1dbf0e2f8260594c4"
+url = "https://github.com/cargo-bins/cargo-binstall/releases/download/v1.30.0/cargo-binstall-aarch64-apple-darwin.zip"
+url_api = "https://api.github.com/repos/cargo-bins/cargo-binstall/releases/assets/870828700"
 provenance = "github-attestations"
 
 [[tools.ccache]]
@@ -737,19 +737,21 @@ url = "https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4-
 url_api = "https://api.github.com/repos/ccache/ccache/releases/assets/814298585"
 
 [[tools.cloudflared]]
-version = "2026.10.2"
+version = "2026.12.2"
 backend = "aqua:cloudflare/cloudflared"
-specifiers = ["2026.10.2"]
+specifiers = ["latest"]
 
 [tools.cloudflared."platforms.linux-x64"]
-checksum = "sha256:35fbdd2beb378436c7da377d7358cea8e33f9c94a6705d1d8036bf9b0d6d8005"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.10.2/cloudflared-linux-amd64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/658836528"
+checksum = "sha256:758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
+checksum_source = "mise-versions"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896958609"
 
 [tools.cloudflared."platforms.macos-arm64"]
-checksum = "sha256:529a07089ac2d46762578389230fa148e5cb6ce2689200fc006956864042d17a"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.10.2/cloudflared-darwin-arm64.tgz"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/658837930"
+checksum = "sha256:9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b7156e3"
+checksum_source = "mise-versions"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896956640"
 
 [[tools.cmake]]
 version = "4.5.1"
@@ -971,7 +973,7 @@ url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
 [[tools.exiftool]]
-version = "13.68"
+version = "13.69"
 backend = "conda:exiftool"
 specifiers = ["latest"]
 
@@ -979,23 +981,23 @@ specifiers = ["latest"]
 channel = "conda-forge"
 
 [tools.exiftool."platforms.macos-arm64"]
-checksum = "sha256:3c292c5dff0741cb15386c44bc423644633fa79614b225a3ea326ee89cf32c31"
-url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.68-pl5321hce30654_0.conda"
+checksum = "sha256:b3ed7373ee23c699d7f10d6695dd07224e82d7de7206e253c27df00b2c891aff"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/exiftool-13.69-pl5321hce30654_0.conda"
 conda_deps = ["perl-5.32.1-10_hb001647_perl5@c1b73878875fcef502c3d18f6926f84c"]
 
 [[tools.gcloud]]
-version = "589.0.0"
+version = "596.0.1"
 backend = "vfox:jdx/vfox-gcloud"
-specifiers = ["589.0.0"]
+specifiers = ["596.0.1"]
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "sha256:dc27f003c1061891f596ce04a4ac3b2b2ff8b9ee5d8b8822b62ae087d5e9e02c"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-589.0.0-darwin-arm.tar.gz"
+checksum = "sha256:e7651d279b7b29770d186c95e920f20c90b2211619f2fb583c8c39bfe3da6e60"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-darwin-arm.tar.gz"
 
 [[tools."gem:fastlane"]]
-version = "2.241.2"
+version = "2.243.0"
 backend = "gem:fastlane"
-specifiers = ["2.241.2"]
+specifiers = ["latest"]
 
 [[tools."github:OpenVPN/easy-rsa"]]
 version = "3.2.7"
@@ -1023,15 +1025,15 @@ url = "https://github.com/boyter/scc/releases/download/v4.1.0/scc_Darwin_arm64.t
 url_api = "https://api.github.com/repos/boyter/scc/releases/assets/549478883"
 
 [[tools."github:coollabsio/coolify-cli"]]
-version = "1.11.0"
+version = "1.12.0"
 backend = "github:coollabsio/coolify-cli"
 specifiers = ["latest"]
 
 [tools."github:coollabsio/coolify-cli"."platforms.macos-arm64"]
-checksum = "sha256:4a3e4b8ec28d4f7e982bcf615012836699e94662f72e5a10c6a0a634ce254c32"
+checksum = "sha256:aadf1abab4ea1490879c0b9c75383dbd39eba4d6a7dd47f7286b376ef57e56e8"
 checksum_source = "mise-versions"
-url = "https://github.com/coollabsio/coolify-cli/releases/download/v1.11.0/coolify-cli_1.11.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/coollabsio/coolify-cli/releases/assets/678021453"
+url = "https://github.com/coollabsio/coolify-cli/releases/download/v1.12.0/coolify-cli_1.12.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/coollabsio/coolify-cli/releases/assets/878481992"
 
 [[tools."github:dmno-dev/varlock"]]
 version = "1.26.0"
@@ -1196,24 +1198,24 @@ conda_deps = [
 ]
 
 [[tools.infisical]]
-version = "0.45.8"
+version = "0.45.22"
 backend = "github:Infisical/cli"
-specifiers = ["0.45.8"]
+specifiers = ["0.45"]
 
 [tools.infisical.options]
 asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz"
 
 [tools.infisical."platforms.linux-x64"]
-checksum = "sha256:b0ddefa3f744f66cdeb5c5beab94ce3c28c7d12a4db03de612c0eb079f6a5655"
+checksum = "sha256:cddbbdec10f5a75e63c05904d3780ac549644aad9125ddefa3953a483efe0795"
 checksum_source = "mise-versions"
-url = "https://github.com/Infisical/cli/releases/download/v0.45.8/cli_0.45.8_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/Infisical/cli/releases/assets/743871524"
+url = "https://github.com/Infisical/cli/releases/download/v0.45.22/cli_0.45.22_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/Infisical/cli/releases/assets/886404652"
 
 [tools.infisical."platforms.macos-arm64"]
-checksum = "sha256:8f5beab19c084d42ae01db7b120b72005f3f74274930a508559c1022cdcf40e1"
+checksum = "sha256:6c6745586214224aa50ef08fc175f15453a5ad75b98b56cd85dc0a8bc1d16873"
 checksum_source = "mise-versions"
-url = "https://github.com/Infisical/cli/releases/download/v0.45.8/cli_0.45.8_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/Infisical/cli/releases/assets/743853858"
+url = "https://github.com/Infisical/cli/releases/download/v0.45.22/cli_0.45.22_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Infisical/cli/releases/assets/886373529"
 
 [[tools.java]]
 version = "zulu-17.70.201.0"
@@ -1260,12 +1262,12 @@ backend = "npm:agent-desktop"
 specifiers = ["latest"]
 
 [[tools."npm:cf"]]
-version = "1.1.0"
+version = "1.3.0"
 backend = "npm:cf"
 specifiers = ["latest"]
 
 [[tools."npm:ctx7"]]
-version = "0.13.3"
+version = "0.13.5"
 backend = "npm:ctx7"
 specifiers = ["latest"]
 
@@ -1275,29 +1277,29 @@ backend = "npm:ios-deploy"
 specifiers = ["latest"]
 
 [[tools."npm:oh-my-t3"]]
-version = "0.8.1"
+version = "0.10.0"
 backend = "npm:oh-my-t3"
-specifiers = ["0.8.1"]
+specifiers = ["latest"]
 
 [[tools."npm:skills"]]
-version = "1.10.1"
+version = "1.11.0"
 backend = "npm:skills"
 specifiers = ["latest"]
 
 [[tools."npm:tokenburnmarket"]]
-version = "0.6.0"
+version = "0.7.0"
 backend = "npm:tokenburnmarket"
 specifiers = ["latest"]
 
 [[tools.pandoc]]
-version = "3.14"
+version = "3.15"
 backend = "github:jgm/pandoc"
 specifiers = ["latest"]
 
 [tools.pandoc."platforms.macos-arm64"]
-checksum = "sha256:58d6593884fec9d4424b641b92503c316d9c36decb2891ff8d73ae74dd3b6304"
-url = "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-arm64-macOS.zip"
-url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/738063061"
+checksum = "sha256:71b87dae3a842e217588afcc2a263562eed7e97c262b15793721d7a687f17903"
+url = "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-arm64-macOS.zip"
+url_api = "https://api.github.com/repos/jgm/pandoc/releases/assets/894580144"
 provenance = "github-attestations"
 
 [[tools.perl]]
@@ -1312,13 +1314,13 @@ url_api = "https://api.github.com/repos/skaji/relocatable-perl/releases/assets/8
 provenance = "github-attestations"
 
 [[tools.pitchfork]]
-version = "2.38.0"
+version = "2.39.0"
 backend = "packslip:github.com/jdx/pitchfork"
 specifiers = ["latest"]
 
 [tools.pitchfork."platforms.linux-x64"]
-checksum = "sha256:96f88a8634b887f723d2d53f3abbb0cac56ac8690f886012b3ab2699d0aac8bc"
-url = "https://github.com/jdx/pitchfork/releases/download/v2.38.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:dcb8ad5e896fb1ec60f7d18d16c9f4ea45f11d0ff280485b8f8cf69cd26f293c"
+url = "https://github.com/jdx/pitchfork/releases/download/v2.39.0/pitchfork-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/pitchfork/.github/workflows/release.yml"
 repository_ids = { repository = "899500793" }
 
@@ -1395,25 +1397,21 @@ specifiers = ["latest"]
 version = "3.2.4"
 backend = "pypi:httpie"
 specifiers = ["latest"]
-uv = { path = "locks/mise.devhost/pypi-httpie/3.2.4~a54a00f3", digest = "sha256:667b66c572c9a416e05eaf97e6e366b1bb1446b01f101ba25074f488d3640f91" }
+uv = { path = "locks/mise.devhost/pypi-httpie/3.2.4~fc0fd710", digest = "sha256:8979cb23d2ec5c1d7c1bff29d17c346e6f03c65c641a6deaa8bf07d62fabe1ee" }
 
 [tools."pypi:httpie".options]
 python = "3.15"
-with = '["certifi==2026.10.19"]'
 
 [[tools."pypi:tldr"]]
 version = "3.4.4"
 backend = "pypi:tldr"
 specifiers = ["latest"]
-uv = { path = "locks/mise.devhost/pypi-tldr/3.4.4", digest = "sha256:c06b755b1f873d2ce1b5aa6305ca0e0f064e09846ce43d9739bdd738afd70ada" }
+uv = { path = "locks/mise.devhost/pypi-tldr/3.4.4", digest = "sha256:dd160aa916ddd49c28b59a57965d8c65b1eef78f6439b47e2e31a5e2c8ae203a" }
 
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"
-specifiers = [
-    "3.15",
-    "3.15.3",
-]
+specifiers = ["3.15"]
 
 [tools.python."platforms.linux-x64"]
 checksum = "blake3:0caed2d50b447f24c36feef4bcfecaf8908e5121a35d684dd77afae19fa5423c"
@@ -1516,24 +1514,24 @@ url = "https://github.com/typst/typst/releases/download/v0.15.1/typst-aarch64-ap
 url_api = "https://api.github.com/repos/typst/typst/releases/assets/480299147"
 
 [[tools.uv]]
-version = "0.13.14"
+version = "0.14.0"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951552"
+checksum = "sha256:5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898258101"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:698daab0890891db80485b6f400c1952b322c651f0a2a0213ce933da91e6a368"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951007"
+checksum = "sha256:9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898257654"
 provenance = "github-attestations"
 
 [[tools.vercel]]
-version = "69.1.0"
+version = "69.5.0"
 backend = "npm:vercel"
 specifiers = ["latest"]
 
@@ -1542,19 +1540,19 @@ allow_builds = '["esbuild"]'
 trust_policy_excludes = '["undici"]'
 
 [[tools.worktrunk]]
-version = "0.84.0"
+version = "0.85.1"
 backend = "packslip:github.com/max-sixty/worktrunk"
 specifiers = ["latest"]
 
 [tools.worktrunk."platforms.linux-x64"]
-checksum = "sha256:6a6b2fe1fc630f94402b931b7120c8feecd6d10761c6f36b3aa913c041c61fd5"
-url = "https://github.com/max-sixty/worktrunk/releases/download/v0.84.0/worktrunk-x86_64-unknown-linux-musl.tar.xz"
+checksum = "sha256:abda9cc2e5f1193d3634def3c4da0bddcfe00c5c223bd79824f3b4122c9b8122"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-unknown-linux-musl.tar.xz"
 signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 repository_ids = { repository = "1078528927" }
 
 [tools.worktrunk."platforms.macos-arm64"]
-checksum = "sha256:ab996216f12c57803a791cdd94b19b46bc3110c9ae09149512be82bac9f8bed6"
-url = "https://github.com/max-sixty/worktrunk/releases/download/v0.84.0/worktrunk-aarch64-apple-darwin.tar.xz"
+checksum = "sha256:58e5182d116be12fd9b2d7a7b2393a8de06154ef03e3fa2aa9b3e9619995eb53"
+url = "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-apple-darwin.tar.xz"
 signer = "sigstore-oidc:https://github.com/max-sixty/worktrunk/.github/workflows/release.yaml"
 repository_ids = { repository = "1078528927" }
 

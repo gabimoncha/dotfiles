@@ -3,6 +3,7 @@
 # The settings in config.toml apply here too.
 
 [tools]
-ollama = "0.40.8"
+# A large download with a release each week, so `mise up` does not move it.
+ollama = "0.40.24"
 # The Mackup backup stores its files in Synology Drive.
 "pypi:mackup" = "latest"
