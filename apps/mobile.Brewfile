@@ -2,4 +2,3 @@
 # Facebook's tap moved to meta/fb, the same repository under a new owner.
 tap "meta/fb", trusted: true
 brew "meta/fb/idb-companion"
-brew "sourcekitten"

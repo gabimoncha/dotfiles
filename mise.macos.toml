@@ -63,7 +63,9 @@ AutomaticDownload = true
 # Rex's look and terminal settings. Rex keeps its custom themes as binary data,
 # which mise cannot write, so macos/defaults.sh writes macos/rex-themes.json,
 # the theme that darkThemeID names. The open windows, the servers, and the
-# update channel stay with each Mac.
+# update channel stay with each Mac. remoteControl lets other Rex clients and
+# agents act in the app. names-sessions matches the Rex hooks in configs/claude
+# and configs/codex, which tell agents to name the session after their task.
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.animationStyle" = "snappy"
 "Workspace.appearance" = "dark"
@@ -91,6 +93,8 @@ AutomaticDownload = true
 "Workspace.terminalUseThemePalette" = false
 "Workspace.terminalUsesDisplayP3" = true
 "Workspace.usesStandardInactiveWindowPaneStyles" = true
+"rex.agents.names-sessions" = true
+"rex.client.remoteControl" = true
 
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.controlcenter"
