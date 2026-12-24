@@ -37,8 +37,11 @@
 "~/.pi/agent/extensions/secret-guard.ts" = { source = "configs/pi/extensions/secret-guard.ts", mode = "symlink", main_checkout = true }
 # The Rex session-start hook and agent-secret-guard PreToolUse hook. The Claude
 # Code hooks are in configs/claude/settings.json, and the Rex skill is in
-# configs/agents/skills/rex. Codex runs a new hook only after /hooks approves it.
+# configs/agents/skills/rex. Codex runs a hook only after /hooks approves it, so
+# hook-trust approves the hooks in configs/codex/hooks.json and no others. See
+# DECISIONS.md.
 "~/.codex/hooks.json/dotfiles" = { source = "configs/codex/hooks.json", merge = true, permissions = "0600" }
+"~/.codex/config.toml/hook-trust" = { source = "configs/codex/hook-trust.toml.tmpl", merge = true, template = "tera", permissions = "0600" }
 "~/.codex/rules/secret-guard.rules" = { source = "configs/codex/rules/secret-guard.rules", mode = "symlink", main_checkout = true }
 "~/.cursor/hooks.json" = { source = "configs/cursor/hooks.json", mode = "symlink", main_checkout = true }
 "~/.gemini/config/hooks.json" = { source = "configs/antigravity/hooks.json", mode = "symlink", main_checkout = true }
