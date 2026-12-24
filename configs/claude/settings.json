@@ -7,6 +7,7 @@
   "promptCacheTtl": "1h",
   "subagentPromptCacheTtl": "1h",
   "autoMemoryEnabled": false,
+  "cleanupPeriodDays": 190,
   "askUserQuestionTimeout": "never",
   "dialogExpiry": "never",
   "preferredNotifChannel": "auto",
