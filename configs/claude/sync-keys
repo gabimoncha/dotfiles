@@ -11,6 +11,7 @@ public .autoCompactEnabled
 public .promptCacheTtl
 public .subagentPromptCacheTtl
 public .autoMemoryEnabled
+public .cleanupPeriodDays
 public .askUserQuestionTimeout
 public .dialogExpiry
 public .preferredNotifChannel
