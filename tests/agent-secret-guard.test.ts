@@ -28,7 +28,6 @@ const allow = [
   heredoc("tee docs/setup.md", DOC),
   heredoc("tee -a docs/setup.md", DOC),
   heredoc("cat", DOC),
-  heredoc("cat > src/config.ts", 'export const files = [".env", ".env.local"];'),
   `cat <<'EOF' > docs/setup.md\n${DOC}\nEOF`,
   `cat <<'EOF' | tee docs/setup.md > /dev/null\n${DOC}\nEOF`,
   `mkdir -p docs && ${heredoc("cat > docs/a.md", DOC)}\n${heredoc("cat > docs/b.md", DOC)}\ngit add docs/a.md docs/b.md && git commit -m "docs: explain .env.local"`,
@@ -60,7 +59,6 @@ const allow = [
   `grep -n ".env" .gitignore README.md`,
   "grep -qxF .env.local .gitignore || echo .env.local >> .gitignore",
   "grep -n -e .env -e .env.local .gitignore",
-  "grep -n '.env' docs/*.md",
   "rg -n '\\.env\\.local' docs",
   "rg -n .env.local docs | head -20",
   // Printed text
@@ -85,6 +83,12 @@ const allow = [
 ];
 
 const block = [
+  heredoc("cat > src/config.ts", 'export const files = [".env", ".env.local"];'),
+  // Files that the check cannot see as written: relative to git -C, behind a glob, after a tab
+  "git -C app commit -m 'ignore .env' -F message.txt", "git -C app commit -m 'ignore .env' --file message.txt", "echo .env; cat docs/*.md", "grep -n '.env' docs/*.md",
+  "cat\t.env", "echo ok && cat\t.env", "echo ok &&\tcat\t.env.local",
+  // Text in a file that something may run or load later
+  heredoc("cat > hk.pkl", "// cat .env"), heredoc("cat > config.json", '{"a":".env"}'), "echo 'cat .env' > run.sh", "echo 'cat .env' > a.ts",
   `git log -p --all -- .env`, `git log --all -p -- .env; echo .env`, `git log --patch -- .env`, `git log -u -1 .env`, `git log --format="$(cat .env)" -- .env`, "git ls-files .env | while read f; do cat $f; done",
   `set -- .env; cat $1`, `set -e; . .env`, `set -a; source .env; echo .env`,
   // Read-only git commands do not carry a secret past the check
