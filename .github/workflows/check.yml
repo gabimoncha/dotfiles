@@ -39,6 +39,8 @@ jobs:
       - run: tests/telemetry-files.sh
       # The GNOME defaults, against fake gsettings and powerprofilesctl.
       - run: tests/linux-defaults.sh
+      # What the secret guard blocks and lets through, in a temporary home.
+      - run: ./bin/repo-mise exec bun@1.4 -- bun test tests/agent-secret-guard.test.ts
       # The dry run runs only preflight and prints the planned steps.
       - name: setup --dry-run plans the T3 service, the GNOME defaults, and Neovim plugins
         shell: bash
