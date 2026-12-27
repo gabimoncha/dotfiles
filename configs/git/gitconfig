@@ -3,6 +3,11 @@
 	email = 39256258+gabimoncha@users.noreply.github.com
 [core]
 	ignorecase = false
+# Write files with one worker per CPU core. Git's default is one worker. It
+# speeds up new worktrees and clones on macOS and Linux. Git still uses one
+# worker for a checkout of fewer than 100 files (checkout.thresholdForParallelism).
+[checkout]
+	workers = 0
 [push]
 	autoSetupRemote = true
 [filter "lfs"]
