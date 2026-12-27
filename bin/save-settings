@@ -67,6 +67,8 @@ rows="$(printf '%s' "$entries" | /usr/bin/ruby -rjson -e '
     # mise sets it once, so its source is never saved.
     next if row.fetch("edit") == "merge:defaults"
     origin = row.fetch("origin")
+    # A template computes its values on each machine, so it has none to save.
+    next if origin.fetch("source").end_with?(".tmpl")
     config = expand.(origin.fetch("config"))
     next unless File.exist?(config) && shared.include?(File.realpath(config))
     puts [expand.(row.fetch("path")), expand.(origin.fetch("source"))].join("\t")

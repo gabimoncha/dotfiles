@@ -208,8 +208,10 @@ if [[ ${#file_targets[@]} -gt 0 ]]; then
     exit 1
   fi
 fi
-if [[ ${#merge_targets[@]} -gt 0 ]] && ! repo_mise dot apply --dry-run --yes "${merge_targets[@]}" >/dev/null 2>&1; then
-  printf 'link-dotfiles: mise cannot merge into %s. Check that they are valid JSON, TOML, or YAML. Nothing changed.\n' \
+# A dry run does not render the templates of a merge. A diff renders them.
+if [[ ${#merge_targets[@]} -gt 0 ]] && ! { repo_mise dot apply --dry-run --yes "${merge_targets[@]}" &&
+  repo_mise dot diff "${merge_targets[@]}"; } >/dev/null 2>&1; then
+  printf 'link-dotfiles: mise cannot merge into %s. Check that they are valid JSON, TOML, or YAML, and that the merge templates render. Nothing changed.\n' \
     "${merge_targets[*]}" >&2
   exit 1
 fi
