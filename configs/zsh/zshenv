@@ -5,3 +5,8 @@
 if [[ ! -o login && ! -o interactive && -r "$HOME/.config/zsh/mise-activate.zsh" ]]; then
   source "$HOME/.config/zsh/mise-activate.zsh"
 fi
+# In a shell that an agent started, a glob that matches nothing stays as text, as
+# in bash. zsh would not run the command at all, so the agent sees no output.
+if [[ ! -o interactive && -n "${CLAUDECODE:-}${AI_AGENT:-}${T3CODE_THREAD_ID:-}" ]]; then
+  setopt nonomatch
+fi
